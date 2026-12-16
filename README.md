@@ -2,7 +2,7 @@
 
 **Un videojuego 3D de navegador para aprender electricidad desde cero: la de tu casa y la de la fuente de alimentación de tu PC.**
 
-▶ **Jugar:** https://albertofemenias.github.io/ohm_sweet_ohm/ (no hace falta instalar nada: funciona en el navegador, también sin conexión si descargas el HTML)
+▶ **Jugar:** https://albertofemenias.github.io/ohm_sweet_ohm/ (enlace corto: https://tinyurl.com/23ehx6ul) (no hace falta instalar nada: funciona en el navegador, también sin conexión si descargas el HTML)
 
 ![El piso 3D: la habitación gamer con el cuadro eléctrico en pantalla](docs/img/piso.jpg)
 
