@@ -1,0 +1,26 @@
+{
+  "name": "ohm-sweet-ohm",
+  "version": "0.2.0",
+  "description": "Ohm Sweet Ohm: videojuego 3D para aprender electricidad doméstica y fuentes de alimentación de PC",
+  "scripts": {
+    "build": "node build.mjs",
+    "curriculum": "node test/curriculum.mjs",
+    "seeds": "node test/seeds.mjs",
+    "taller": "node test/taller.mjs",
+    "test": "node test/curriculum.mjs && node test/seeds.mjs && node test/taller.mjs && node test/answers.mjs && node test/calc.mjs"
+  },
+  "keywords": [
+    "three.js",
+    "educación",
+    "electricidad",
+    "juego educativo"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "type": "module",
+  "private": true
+}

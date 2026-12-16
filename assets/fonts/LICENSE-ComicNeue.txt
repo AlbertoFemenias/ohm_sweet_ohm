@@ -1,0 +1,3 @@
+Comic Neue (pesos 400 y 700, subconjunto latino) — Copyright 2014 The Comic Neue Project Authors
+(https://github.com/crozynski/comicneue). Licencia SIL Open Font License 1.1 (https://openfontlicense.org).
+Se incrusta en el HTML para que el cuaderno se vea igual en todos los ordenadores.

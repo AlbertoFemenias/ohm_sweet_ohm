@@ -1,0 +1,988 @@
+# Ohm Sweet Ohm · historia completa (generada con: node tools/historia.mjs)
+# Números de la semilla 7. Los valores que dependen de lo que mide el jugador salen como 1 o «?».
+
+######## Prólogo · Se fue la luz (La llamada)
+  [narr] Primera noche en el piso nuevo, 2.º B. Las cajas de la mudanza siguen por el suelo.
+  [mama] ¡Por fin en nuestra casa! Las cajas ya las iremos abriendo poco a poco. Y mañana empiezas el curso de electricidad en el instituto. ¿Nervios?
+  [me] Un poco… Dicen que el primer curso tiene mucha electricidad. Y yo no sé ni lo que es un electrón.
+  [mama] Pues para eso vas: para aprender. Bajo un momento a por pan antes de que cierren.
+  [narr] Diez minutos después, todo el bloque se queda a oscuras.
+
+== Prólogo (50) «Se fue la luz» who=lola hora=21.5 sitio=salonPuerta
+  [img apagon]
+  them> ¡Hola! Soy Lola, la electricista del 4.º B 👷. Carmen, la portera, me ha dado vuestro número. Vaya estreno: se ha ido la luz en todo el bloque 🕯️
+  them> No es cosa tuya: están cambiando una pieza en la calle y vuelve en un rato. Mientras tanto, te enseño cómo funciona esto.
+  them> Muévete con WASD y el ratón. Apunta a las cosas y pulsa E para usarlas. Con T abres y cierras este móvil.
+  [goal] Prueba el interruptor del salón (E junto a la puerta): ¿se enciende la luz?
+  them> Nada, ¿verdad? El interruptor está bien, pero no le llega electricidad. Para que una bombilla luzca hace falta un camino completo. Te lo explico en un apunte:
+  [card] La electricidad ::  Todo está hecho de átomos, y en los átomos hay unas partículas diminutas con carga negativa: los electrones . En los metales, algunos electrones están «sueltos» y pueden ir de un átomo a otro. Cuando muchos se mueven a la vez en la misma dirección, eso es la electricidad . Para que se muevan hace falta un camino completo, de ida y vuelta: un circuito cerrado . Si el camino se corta en algún punto (un interruptor apagado, un cable suelto), el circuito está abierto y todo se para. Los materiales que dejan pasar la electricidad son conductores (los metales). Los que casi no la dejan pasar son aislantes (plástico, goma, madera seca). 
+  them> Y una cosa: te he dejado un cuaderno 📓. Todo lo que te explique, apúntalo en tu cuaderno; un buen electricista no se fía de la memoria. Lo abres con la tecla N, con el botón 📓 del móvil o desde la pausa.
+  them> Por cierto: el dueño anterior de tu piso tenía un pequeño banco de trabajo para sus chapuzas, al fondo del lavadero. Me han dicho que lo dejó, así que ahora es tuyo 🔧. Te he dejado allí una linterna vieja que no funciona. ¿La arreglas? (Si ves poco, pulsa F para la linterna del móvil.)
+  [bench] Ve al banco del lavadero (E) y arregla la linterna vieja
+  [ask choice] Con la pila puesta y el interruptor encendido, la linterna seguía apagada. ¿Por qué?
+     opciones: La pila estaba gastada y ya no tenía fuerza para empujar | Un cable suelto dejaba el circuito abierto, sin camino de vuelta | La bombilla estaba fundida y su filamento, roto por dentro (buena 1)
+     pista: ¿Qué arreglaste justo antes de que se encendiera?
+     pista: Sin camino completo de ida y vuelta, no hay circuito cerrado.
+     ok: ¡Eso es! Un circuito abierto es como un puente cortado.
+  [ask choice] Cuando la bombilla luce, ¿qué se mueve por dentro de los cables?
+     opciones: Aire caliente que circula por dentro del cable | Electrones: partículas diminutas con carga negativa | Nada: la luz viaja sola desde la pila a la bombilla (buena 1)
+     pista: Fíjate en las bolitas azules de la linterna.
+     ok: Exacto: millones de electrones moviéndose a la vez.
+  them> Ahora, una de detectives 🔎: ¿por qué los cables son de metal por dentro y de plástico por fuera? Pruébalo en el banco.
+  [bench] En el banco: prueba los 6 materiales en el hueco del circuito
+  [ask choice] Entonces, ¿por qué los cables llevan cobre por dentro y plástico por fuera?
+     opciones: El plástico protege el cobre de la humedad para que no se oxide | El cobre conduce la electricidad y el plástico, aislante, nos protege | El plástico conduce y el cobre solo da rigidez al cable (buena 1)
+     pista: ¿Con qué materiales se encendía la bombilla?
+     pista: Metal: conductor. Plástico, goma y madera: aislantes.
+     ok: ¡Detective aprobado! 🕵️
+  them> ¡Eh, ha vuelto la luz! 💡 Ya han terminado en la calle.
+  [goal] Comprueba que la luz del salón funciona
+  [ask choice] Para terminar: ¿qué hace de verdad un interruptor?
+     opciones: Fabrica la electricidad que necesita la bombilla | Abre o cierra el camino por el que circulan los electrones | Guarda la electricidad mientras la luz está apagada (buena 1)
+     pista: Piensa en la linterna: ¿qué cambiaba al pulsarlo?
+     ok: ¡Lo tienes! Tienes buena mano para esto… Mañana hablamos 😉
+  real: Si se va la luz en todo el bloque, no es cosa de tu casa: no toques nada en la calle ni en el portal y llama al teléfono de averías de la compañía distribuidora.
+
+######## Capítulo 1 · La caja de Lola (La mentora)
+  [narr] Al día siguiente, en el instituto.
+  [noa] ¡Ey! Eres quien se ha mudado al bloque de la plaza, ¿no? Soy Noa, me siento detrás de ti en clase 👋
+  [noa] Me han contado que anoche te ayudó la electricista de tu bloque. ¡Qué suerte! Yo no sé ni cambiar una bombilla.
+  [narr] Por la tarde, Lola llama a tu puerta.
+  [lola] Lo de anoche se te dio bien. Si quieres, te enseño en mis ratos libres: yo te explico y tú me echas una mano con los avisos de los vecinos. ¿Trato?
+  [me] ¡Trato! 🤝
+  [lola] ¿Estrenaste ya el cuaderno que te dejé anoche? Sigue apuntándolo todo: cada cosa que te explique será una página nueva.
+
+== 1.1 (51) «Las magnitudes» who=lola hora=17.5 sitio=salonTV
+  [img magnitudes]
+  them> Primer día de aprendiz 👷. Hoy, las cuatro palabras que más vas a oír en este oficio: voltios, amperios, ohmios y vatios.
+  [card] Las cuatro magnitudes ::  Imagina el agua que baja por una tubería: Tensión (V, voltios) : el empuje, como la diferencia de altura que hace bajar el agua. Una pila da 1,5 V; el enchufe, 230 V. Corriente (A, amperios) : cuánta electricidad pasa cada segundo, como el caudal de agua. Resistencia (Ω, ohmios) : lo que frena el paso, como un estrechamiento de la tubería. Potencia (W, vatios) : la rapidez con la que un aparato hace su trabajo (calentar, iluminar…). Se calcula P = V × I . Prefijos : kilo (k) = mil, así que 1 kW = 1.000 W. Mili (m) = milésima, así que 1 A = 1.000 mA. Sentido: en los dibujos, la corriente sale del + y vuelve por el −. Los electrones van al revés, del − al +. 
+  them> Las etiquetas de los aparatos dicen sus vatios. Lee (Q) la del router y la de la tele del salón, y la del hervidor de la cocina.
+  [goal] Lee las etiquetas (Q) de: router wifi, tele, hervidor · 0/3
+  [ask num] ¿Cuántos kW son los vatios del hervidor? [kW]
+     pista: kilo = mil: 1 kW = 1.000 W.
+     pista: Divide los vatios entre 1.000.
+     ok: Bien. Los kW salen en todas las facturas, ya verás.
+  [ask choice] De los tres, ¿cuál hace su trabajo más deprisa, es decir, tiene más potencia?
+     opciones: El router | La tele | El hervidor (buena 2)
+     pista: Mira cuántos vatios tiene cada uno en la pizarra.
+     ok: Claro: calentar agua pide mucha potencia.
+  them> Ahora, amperios de verdad. En el pasillo está la caja con los interruptores de la casa: el cuadro (lo verás a fondo más adelante). Tiene una pantalla que mide los amperios de cada grupo de enchufes; los de la cocina son el C5.
+  [goal] Enciende el hervidor y apunta los amperios del C5 en la pantalla del cuadro (E)
+  [ask num] La tensión de casa es 230 V. Multiplica 230 × los amperios que has medido: ¿cuántos vatios salen? [W]
+     pista: P = V × I
+     pista: 230 × lo que marca el C5.
+     ok: Sale lo del hervidor más los 200 W de la nevera, que comparte esos enchufes. ¡P = V × I funciona!
+  [goal] Apaga el hervidor
+  [ask choice] El cargador del móvil pone «salida 5 V ⎓ 1.000 mA». ¿Cuántos amperios son?
+     opciones: 1 A | 10 A | 1.000.000 A (buena 0)
+     pista: mili = milésima: 1 A = 1.000 mA.
+     pista: Divide los mA entre 1.000.
+     ok: Perfecto: miliamperios a amperios, ÷ 1.000.
+  [ask choice] En los dibujos, la corriente sale del + de la pila y vuelve por el −. ¿Hacia dónde se mueven de verdad los electrones?
+     opciones: También del + al − | Al revés: del − al + | No se mueven (buena 1)
+     pista: Acuérdate de la linterna: ¿de dónde salían las bolitas azules?
+     ok: Eso es. Un lío histórico, pero así es 🤷
+  [ask choice] Si la tensión es el empuje del agua, ¿qué es la corriente?
+     opciones: Lo que pasa cada segundo, como el caudal de una tubería | Lo que frena el paso, como un estrechamiento | La rapidez con la que se hace el trabajo (buena 0)
+     pista: El estrechamiento es la resistencia; la rapidez del trabajo, la potencia.
+     ok: ¡Aprobado! Mañana te presento mi aparato de medir favorito 🔧
+  real: Los amperios de casa se miden en la pantalla del cuadro o con pinzas profesionales. Nunca metas nada en un enchufe para medir.
+
+== 1.2 (21) «El polímetro de Lola» who=lola hora=11 sitio=banco
+  [img poli]
+  them> ¡Buenas! Es sábado y no hay avisos: toca taller. Un electricista sin polímetro es como un portero sin llaves 🔑
+  them> Antes, un calentamiento 🧩: en el banco tienes una placa de prácticas con trozos de cable. Gíralos hasta que la corriente salga del + de la pila, pase por la bombilla y vuelva al −. Es lo de la linterna, circuito cerrado, pero en versión puzle.
+  [bench] Calentamiento en el taller del lavadero (E en el banco): cierra el circuito de las dos placas
+  them> ¡Bien! Ahora sí: te he dejado el polímetro en el banco. Mide lo que hay encima.
+  [card] El polímetro ::  La punta negra va siempre al borne COM . La roja , al borne VΩ para medir tensión o resistencia, y al borne A solo para medir corriente. Tensión (V⎓) : las puntas se ponen a los dos lados de lo que mides. Si salen en negativo, las tienes al revés. Resistencia (Ω) : siempre sin tensión . El polímetro mete su propia corriente pequeñita para medir. Ojo: con la roja en el borne A, el polímetro es casi un cable. Si lo pones así sobre una pila, haces un cortocircuito y se funde su fusible. 
+  [bench] En el banco del lavadero (E): mide la pila, la batería y la resistencia
+  [ask choice] Si mides la pila con las puntas al revés (roja al −), ¿qué marca el polímetro?
+     opciones: 0 V: con las puntas al revés no mide nada | −1,45 V: lo mismo pero en negativo | Error: el polímetro se protege y se apaga (buena 1)
+     pista: Pruébalo en el banco: no pasa nada malo.
+     pista: El polímetro resta la tensión de la roja menos la de la negra.
+     ok: Eso es. El signo te dice dónde está el +.
+  [ask choice] ¿Por qué la resistencia se mide siempre SIN tensión?
+     opciones: Para no gastar la pila del polímetro con la tensión que viene de fuera | El polímetro mide con su propia corriente y una tensión de fuera falsea el dato | Porque con tensión la resistencia se calienta y cambia mucho de valor (buena 1)
+     pista: ¿Cómo sabe el polímetro cuántos ohmios hay?
+     pista: Mete una corriente conocida y mide la tensión que aparece.
+     ok: ¡Perfecto! Ya tienes el carné de polímetro 🪪
+  real: Con el polímetro, primero se elige la magnitud y luego se ponen las puntas. Y nunca se mide resistencia ni corriente en un enchufe de 230 V.
+
+######## Capítulo 2 · La ley de Ohm (Primeras pruebas)
+  [noa] En clase han empezado con una «ley de Ohm» y no me he enterado de nada 😩
+  [me] Lola dice que hoy me la explica en su taller. Si quieres, luego te la cuento.
+  [noa] ¡Hecho! Te invito al bocadillo del recreo.
+
+== 2.1 (22) «La ley de Ohm» who=lola hora=16.5 sitio=lavadero
+  them> Hoy, la ley más famosa de la electricidad. Mi abuelo decía que quien entiende la ley de Ohm, entiende el 80 % de los problemas. Y no se equivocaba.
+  them> En el banco tienes una batería, un interruptor y una resistencia. Antes de cerrar el interruptor, quiero que me digas cuánta corriente va a pasar.
+  [card] La ley de Ohm ::  La corriente que pasa por una resistencia depende de la tensión que le pones y de lo que se opone ella: I = V ÷ R (y también V = I × R , R = V ÷ I ). Con V en voltios y R en ohmios, I sale en amperios . Para pasar a miliamperios, × 1.000. La corriente se mide en serie : hay que abrir el circuito y que la corriente pase por dentro del polímetro (punta roja en el borne A). El interruptor abierto es el sitio perfecto. 
+  [bench] En el taller: mide la tensión de la batería y la resistencia R (con el interruptor abierto)
+  [ask num] ¿Cuántos miliamperios (mA) pasarán cuando cierres el interruptor? [mA]
+     pista: I = V ÷ R, con V en voltios y R en ohmios: te sale en amperios.
+     pista: 4,50 ÷ 220 = … A. Ahora × 1.000 para pasarlo a mA.
+     ok: Buena predicción. ¡Ahora compruébala!
+  [bench] En el taller: deja el interruptor abierto y cierra el hueco con el polímetro en A para medir la corriente
+  them> ¿Lo ves? Calculaste 20,5 mA y has medido 1,0 mA. La ley de Ohm no falla 😎
+  [ask choice] Si cambias la resistencia por otra del doble de ohmios, con la misma batería, ¿qué pasa con la corriente?
+     opciones: Se duplica, igual que los ohmios | Se queda igual: la pila es la misma | Se reduce a la mitad (buena 2)
+     pista: I = V ÷ R. Si R se hace el doble…
+     ok: Exacto: más resistencia, menos corriente.
+  [ask num] Una resistencia tiene 12 V entre sus patas y por ella pasan 0,5 A. ¿Cuántos ohmios tiene? [Ω]
+     pista: Despeja: R = V ÷ I.
+     pista: 12 ÷ 0,5 = ?
+     ok: ¡Lo tienes! La ley de Ohm, dominada.
+  real: La ley de Ohm vale también en casa, pero allí solo se mide con equipos y formación adecuados. Las prácticas, con pilas y baterías pequeñas.
+
+== 2.2 (23) «Resistencias en serie y en paralelo» who=lola hora=12 sitio=banco
+  them> Hoy vamos a juntar resistencias. Es lo mismo que pasa cuando juntas aparatos en casa, pero en pequeñito.
+  [card] Serie y paralelo ::  En serie (una detrás de otra) la corriente tiene que atravesar las dos: las resistencias se suman. R = R1 + R2 En serie con tres o más, igual: R = R1 + R2 + R3 + … En paralelo (una al lado de otra) la corriente tiene varios caminos: la resistencia total baja, y siempre es menor que la más pequeña. La fórmula general, para las que sean, suma las inversas : 1/R = 1/R1 + 1/R2 + 1/R3 + … y al final se da la vuelta: R = 1 ÷ (lo que salga). Ejemplo: 300 Ω y 600 Ω en paralelo → 1/300 + 1/600 = 0,005, y 1 ÷ 0,005 = 200 Ω. Atajo solo para dos resistencias: R = R1 × R2 ÷ (R1 + R2). Con tres o más, usa la general. Los enchufes de casa están en paralelo: cada aparato recibe sus 230 V aunque enciendas otros. 
+  [bench] En el taller: mide R1 y R2 sueltas
+  [ask num] Si las pones en serie, ¿cuántos ohmios medirás entre los extremos? [Ω]
+     pista: En serie se suman.
+     ok: Vamos a comprobarlo.
+  [bench] En el taller: pon las resistencias en serie y mide la total
+  [ask num] ¿Y en paralelo? ¿Cuántos ohmios medirás? [Ω]
+     pista: 1/R = 1/R1 + 1/R2, y luego R = 1 ÷ el resultado.
+     pista: 1/1.500 + 1/680 = ? Luego, R = 1 ÷ eso. (Atajo para dos: R = (1.500 × 680) ÷ (1.500 + 680) = 1.020.000 ÷ 2.180)
+     ok: ¡A medir!
+  [bench] En el taller: pon las resistencias en paralelo y mide la total
+  [ask num] Y si fueran tres resistencias en paralelo, de 300 Ω, 600 Ω y 600 Ω, ¿cuánto darían? [Ω]
+     pista: Con tres no vale el atajo: usa la general, 1/R = 1/R1 + 1/R2 + 1/R3.
+     pista: 1/300 + 1/600 + 1/600 = 0,00667 → R = 1 ÷ 0,00667.
+     ok: Eso es: con la fórmula general vale para las que sean.
+  [ask choice] En paralelo, la resistencia total siempre es…
+     opciones: Mayor que la más grande de todas | La media de las dos | Menor que la más pequeña (buena 2)
+     pista: Fíjate en lo que has medido.
+     pista: Dos caminos dejan pasar más corriente que uno solo.
+     ok: ¡Así es! Más caminos, menos resistencia total.
+  real: En casa todos los aparatos están en paralelo: por eso, cuantos más enciendes, más corriente total pasa por el cable que los alimenta.
+
+== 2.3 (24) «Pilas en serie y en paralelo» who=lola hora=17 sitio=salonTV
+  them> El mando de la tele no funciona. Lleva 2 pilas AA y necesita 3 V. A ver qué ha liado alguien en el portapilas… Te lo he dejado en el banco del taller.
+  [card] Pilas y baterías ::  En serie (el + de una con el − de la siguiente) las tensiones se suman: dos pilas de 1,5 V dan 3 V. En paralelo (los + juntos y los − juntos) la tensión es la de una sola pila, pero duran más: tienen más capacidad. Una pila al revés en serie resta. Y una al revés en paralelo es un cortocircuito entre las dos pilas: se calientan muchísimo. 
+  [bench] En el taller: pon las pilas para que el mando reciba unos 3 V y mídelo
+  [ask num] Si pones las dos pilas en paralelo, ¿qué tensión darán? [V]
+     pista: En paralelo la tensión es la de una sola pila.
+     pista: Cada pila da la mitad de lo que mediste en serie.
+     ok: Compruébalo en el banco.
+  [bench] En el taller: pon las pilas en paralelo y mide
+  them> ¿Ves? Con una al revés salen 1,00 V: una pila anula a la otra. ¡Ese era el problema del mando!
+  [ask num] Un patinete eléctrico lleva 7 celdas de 3,6 V en serie. ¿Qué tensión tiene su batería? [V]
+     pista: En serie las tensiones se suman.
+     pista: 7 × 3,6 = ?
+     ok: Exacto. Las baterías grandes son muchas celdas en serie (y en paralelo).
+  [ask choice] ¿Para qué sirve poner pilas en paralelo?
+     opciones: Para sumar sus tensiones y tener más voltios | Misma tensión, pero duran más (más capacidad) | Para que una cargue a la otra mientras funcionan (buena 1)
+     pista: ¿Qué tensión mediste en paralelo?
+     ok: ¡Perfecto! Taller de pilas terminado 💪
+  real: No mezcles pilas nuevas con viejas ni de distintos tipos, y nunca las pongas en cortocircuito: se calientan y pueden reventar. Las gastadas, al contenedor de pilas.
+
+######## Capítulo 3 · Tu casa por dentro (Cruzar el umbral)
+  [mama] Oye, ¿y esa caja de palancas del pasillo para qué sirve? Yo solo sé subirlas cuando saltan 😅
+  [me] Es el cuadro. Lola dice que ya toca entender cómo llega la luz hasta casa y qué hace cada palanca.
+  [mama] Pues cuando lo sepas, me lo explicas despacito.
+
+== 3.1 (3) «Mi primo dice que el enchufe y la pila son lo mismo» who=iker hora=16.5 sitio=dormitorio
+  [img enchufe]
+  them> Ey 👋 Soy Iker, el del 2.º A. Mi primo dice que un enchufe es como una pila gigante: lo mismo, pero con más voltios. ¿Es verdad? Me he apostado una pizza 🍕
+  lola> Buena pregunta. No es lo mismo: una cosa es continua y la otra, alterna. Te mando un apunte a ti y le ayudas tú.
+  [card] Continua y alterna ::  Continua (⎓) : la tensión empuja siempre en el mismo sentido. La dan las pilas, las baterías, el USB y las placas solares. Alterna (~) : la tensión cambia de sentido una y otra vez; los electrones van y vienen. Es la del enchufe: 230 V y 50 Hz . Frecuencia (Hz, hercios) : cuántos vaivenes completos hay en un segundo. 50 Hz son 50 vaivenes por segundo, y en cada uno la corriente cambia de sentido 2 veces. Muchos aparatos (móvil, PC, LED) por dentro funcionan con continua: su cargador o su fuente convierte la alterna del enchufe en continua. 
+  [bench] En el banco del lavadero: clasifica cada cosa en continua o alterna
+  [ask choice] Entonces, ¿en qué se diferencian la pila y el enchufe?
+     opciones: En nada: el enchufe es como una pila enorme de 230 V | La pila da continua; el enchufe, alterna de 230 V que cambia de sentido | La pila da alterna; el enchufe, continua de 230 V que nunca cambia (buena 1)
+     pista: Mira en qué caja pusiste cada una.
+     ok: ¡Toma ya! Primer punto para mí 😎
+  [ask num] El enchufe es de 50 Hz: hace 50 vaivenes completos cada segundo, y en cada vaivén la corriente cambia de sentido 2 veces. ¿Cuántas veces cambia de sentido en un segundo? [veces]
+     pista: 50 vaivenes × 2 cambios en cada uno.
+     ok: Cien veces por segundo. Por eso no lo notas en las bombillas.
+  them> Vale, pero mi cargador del móvil se enchufa a la pared y carga una batería… ¿cómo lo hace? 🤔
+  [goal] Lee las etiquetas (Q) de: cargador de móvil (dormitorio) · 0/1
+  [ask choice] Mira la etiqueta del cargador. ¿Qué hace?
+     opciones: Entra alterna de 230 V y sale continua de 5 V | Entra continua de 230 V y sale alterna de 5 V | Entra alterna de 230 V y sale alterna de 5 V (buena 0)
+     pista: ~ es alterna y ⎓ es continua. ¿Qué pone en «Entrada» y en «Salida»?
+     ok: ¡Ahí está el truco! El cargador convierte.
+  [ask choice] ¿Por qué el polímetro tiene dos posiciones distintas, V⎓ y V~?
+     opciones: Una mide continua (pilas) y otra alterna (enchufes) | Una es para voltios grandes y otra para pequeños | Una mide la tensión y la otra, la potencia (buena 0)
+     pista: ⎓ y ~ te suenan de la etiqueta del cargador.
+     ok: ¡Pizza ganada! 🍕 Te debo una, eh.
+  real: Nunca metas nada en los agujeros de un enchufe. En clase se miden pilas y baterías pequeñas; el enchufe de 230 V, no.
+
+== 3.2 (4) «El técnico de la tele dijo 325 V» who=abuela hora=11 sitio=salonTV
+  [img onda]
+  them> Cariño, ha venido el técnico de la tele y dice que por el enchufe llegan 325 voltios. ¡Yo toda la vida he oído 230! ¿Me han engañado? 😳
+  lola> Tienen razón los dos, más o menos 😄. Primero mira qué pone en la etiqueta de la tele del salón.
+  [goal] Lee las etiquetas (Q) de: tele (salón) · 0/1
+  [ask choice] ¿Qué tensión pone en la etiqueta de la tele?
+     opciones: 325 V~ | 230 V~ | 12 V⎓ (buena 1)
+     pista: Vuelve a leerla con Q si no te acuerdas.
+     ok: ¡Ahí lo pone, 230! ¿Entonces el técnico mintió?
+  [card] 230 V o 325 V ::  La alterna no se queda quieta: sube hasta un pico de unos 325 V , baja a 0, se va al otro lado y vuelve, 50 veces por segundo. Como casi nunca está en el pico, una estufa enchufada no calienta como con 325 V: calienta igual que con 230 V de continua . Ese 230 es el valor eficaz . El valor eficaz es el que pone en las etiquetas, el que miden los polímetros en V~ y el que usamos en todas las cuentas de casa. 
+  [bench] En el banco: iguala el calor de las dos estufas
+  [ask num] ¿Con cuántos voltios de continua calienta igual que el enchufe? [V]
+     pista: Míralo en la pizarra.
+     ok: Justo lo que pone en las etiquetas.
+  [ask choice] Entonces, ¿qué son los 325 V del técnico?
+     opciones: La tensión que llega todo el rato a los enchufes | El pico: el punto más alto de cada vaivén | La tensión que hay cuando todo está encendido (buena 1)
+     pista: Mira la línea roja discontinua del banco.
+     ok: Ah, ¡pues entonces los dos tenían razón!
+  [ask choice] Para las cuentas de casa (P = V × I), ¿qué tensión usamos?
+     opciones: 325 V, el valor más alto | 230 V, el valor eficaz | 0 V, la media de la ola (buena 1)
+     pista: El que calienta igual que la continua.
+     ok: Eso es: siempre 230 V.
+  [ask num] Una estufa pone «230 V~ · 3.450 W». ¿Cuántos amperios pasan? [A]
+     pista: P = V × I, así que I = P ÷ V.
+     pista: 3.450 ÷ 230 = ?
+     ok: ¡Qué cabeza! Te guardo unas croquetas 😋
+  real: Los 230 V de casa son peligrosos aunque «solo» sean 230. Medir en un enchufe es cosa de profesionales con el equipo adecuado.
+
+== 3.3 (5) «La guerra de las corrientes» who=lola hora=12.5 sitio=terraza
+  [img torre]
+  them> Hoy toca historia. Hace más de cien años hubo una pelea famosa: unos querían repartir la electricidad en continua y otros en alterna. La llamaron la guerra de las corrientes ⚔️
+  them> Ganó la alterna, por una pieza: el transformador, que sube y baja la tensión de la alterna con facilidad. Con la continua de entonces no se podía. Mira por qué era tan importante.
+  [card] De la central a tu enchufe ::  Los cables, por buenos que sean, tienen algo de resistencia. Ya lo sabes: en el cable caen V = I × R voltios, y la potencia que se pierde calentándolo es P = V × I , es decir, I × I × R . Crece muchísimo con la corriente: el doble de corriente, cuatro veces más pérdidas. Por eso la electricidad viaja en alta tensión : para la misma potencia (P = V × I), si la tensión es muy alta, la corriente es pequeña y casi no se pierde nada. El transformador sube y baja la tensión de la alterna. Camino: central → alta tensión → transformador del barrio → caja general del edificio → contador → cuadro → enchufes. A cada enchufe llegan dos cables: la fase , que trae la tensión, y el neutro , por el que vuelve la corriente. (Y un tercero, la tierra, que verás más adelante.) 
+  [bench] En el banco: lleva 50 kW de la central al pueblo perdiendo menos de 500 W
+  [ask num] Para llevar 50 kW a 230 V, ¿cuánta corriente tendría que ir por la línea? [A]
+     pista: P = V × I, así que I = P ÷ V. Pasa los kW a W.
+     pista: 50.000 ÷ 230 = ?
+     ok: Una barbaridad: harían falta cables gordísimos.
+  [ask choice] ¿Por qué la electricidad viaja por el campo en alta tensión?
+     opciones: Porque con más tensión la electricidad viaja más rápido | Misma potencia con menos corriente: los cables casi no se calientan | Porque las torres tan altas necesitan más tensión para llegar (buena 1)
+     pista: Pérdidas = I × I × R. ¿Qué pasa con I si subes la tensión?
+     ok: Exacto. Ese es el secreto de la red eléctrica.
+  them> Al final del viaje, el transformador del barrio la baja a 230 V y entra en el edificio. Ve al pasillo de tu casa y mira por dónde entra: el contador y, al lado, el cuadro.
+  [goal] En el pasillo: lee el contador (E) y abre el cuadro (E)
+  [ask order] Ordena el camino de la electricidad desde la central hasta tu enchufe.
+     pista: Empieza en la central y termina en el enchufe.
+     pista: Primero se sube la tensión para viajar y luego se baja en el barrio.
+     ok: ¡Perfecto! Ya sabes de dónde viene tu luz.
+  [ask choice] Al enchufe llegan dos cables. ¿Cuáles son?
+     opciones: La fase, que trae la tensión, y el neutro, por donde vuelve | El positivo y el negativo, igual que en una pila | Dos fases de 115 V que juntas suman los 230 V (buena 0)
+     pista: Míralo al final del apunte (H).
+     ok: Eso es. Apúntatelo, que saldrá mucho.
+  [ask choice] ¿Quién ganó la guerra de las corrientes y por qué?
+     opciones: La continua, porque las centrales la producen así y no hay que cambiarla | La alterna, porque con transformadores se sube y se baja de tensión | Empataron: cada país eligió la suya y aún se usan las dos (buena 1)
+     pista: ¿Qué pieza era la clave?
+     ok: ¡Capítulo de historia superado! 📜
+  real: Las líneas de alta tensión y los transformadores son peligrosísimos incluso sin tocarlos: no te acerques, no vueles cometas ni drones cerca y nunca subas a una torre.
+
+== 3.4 (0) «A prueba tu cuadro» who=lola hora=18.5 sitio=cuadro
+  [img casa]
+  them> Ya sabes cómo llega la luz hasta tu casa. Hoy toca ponerla a prueba 👷: antes de arreglar los pisos de los vecinos, vas a conocer bien el tuyo… rompiéndolo un poco 😏
+  them> Recuerda: con E usas las cosas y con T abres el móvil. Y el cuadro se abre con E en su puerta.
+  them> Te dejo una lista de retos. Hazlos en el orden que quieras. Tienes 5,75 kW contratados.
+  [card] Tu cuadro y tu contador ::  El contador corta si pides más potencia de la contratada durante un rato (aquí, 5,75 kW durante más de 5 minutos). Se rearma solo cuando ya no ve tanta carga. En el cuadro: el IGA es el interruptor general. El ID (diferencial) protege a las personas : salta si hay una fuga de 30 mA. Los PIA (C1 a C5) protegen los cables de cada circuito. Mantén pulsada la tecla R para que el tiempo vaya 5 veces más rápido. 
+  them> ¡Prueba superada! Ya sabes cómo reacciona tu instalación. Una última pregunta antes de los avisos de los vecinos.
+  [ask choice] Si hay una fuga de corriente que podría pasar por una persona, ¿qué la protege?
+     opciones: Los magnetotérmicos (PIA) de cada circuito | El diferencial (ID), que salta con 30 mA de fuga | El contador, que corta si te pasas (buena 1)
+     pista: Los PIA protegen los cables, no a las personas.
+     pista: Es el que tiene el botón T.
+     ok: ¡Exacto! Mañana empiezan los avisos. Descansa 😉
+  real: En casa de verdad no se juega con el cuadro: el botón T del diferencial sí se puede pulsar para probarlo, pero si algo salta y no sabes por qué, llama a un electricista.
+
+######## Capítulo 4 · Los vecinos llaman (Aliados)
+  [noa] ¡En el barrio ya se habla de ti! Mi tía vive en tu bloque y dice que «el aprendiz de Lola» lo arregla todo.
+  [me] Bueno… Lola arregla. Yo mido y hago las cuentas.
+  [mama] Pues ya te están escribiendo los vecinos. ¡Quién te ha visto y quién te ve! 🥹
+
+== 4.1 (1) «El secador de la abuela» who=abuela hora=9.5 sitio=bano
+  [img secador]
+  them> ¡Hola, cariño! 👋 Me he comprado un secador nuevo. Te lo he bajado: lo tienes colgado en tu baño.
+  them> Mi hijo dice que «chupa muchísimos amperios» y que la factura me va a salir por un ojo de la cara. ¿Me lo miras? Tengo croquetas 😋
+  lola> Lo primero, los datos. Ve al baño, apunta al secador de Maruja y pulsa Q para leer su etiqueta. Lo que averigües se apunta solo en la pizarra del pasillo y en la lista de datos de la izquierda.
+  [goal] Lee las etiquetas (Q) de: secador (baño) · 0/1
+  [card] Potencia y energía ::  Potencia es la rapidez con la que un aparato hace un trabajo. Se mide en vatios (W): 1 W = 1 V × 1 A. Por eso P = V × I , y en casa I = P ÷ 230 . Energía es la capacidad de hacer un trabajo . El contador mide la energía y eso es lo que pagas (además de la potencia contratada): E = P × t , en kWh si pones la potencia en kW y el tiempo en horas. Como con un coche: km recorridos = km/h × horas. La potencia es la «velocidad» y la energía, los «km». 
+  [ask num] ¿Y cuántos amperios gasta? No lo enciendas todavía, que me da cosa 😅 [A]
+     pista: La fórmula es I = P ÷ V, y en casa V = 230 V.
+     pista: Divide la potencia de la etiqueta entre 230.
+     pista: Te tiene que salir algo más de 7 A.
+     ok: ¡Anda! Pues no es para tanto. Venga, enciéndelo y lo miramos.
+  lola> Compruébalo: enciende el secador y ve al cuadro del pasillo. Apunta a la columna del C5 en la pantalla del cuadro y pulsa E para apuntar lo que marca.
+  [goal] Enciende el secador y apunta la corriente del C5 (E en la pantalla del cuadro)
+  lola> El C5 marca 1,00 A: los 7,83 A del secador más 0,87 A de la nevera, que va por el mismo circuito. ¡Las corrientes de un circuito se suman!
+  them> Lo uso unos 10 minutos al día, ¿eh? Que tengo mucho pelo 💇‍♀️
+  [ask num] Entonces, ¿cuánta energía gasta en una semana? En kWh, que es lo que viene en la factura. Redondea a 2 decimales. [kWh]
+     pista: Energía = potencia × tiempo. Pasa los W a kW (÷ 1.000) y los minutos a horas (÷ 60).
+     pista: En una semana: 10 min × 7 = 70 min = 1,167 h.
+     pista: E = 1,8 kW × 1,167 h
+     ok: ¡Eso es poquísimo! Se lo voy a decir a mi hijo, que es un exagerado.
+  [goal] Apaga el secador
+  [ask choice] Oye, y si lo uso el doble de tiempo, ¿gasta el doble de potencia?
+     opciones: Sí: el doble de tiempo es el doble de potencia y de kWh | No: sigue con 1.800 W; lo que se dobla son los kWh | No, pero se doblan los amperios que pasan por el cable (buena 1)
+     pista: La potencia es la rapidez con la que trabaja el aparato. ¿Cambia si lo tienes más rato?
+     pista: E = P × t. Si t se dobla, ¿qué se dobla?
+     ok: ¡Pero qué cabeza tienes! Pásate a por las croquetas 🥰
+  real: El secador, siempre lejos del agua de la bañera y del lavabo. Y si el cable se ve pelado o se calienta, al punto limpio.
+
+== 4.2 (2) «¿Por qué la factura es tan alta?» who=mama hora=13 sitio=cocina
+  [img factura]
+  them> Ha llegado la factura de la luz. 😱
+  them> El abuelo dice por teléfono que la culpa es del router, «que está encendido todo el día». Yo creo que es el hervidor, que tiene muchísima potencia. ¿Quién tiene razón?
+  lola> Para saber quién gasta más necesitas dos cosas: la potencia de cada aparato y cuánto rato está encendido. Empieza por las etiquetas (Q).
+  [goal] Lee las etiquetas (Q) de: nevera, hervidor, tele, router wifi, estufa · 0/5
+  them> Te digo las horas: el motor de la nevera va unas 8 h al día; la estufa, 3 h; la tele, 6 h; el router, las 24 h; y el hervidor, 10 minutos al día.
+  [card] W frente a Wh ::  Los W (vatios) son potencia : la rapidez con la que el aparato gasta energía. Los Wh y kWh son energía : lo que marca el contador y lo que pagas. E (kWh) = P (kW) × t (h) y luego € = kWh × precio . Un aparato con mucha potencia que funciona poco rato puede gastar menos que uno flojito que está encendido todo el día. ¡Hay que multiplicar! Precio de ejemplo: 0,15 €/kWh. 
+  [ask order] Ordénalos de MÁS a MENOS energía gastada al mes.
+     pista: Calcula los kWh al día de cada uno: kW × horas.
+     pista: El hervidor tiene mucha potencia, pero funciona muy poco rato. El router tiene poquísima, pero está encendido 24 h.
+     pista: Al día: Nevera: 1,60 kWh; Estufa: 4,50 kWh; Tele: 0,90 kWh; Router: 0,24 kWh; Hervidor: 0,33 kWh
+     ok: ¡Vaya! Así que la culpable es la estufa… La estufa y yo, castigadas 🙈
+  lola> Vamos a verlo en el contador. Está en el pasillo, junto a la puerta de entrada: apúntalo y pulsa E para leerlo.
+  [goal] Lee el contador (E sobre el contador del pasillo)
+  [goal] Enciende la estufa del dormitorio y deja pasar 1 hora de juego (mantén R para ir más rápido)
+  [goal] Vuelve a leer el contador
+  [ask num] ¿Cuántos kWh ha gastado la casa en esa hora? Resta las dos lecturas del contador. [kWh]
+     pista: Lectura de después menos lectura de antes.
+     pista: Sale un poco más que la estufa sola: la nevera, el router y las luces también gastan.
+     ok: Entendido: el contador va sumando kWh sin parar.
+  [ask num] ¿Y cuánto nos cuesta la estufa al mes (30 días) con 3 h al día? Precio de ejemplo: 0,15 €/kWh. [€]
+     pista: Primero los kWh al mes: kW × horas al día × 30 días.
+     pista: 1,5 kW × 3 h × 30 = 135 kWh al mes.
+     pista: Ahora multiplica por el precio: 135 × 0,15 €/kWh.
+     ok: ¡Madre mía! Habrá que abrigarse más 🧣
+  [goal] Apaga la estufa
+  [ask choice] La etiqueta de la estufa pone 1.500 W. ¿Qué significa?
+     opciones: Que gasta 1.500 W cada vez que la enciendes, da igual el tiempo | Que es su potencia: si está encendida 1 hora, gasta 1.500 Wh, es decir, 1,5 kWh | Que en toda su vida gastará 1.500 Wh (buena 1)
+     pista: W es potencia (rapidez). Wh es energía (potencia × tiempo).
+     pista: ¿Cuánta energía gasta en 1 hora un aparato de P vatios?
+     ok: ¡Gracias, cielo! Esta noche cenas lo que quieras.
+  real: Las estufas son de lo que más gasta en casa. Ahorrar de verdad es cerrar puertas, bajar persianas por la noche y no dejarla encendida en una habitación vacía.
+
+== 4.3 (7) «La lectura del contador» who=mama hora=16 sitio=contador
+  [img factura]
+  them> Estoy repasando la factura con calma y dice que este mes hemos gastado 356 kWh. ¡Nunca hemos gastado tanto! 😤
+  them> Y pone «lectura estimada». ¿Eso qué es?
+  lola> Estimada quiere decir que nadie ha leído el contador: la compañía ha puesto una lectura según lo que gastáis otros meses. Toca leer la real.
+  them> En la factura pone: lectura anterior 18.105 kWh (real) y lectura actual 18.461 kWh (estimada). Te lo apunto en la pizarra.
+  [card] El contador ::  El contador va sumando sin parar la energía que gasta la casa, en kWh, desde que se instaló. Para saber lo gastado en un mes se restan dos lecturas: lectura de ahora − lectura anterior . En su pantalla también sale la potencia que pide la casa en este momento, en kW. Si enciendes algo, sube. Si nadie lee el contador, la compañía pone una lectura estimada (inventada según otros meses). Puedes mandarles la lectura real para que corrijan la factura. 
+  [goal] Lee el contador del pasillo (E)
+  [ask num] ¿Cuántos kWh hemos gastado de verdad desde la lectura anterior? [kWh]
+     pista: Lectura real de ahora − lectura anterior.
+     ok: ¡Mucho menos de lo que dice la factura!
+  [ask num] A 0,15 €/kWh (precio de ejemplo), ¿cuántos euros de más nos cobrarían con la lectura estimada? [€]
+     pista: Primero los kWh de más: lectura estimada − lectura real.
+     pista: Después multiplica por 0,15 €/kWh.
+     ok: Pues no pienso regalárselos.
+  [ask choice] Entonces, ¿qué hacemos?
+     opciones: Pagar: la compañía lee el contador a distancia y no se equivoca nunca | Mandar a la compañía la lectura real del contador para que corrijan | Desenchufar la nevera y la tele por la noche para compensar (buena 1)
+     pista: La lectura estimada no es la real.
+     ok: ¡Hecho! Ya les he mandado la foto 📸
+  them> Oye, y en la pantalla del contador hay otro número que va cambiando. ¿Qué es?
+  [goal] Enciende el hervidor de la cocina y vuelve a leer el contador
+  [ask choice] En la pantalla del contador hay un número en kWh y otro en kW. ¿Qué es cada uno?
+     opciones: kWh: energía gastada desde que se instaló; kW: potencia de ahora | kWh: potencia máxima de la casa; kW: lo gastado este mes | kWh: lo gastado este mes; kW: lo gastado hoy (buena 0)
+     pista: ¿Cuál ha subido de golpe al encender el hervidor?
+     ok: Claro: el hervidor ha hecho subir los kW.
+  [goal] Apaga el hervidor
+  [ask num] Si el mes que viene el contador pasa de 18.574 a 18.854 kWh, ¿cuánto pagaremos de energía a 0,15 €/kWh (precio de ejemplo)? [€]
+     pista: kWh gastados = lectura nueva − lectura anterior.
+     pista: Después, × 0,15 €/kWh.
+     ok: ¡Gracias! Con lo que nos ahorramos, el sábado nos vamos al cine 🍿
+  real: El contador es de la compañía y está precintado: se lee, pero no se abre ni se toca. Si una factura no cuadra, se reclama con una foto de la lectura.
+
+== 4.4 (8) «Se va la luz al poner la lavadora» who=carmen hora=13.5 sitio=cocina
+  [img lavadora]
+  them> Hola, soy Carmen, la portera 👋. Tengo un misterio: cuando pongo la lavadora mientras hago la comida en el horno, a los pocos minutos se va la luz de toda la casa.
+  them> Y el cuadro está todo arriba, ¿eh?, que lo he mirado. Mi cuñado dice que es brujería 🧙
+  lola> Si el cuadro está todo arriba, quien corta es el contador. Reprodúcelo en tu casa: la instalación es igual que la de Carmen, con 3,45 kW contratados.
+  [card] La potencia contratada ::  Con la compañía contratas una potencia máxima : los kW que tu casa puede pedir a la vez. Aquí, 3,45 kW. Si la pasas durante un rato (en el juego, más de 5 minutos), el contador corta la luz de toda la casa, aunque el cuadro esté todo arriba. Se rearma cuando la casa ya no pide tanto. Subir la potencia contratada cuesta dinero todos los meses: se paga por cada kW y cada día, se use o no. A veces sale mejor repartir : no encender a la vez los aparatos que más gastan. 
+  [goal] Lee las etiquetas (Q) de: lavadora, horno · 0/2
+  [ask num] ¿Cuántos kW suman la lavadora y el horno juntos? [kW]
+     pista: Suma los vatios y pásalos a kW (÷ 1.000).
+     ok: ¿Y eso es mucho?
+  [ask choice] Con eso, más la nevera y las luces, ¿qué pasará si los pone a la vez?
+     opciones: Salta el PIA de la cocina por cortocircuito al instante | Se pasa de los 3,45 kW y el contador corta a los pocos minutos | Salta el diferencial porque hay demasiada fuga (buena 1)
+     pista: Compara la suma con la potencia contratada.
+     ok: Vamos a comprobarlo.
+  [goal] Pon la lavadora (lavadero) y el horno (cocina) a la vez y espera (R acelera el tiempo)
+  [ask choice] ¿Quién ha cortado la luz?
+     opciones: El magnetotérmico del C4, por sobrecarga de la lavadora | El contador: la casa pidió más potencia de la contratada | El diferencial, porque el horno tiene una pequeña fuga a tierra (buena 1)
+     pista: ¿Está el cuadro todo arriba?
+     ok: ¡Misterio resuelto! Nada de brujería.
+  [goal] Recupera la luz: apaga el horno y espera a que el contador se rearme con la lavadora en marcha
+  [ask num] Para poder ponerlo todo a la vez, Carmen podría subir la potencia contratada de 3,45 a 5,75 kW. A 0,10 € por kW y día (precio de ejemplo), ¿cuántos euros más pagaría al mes (30 días)? [€]
+     pista: kW de más: 5,75 − 3,45.
+     pista: kW de más × 0,10 € × 30 días.
+     ok: Todos los meses, la use o no…
+  [ask choice] Carmen solo junta lavadora y horno un par de veces por semana. ¿Qué le recomiendas?
+     opciones: Subir la potencia contratada: así no se va la luz nunca | No poner la lavadora mientras usa el horno: no cuesta nada | Cambiar el PIA del C4 por uno más grande para que aguante más (buena 1)
+     pista: ¿Qué opción no cuesta dinero ni es peligrosa?
+     ok: ¡Lavadora después de comer, entonces! Gracias, tesoro 😊
+  real: La potencia contratada se cambia pidiéndolo a la comercializadora, y a veces hay que pagar un trámite. El contador es de la compañía: nunca se manipula ni se puentea.
+
+######## Capítulo 5 · El corazón del PC (Nuevas habilidades)
+  [noa] En la asignatura de montaje nos toca abrir un PC por dentro. Hay una caja con un ventilador y un montón de cables de colores…
+  [me] ¡Justo! Iker, el del 2.º A, me ha escrito con eso mismo.
+  [noa] Pues me lo cuentas, que el examen es la semana que viene 🙏
+
+== 5.1 (6) «¿Qué come mi PC?» who=iker hora=17 sitio=dormitorio
+  [img pc]
+  them> ¡Hola de nuevo! 🎮 Me he montado un PC gamer. Por dentro hay una caja con un ventilador que pone 750 W… y mi primo dice que eso es lo que gasta siempre. ¿Es verdad?
+  them> Y otra: ¿por qué de esa caja salen tantos cables de colores?
+  lola> Esa caja es la fuente de alimentación. Te mando un apunte y luego lo vemos en el banco.
+  [card] La fuente de alimentación (ATX) ::  Las piezas del PC no pueden usar los 230 V de alterna del enchufe: necesitan continua y a tensiones bajas. La fuente de alimentación (fuente ATX) hace esa conversión. Da tres tensiones principales, los raíles : 12 V (amarillo) para lo que más consume, como la CPU, la gráfica, los ventiladores y los motores; 5 V (rojo) para USB y discos; y 3,3 V (naranja) para la memoria y los SSD M.2. Los vatios que pone en la fuente (por ejemplo, 750 W) son lo máximo que puede dar, no lo que gasta: el PC pide solo lo que necesita en cada momento. 
+  [bench] En el banco: lleva cada componente a su raíl de la fuente
+  [ask choice] ¿Qué hace la fuente de alimentación del PC?
+     opciones: Guarda electricidad en una batería por si se va la luz | Convierte la alterna de 230 V en continua de 12, 5 y 3,3 V | Convierte la continua de 230 V en alterna de 12, 5 y 3,3 V (buena 1)
+     pista: Acuérdate del cargador del móvil: hace algo parecido.
+     ok: Ah, ¡como un cargador gigante!
+  [ask choice] ¿Qué raíl alimenta lo que más consume, como la CPU y la gráfica?
+     opciones: 3,3 V | 5 V | 12 V (buena 2)
+     pista: Míralo en el banco: ¿dónde pusiste la gráfica?
+     ok: Los 12 V son los que más trabajan.
+  them> Vale, pero ¿cuánto gasta de verdad? Mi PC es como el tuyo del dormitorio.
+  [goal] Enciende el PC del dormitorio y apunta los amperios del C2 en la pantalla del cuadro (E)
+  [ask num] ¿Cuántos vatios pide de verdad? Multiplica 230 × los amperios del C2. [W]
+     pista: P = V × I.
+     pista: 230 × lo que marca el C2. Incluye también los 10 W del router, que va por el mismo circuito.
+     ok: ¡Mucho menos de 750 W! Mi primo, KO 🥊
+  [goal] Apaga el PC
+  [ask choice] Entonces, ¿qué significan los 750 W de la fuente?
+     opciones: Lo que gasta el PC siempre que está encendido | Lo máximo que puede dar; el PC pide solo lo que necesita | Lo que gasta en una hora: 750 Wh cada hora de uso (buena 1)
+     pista: ¿Cuánto has medido tú con el PC encendido?
+     ok: ¡Entendido! Gracias, crack 🙌
+  real: Una fuente ATX no se abre nunca: por dentro tiene condensadores que guardan tensión peligrosa aunque esté desenchufada.
+
+== 5.2 (62) «El probador de fuentes» who=iker hora=18 sitio=banco
+  [img probador]
+  them> SOS 😭 Mi PC se apaga solo cuando juego. Lola dice que puede ser la fuente. Te la he dejado en el banco del lavadero con su probador.
+  lola> Con la fuente se mide, no se abre. Te mando cómo funciona el probador.
+  [card] Probar una fuente ATX ::  El probador de fuentes se conecta al conector de 24 pines y deja medir cada cable con el polímetro, con la fuente cerrada. La punta negra va a un cable negro (masa). 5VSB (morado): 5 V que hay aunque el PC esté apagado , siempre que la fuente esté enchufada (y con su interruptor de atrás en I). Con ellos, la placa vigila el botón de encendido y, al pulsarlo, despierta a la fuente. Es el modo de espera o standby (SB). PS_ON (verde): cuando la placa lo une con masa (al pulsar el botón), la fuente enciende los raíles de 12, 5 y 3,3 V. El probador hace lo mismo. Tolerancia : la norma ATX admite ±5 %. Por ejemplo, el de 12 V vale entre 11,40 y 12,60 V. Si un raíl se sale, el PC se cuelga o se apaga solo. 
+  [bench] En el banco: mide la fuente de Iker en el probador (negra siempre a un cable negro)
+  [ask choice] Con el probador apagado, solo el cable morado tenía tensión. ¿Por qué?
+     opciones: Porque está roto y deja escapar tensión sin ningún control | Es el 5VSB: 5 V de reposo para que la placa vigile el botón | Porque el morado es masa, y la masa siempre tiene 5 V (buena 1)
+     pista: Con el PC apagado, ¿quién está pendiente de que pulses el botón de encendido? Algo tiene que seguir alimentado.
+     ok: ¡Por eso el PC «apagado» sigue gastando un poquito!
+  [ask choice] ¿Qué hace el probador cuando lo enciendes?
+     opciones: Une el verde (PS_ON) a masa, como la placa al pulsar el botón | Mete 230 V por el cable verde para despertar la fuente | Carga una batería interna que alimenta los raíles (buena 0)
+     pista: Míralo en el apunte (H): el cable verde.
+     ok: Exacto: PS_ON a masa = fuente encendida.
+  [ask choice] Con la tolerancia ATX de ±5 %, ¿entre qué valores tiene que estar el raíl de 5 V?
+     opciones: Entre 4,75 y 5,25 V | Entre 4,95 y 5,05 V | Entre 4 y 6 V (buena 0)
+     pista: El 5 % de 5 V es 0,25 V.
+     ok: Bien calculado.
+  [ask choice] ¿Qué raíl de la fuente de Iker está fuera de tolerancia?
+     opciones: 12 V (amarillo) | 5 V (rojo) | 3,3 V (naranja) | Ninguno: está bien (buena 0)
+     pista: 12 V: de 11,40 a 12,60; 5 V: de 4,75 a 5,25; 3,3 V: de 3,14 a 3,47.
+     pista: Compara cada medida de la pizarra con su margen.
+     ok: ¡Ahí está el culpable!
+  [ask num] ¿Cuántos voltios le faltan a ese raíl para llegar a sus 12 V? [V]
+     pista: Tensión nominal − tensión medida.
+     ok: Demasiado: con la gráfica a tope, se cae y el PC se apaga.
+  [ask choice] ¿Qué le dices a Iker?
+     opciones: Que abra la fuente y cambie el condensador del raíl que falla | Que cambie la fuente entera: está fuera de tolerancia y no se abre | Que la pruebe en otro enchufe: el raíl bajo será culpa de la red de casa (buena 1)
+     pista: ¿Se abre una fuente?
+     ok: Fuente nueva pedida. ¡Mil gracias! 🙏
+  real: Las fuentes se prueban con un probador, sin abrirlas y sin trucos con clips. Por dentro guardan tensiones peligrosas aunque estén desenchufadas.
+
+== 5.3 (63) «Cada cable a su sitio» who=iker hora=11 sitio=lavadero
+  [img pc]
+  them> ¡Fuente nueva! 📦 Pero viene con un montón de cables y me da miedo enchufar alguno mal y quemarlo todo.
+  lola> Hace bien en tener miedo: el EPS y el PCIe se parecen mucho. Apunte, y al banco.
+  [card] Los conectores de la fuente ::  24 pines (20+4) : el grande, a la placa base. Lleva todos los raíles, el 5VSB y el PS_ON. EPS 4+4 pines : a la CPU, arriba a la izquierda de la placa. 12 V. PCIe 6+2 pines : a la tarjeta gráfica. También 12 V. Se parece al EPS, pero no son iguales . SATA : plano y en forma de L, para discos y SSD SATA. Molex : antiguo, para ventiladores y aparatos viejos. Un conector bien elegido entra sin forzar. Si hay que apretar mucho, no es el suyo. 
+  [bench] En el banco: conecta cada cable de la fuente en su sitio
+  [ask choice] ¿Qué conector alimenta la CPU?
+     opciones: El PCIe 6+2 pines | El EPS 4+4 pines | El SATA (buena 1)
+     pista: Míralo en el apunte (H).
+     ok: Apuntado.
+  [ask choice] Un conector no entra a la primera. ¿Qué haces?
+     opciones: Apretar más fuerte: los conectores nuevos van duros | No forzar: mirar su forma y sus pines y buscar su sitio | Cortar la pestaña de plástico, que solo es para el transporte (buena 1)
+     pista: Lo dice la última línea del apunte.
+     ok: Bien. Forzar es la forma más rápida de quemar algo.
+  [ask choice] El Molex no iba en ningún sitio. ¿Para qué sirve?
+     opciones: Para la gráfica moderna, como ayuda al conector PCIe | Conector antiguo, para ventiladores y aparatos viejos | Para la placa base, si no llega el conector de 24 pines (buena 1)
+     pista: El banco te lo dijo al intentar ponerlo.
+     ok: Pues se queda recogido con una brida.
+  [ask choice] ¿Qué tensión llevan sobre todo el EPS de la CPU y el PCIe de la gráfica?
+     opciones: 3,3 V | 5 V | 12 V (buena 2)
+     pista: Lo que más consume va por el raíl…
+     ok: ¡Montado y funcionando! 🎉
+  real: Antes de conectar o desconectar nada dentro del PC, se apaga y se desenchufa de la pared.
+
+== 5.4 (64) «¿Qué fuente compro?» who=iker hora=12 sitio=dormitorio
+  [img pc]
+  them> La fuente vieja era de las baratas. Ahora quiero una buena 💪. En la tienda las hay de 450, 550, 650, 750 y 850 W. ¿Cuál compro?
+  them> Te paso lo que gasta cada pieza a tope: CPU 65 W, gráfica 160 W y el resto (placa, RAM, discos y ventiladores) 80 W.
+  [card] Elegir una fuente ::  1. Suma lo que consume cada pieza a tope. 2. Añade un 30 % de margen (× 1,3): la fuente trabaja más fresca y aguanta los picos. 3. Elige la primera fuente que llegue a esa cifra. Rendimiento : ninguna fuente convierte el 100 %. Una 80 PLUS Gold aprovecha un 90 %: para dar 450 W a las piezas, pide al enchufe 450 ÷ 0,9 = 500 W. Los 50 W que faltan se convierten en calor dentro de la fuente. Lo que pide al enchufe = lo que da a las piezas ÷ rendimiento. 
+  [ask num] ¿Cuántos vatios suman todas las piezas a tope? [W]
+     pista: Suma los tres datos de la pizarra.
+     ok: Vale, ¿y ahora?
+  [ask num] Con un 30 % de margen, ¿cuántos vatios debería poder dar la fuente? [W]
+     pista: × 1,3
+     pista: 305 × 1,3 = ?
+     ok: Entendido.
+  [ask choice] ¿Qué fuente le recomiendas?
+     opciones: 450 W | 550 W | 650 W | 750 W | 850 W (buena 0)
+     pista: La primera que llegue a la cifra con margen.
+     pista: Más grande no es mejor: cuesta más y a poca carga rinde peor.
+     ok: ¡Comprada, y con 80 PLUS Gold! 😎
+  them> Jugando, mis piezas piden unos 240 W. Y la fuente es Gold: rendimiento del 90 %.
+  [ask num] ¿Cuántos vatios pedirá la fuente al enchufe mientras juego? [W]
+     pista: Lo que pide al enchufe = lo que da ÷ rendimiento.
+     pista: 240 ÷ 0,9 = ?
+     ok: Vamos a comprobarlo en el cuadro.
+  [goal] Enciende el PC del dormitorio (está jugando) y apunta los amperios del C2 en el cuadro
+  [ask num] Multiplica 230 × los amperios del C2. ¿Cuántos vatios salen? [W]
+     pista: P = V × I.
+     ok: Lo que calculaste, más los 10 W del router, que va por el mismo circuito. ¡Cuadra!
+  [goal] Apaga el PC
+  [ask choice] La fuente pide al enchufe más vatios de los que da a las piezas. ¿Dónde van los que faltan?
+     opciones: Vuelven a la red por el cable y la compañía te los descuenta luego | Se vuelven calor dentro de la fuente: por eso lleva ventilador | Se guardan en la fuente para cuando se vaya la luz (buena 1)
+     pista: ¿Por qué crees que la fuente lleva ventilador?
+     ok: Por eso una fuente eficiente gasta menos y hace menos ruido. ¡Gracias, figura! 🏆
+  real: Una fuente barata sin certificación puede no dar lo que promete y llevarse por delante el PC. Mejor una con certificación 80 PLUS de una marca conocida.
+
+######## Capítulo 6 · El cuadro (Nuevas habilidades)
+  [lola] Ya sabes medir, calcular y lo que pide un PC. Ahora vamos a entender el cuadro de verdad: qué protege cada palanca y por qué salta.
+  [mama] Carmen me ha dicho en el portal que llegan vecinos nuevos al 3.º A y que te va a pedir ayuda.
+
+== 6.1 (9) «Mudanza: ¿dónde enchufo cada cosa?» who=carmen hora=10 sitio=pasillo
+  [img cajas]
+  them> Hola, electricista 📦 Han llegado los nuevos del 3.º A y el camión de la mudanza ha dejado todo en el pasillo.
+  them> El piso es igual que el tuyo y tiene 5,75 kW contratados. ¿Les ayudas a enchufar cada aparato en su circuito? Que luego salta todo y me llaman a mí…
+  lola> Ojo: si enchufas algo en un circuito que no le toca, la instalación queda en peligro y hay que empezar la mudanza de cero. Repasa el apunte antes.
+  [card] Los 5 circuitos de una vivienda ::  El reglamento (ITC-BT-25) reparte la casa en circuitos. Cada uno lleva su PIA y un cable de la sección justa: Circuito Para qué PIA Cable C1 Iluminación 10 A 1,5 mm² C2 Enchufes de uso general 16 A 2,5 mm² C3 Cocina y horno 25 A 6 mm² C4 Lavadora, lavavajillas y termo 20 A 4 mm² C5 Baño y enchufes de cocina 16 A 2,5 mm² Cada enchufe lleva el color y la etiqueta de su circuito. Si te equivocas, toca empezar la mudanza de cero. 
+  [ask num] Antes de nada, para que me quede tranquila: el horno y la vitro van juntos en el C3. ¿De cuántos amperios es su PIA? [A]
+     pista: Mira el apunte o el propio cuadro del pasillo.
+     pista: Es el circuito que más potencia lleva de toda la casa.
+     ok: Vale, vale. ¡A por las cajas!
+  [goal] Lleva cada caja a su enchufe (0/10). Coge con E y enchufa con E
+  [goal] Enciende el horno y la vitro a la vez: el C3 tiene que aguantar
+  [goal] Apaga el horno y la vitro
+  [ask choice] ¿Por qué la lavadora y el termo van en su propio circuito (C4) y no en los enchufes normales del C2?
+     opciones: Porque son de agua, y el agua necesita un circuito especial aparte | Gastan mucha potencia mucho rato: cable de 4 mm² y PIA de 20 A | Porque así la factura los cobra aparte, a otro precio (buena 1)
+     pista: Mira cuántos vatios tienen la lavadora y el termo.
+     pista: Más vatios → más amperios → hace falta más cable.
+     ok: ¡Gracias! Los nuevos te van a invitar a la fiesta de bienvenida 🎉
+  real: En una mudanza de verdad no hay que tocar el cuadro: basta con enchufar cada aparato en su sitio. Si una toma está suelta o quemada, se avisa a un electricista.
+
+== 6.2 (10) «La habitación gamer» who=iker hora=20.5 sitio=dormitorio
+  [img gamer]
+  them> ¡Ey, crack! 🎮 Esta noche juego la final de un torneo online y en mi cuarto hace un frío que pela.
+  them> En mi cuarto tendré encendidos el PC, el monitor y la estufa. Y mi madre estará en el salón con el radiador y la tele.
+  them> Tenemos 5,75 kW contratados, así que por el contador no hay problema. ¿Pero saltará algo del cuadro? ¡No me puedo desconectar en plena final!
+  lola> Tu casa es igual que la de Iker, así que pruébalo en la tuya. Todo eso va por el C2. Para calcular su corriente necesitas los vatios de cada cosa: lee las etiquetas (Q). El router también cuenta, que está siempre encendido.
+  [goal] Lee las etiquetas (Q) de: PC gamer, monitor, estufa, radiador de aceite, tele, router wifi (dormitorio y salón) · 0/6
+  [card] Sobrecarga y parte térmica ::  Todos los enchufes del salón y del dormitorio son del mismo circuito: el C2 , con PIA de 16 A . Sus corrientes se suman: I = suma de W ÷ 230 . Si pasa un poco más de la cuenta (una sobrecarga ), salta la parte térmica del PIA. Es lenta : por encima de 1,13 veces la In tarda un rato (en el juego, de 20 a 30 min si te pasas poco). Barra verde: por debajo del 80 %. Amarilla: del 80 al 100 %. Roja: te estás pasando. 
+  [ask num] Con todo eso encendido, ¿cuántos amperios pasarán por el C2? [A]
+     pista: Suma todos los vatios del C2 y divide entre 230.
+     pista: Total: 4.450 W.
+     pista: 4.450 ÷ 230 = ?
+     ok: Uf, eso suena a mucho… ¿y qué pasará?
+  [ask choice] Con esa corriente y un PIA de 16 A, ¿qué va a pasar?
+     opciones: Nada: el C2 aguanta sin problema | Salta al instante, como en un cortocircuito | Salta, pero tras un rato: es una sobrecarga (buena 2)
+     pista: Compara tu resultado con los 16 A del PIA.
+     pista: Por encima de 1,13 × In (unos 18 A) la parte térmica acaba saltando. Para que salte al instante haría falta un cortocircuito: 160 A o más.
+     ok: ¿En serio? Vale, lo encendemos todo a ver si tienes razón…
+  [goal] Enciende PC, monitor y estufa (dormitorio), y radiador y tele (salón)
+  [goal] Mira el amperímetro del C2 y espera… (unos 20-30 min de juego; R acelera)
+  them> NOOOO, se me ha ido todo 😭 Menos mal que era el calentamiento. ¿Cómo lo arreglo?
+  lola> Reparte la carga: con 16 A no caben a la vez la estufa, el radiador, el PC y la tele. Apaga lo que sobre y luego sube el C2.
+  [goal] Apaga lo que sobre para que el C2 baje de 16 A, pero con el PC encendido
+  [goal] Sube el C2 en el cuadro y comprueba que aguanta 5 min (0/5)
+  [ask choice] Para mi blog de gamer: ¿qué parte del magnetotérmico ha saltado y por qué?
+     opciones: La parte magnética, porque había un cortocircuito | La parte térmica, porque había una sobrecarga | El diferencial, porque había una fuga a tierra (buena 1)
+     pista: ¿Ha saltado al instante o ha tardado?
+     pista: Lenta = térmica. Instantánea = magnética.
+     ok: GG 🏆 ¡Te debo una partida!
+  real: Nada de regletas en cascada (una enchufada en otra) para enchufar más cosas: el cable de la regleta se calienta. Si el PIA salta, se reparte la carga; no se cambia por uno más grande.
+
+== 6.3 (11) «Chispazo con la lámpara vieja» who=pili hora=12 sitio=salonVentana
+  [img lampara]
+  them> ¡Ay, qué susto! 😨 He sacado del trastero la lámpara de pie de mi madre. El cable está un poco pelado cerca del enchufe…
+  them> La enchufé y ¡FLASH! Chispazo y se fue la luz del salón. Ya la he desenchufado. ¿Puedes venir a mirarla? (Y traer pan, ya que estás.)
+  lola> Regla de oro: algo que ha dado un chispazo no se vuelve a enchufar sin medirlo antes. Ve al salón, apunta a la lámpara y pulsa E para medirla con el polímetro.
+  [card] Cortocircuito y parte magnética ::  En un cortocircuito la fase y el neutro se tocan sin pasar por el aparato. La resistencia es casi cero, así que la corriente se dispara a cientos de amperios. Lo detecta la parte magnética del PIA, que salta al instante . En los PIA de curva C, salta seguro cuando la corriente llega a 10 × In . Con el polímetro en continuidad (🔊), un cable sano entre las dos patillas de una lámpara no pita: la bombilla tiene resistencia. Si pita (casi 0 Ω), hay cortocircuito. 
+  [bench] Mide con el polímetro entre las dos patillas del enchufe de la lámpara (E sobre la lámpara)
+  [ask choice] ¡Ha pitado! ¿Qué le pasa a mi lámpara?
+     opciones: Nada: pitar significa que el cable está entero | La fase y el neutro se tocan: hay un cortocircuito | La bombilla está fundida y el filamento se ha cortado (buena 1)
+     pista: Casi 0 Ω entre las dos patillas: ¿por dónde pasaría la corriente?
+     pista: Sin pasar por la bombilla, directa de un cable al otro.
+     ok: ¡Madre mía! ¿Y por eso saltó tan rápido?
+  [ask choice] Por eso saltó el PIA del C2. ¿Cómo saltó?
+     opciones: Tras 20-30 minutos, por la parte térmica | Al instante, por la parte magnética | No fue el PIA, fue el contador (buena 1)
+     pista: En un cortocircuito, ¿la corriente es un poco más grande o muchísimo más grande?
+     ok: Ya veo…
+  [ask num] El PIA del C2 es de 16 A y curva C. ¿A partir de cuántos amperios salta seguro la parte magnética? [A]
+     pista: La parte magnética salta seguro con 10 veces la In.
+     pista: 10 × 16 = ?
+     ok: ¡Cuánta corriente! Normal que hiciera chispas.
+  lola> Vamos a comprobarlo, pero solo porque es un juego: en la vida real, NUNCA. Enchufa la lámpara (E sobre ella) y luego sube el C2.
+  [goal] Enchufa la lámpara (E) y sube el C2 en el cuadro: mira cómo salta al instante
+  [goal] Desenchufa y retira la lámpara (E sobre ella)
+  [goal] Sube el C2 en el cuadro
+  [goal] Comprueba que la tele vuelve a funcionar
+  [ask choice] Para que no se me olvide: una sobrecarga y un cortocircuito, ¿cuál hace saltar la parte térmica, la lenta?
+     opciones: El cortocircuito | La sobrecarga | Los dos igual (buena 1)
+     pista: La térmica actúa cuando el cable se va calentando poco a poco.
+     ok: ¡Gracias! La lámpara, al punto limpio. Y el pan, ¿lo has traído? 🥖
+  real: Si un aparato da un chispazo, no se vuelve a enchufar. Y si al subir el PIA vuelve a saltar, se deja bajado y se llama a un electricista.
+
+== 6.4 (12) «El vecino quiere poner un PIA de 25 A» who=raul hora=9 sitio=pasillo
+  [img pia]
+  them> Buenas. Soy Raúl, el del 4.º A 🔧. Estoy harto de que me salte el C2 en invierno.
+  them> He comprado un PIA de 25 A en la ferretería y lo he cambiado yo mismo. Problema resuelto, ¿no? Mi cuñado dice que es peligroso, pero desde entonces no ha saltado ni una vez.
+  lola> Mmm… Vamos a demostrarle a Raúl lo que pasa. Para probarlo en tu casa, he puesto en tu C2 un PIA de 25 A como el suyo. Primero, los vatios de todo lo que tiene en el C2: lee las etiquetas (Q).
+  [goal] Lee las etiquetas (Q) de: estufa, radiador de aceite, calefactor, PC gamer, monitor, tele, router wifi (dormitorio y salón) · 0/7
+  [card] El PIA protege el cable ::  El magnetotérmico (PIA) protege los cables de la instalación, no a las personas. Se elige según lo que aguanta el cable. El cable de 2,5 mm² del C2 aguanta de forma continua unos 20 A sin pasar de 70 °C , el máximo para su aislante de PVC (valor orientativo: depende de cómo esté instalado). Por eso lleva un PIA de 16 A , con margen. Con un PIA de 25 A podrían pasar 22, 23 o 24 A durante horas sin que salte nada… y el cable se cuece dentro de la pared. 
+  [ask num] A ver, tú que sabes tanto: con todo encendido, ¿cuántos amperios pasan por mi C2? [A]
+     pista: Suma los vatios y divide entre 230.
+     pista: Total: 5.550 W.
+     ok: ¿Y qué? Mi PIA es de 25 A, me sobra.
+  [ask choice] Con mi PIA de 25 A y esa corriente, ¿qué pasa?
+     opciones: Salta enseguida por la parte magnética del PIA | Salta por la parte térmica, aunque tarda un buen rato en hacerlo | No salta, y el cable se calienta más de lo que aguanta (buena 2)
+     pista: Compara la corriente con 25 A: solo salta por encima de 1,13 × In.
+     pista: 24,13 ÷ 25 = 0,97. Pero el cable de 2,5 mm² solo aguanta unos 20 A…
+     ok: Pues enciéndelo todo y lo vemos, sabelotodo.
+  [goal] Enciende estufa, calefactor y PC (dormitorio), y radiador y tele (salón)
+  [goal] Mira el termómetro del cable en la caja de registro del dormitorio y espera a que pase de 70 °C
+  them> Vale, vale… ¿80 grados dentro de mi pared? 😰 Arréglalo, por favor.
+  [goal] Baja el IGA en el cuadro para trabajar sin tensión
+  [goal] Cambia el PIA del C2 por uno de 16 A (apunta al C2 y pulsa E)
+  [goal] Sube el IGA, déjalo todo encendido y comprueba que ahora el PIA corta
+  [ask choice] Para que se lo explique a mi cuñado: ¿a quién protege el magnetotérmico?
+     opciones: A las personas que tocan un enchufe o un cable | A los aparatos enchufados, para que no se estropeen ni se quemen | A los cables de la instalación, para que no se calienten (buena 2)
+     pista: 230 mA por el cuerpo de una persona ya son peligrosísimos, y un PIA de 16 A ni se entera.
+     pista: Se elige según la sección del cable.
+     ok: Vale, tenías razón. Y mi cuñado también 🙄 Gracias.
+  real: Cambiar un PIA es trabajo de un electricista: se corta, se comprueba que no hay tensión, y nunca se pone un PIA más grande de lo que aguanta el cable.
+
+######## Capítulo 7 · Lo que te puede matar (Nuevas habilidades)
+  [lola] Hoy no hay bromas: este capítulo es el más importante. Vamos a ver lo que puede hacer daño a una persona.
+  [noa] En clase nos han puesto un vídeo de seguridad y me he quedado blanca.
+  [lola] Respeto, sí. Miedo, no. Y la regla de oro, siempre: antes de tocar, cortar y comprobar.
+
+== 7.1 (13) «La lavadora da calambre» who=pili hora=16.5 sitio=lavadero
+  [img calambre]
+  them> Hola otra vez, soy Pili, la del 1.º C (la de la lámpara 🙈). Ahora es la lavadora: cuando la toco noto como un hormigueo en la mano 😨 ¿Es normal?
+  lola> ¡No es normal! Que nadie la toque. Lo primero, siempre: cortar. Tu casa es igual que la de Pili y tiene la misma avería: baja el C4, el circuito de la lavadora, en tu cuadro.
+  [goal] Corta: baja el C4 en el cuadro
+  [card] La toma de tierra ::  Los aparatos con carcasa de metal llevan un tercer cable: la tierra , verde y amarillo. Une la carcasa con unas picas clavadas en el suelo del edificio. Colores : fase, marrón (o negro o gris); neutro, azul; tierra, verde y amarillo. Si por una avería la fase toca la carcasa, con tierra la corriente se va por el cable verde-amarillo y el diferencial salta al instante. Sin tierra , la carcasa se queda con tensión esperando a que alguien la toque. El cuerpo tiene resistencia, pero no mucha (valores orientativos): unos 5.000 Ω o más con la piel seca y unos 1.000 Ω mojado. Mojado, con 230 V pasarían 230 ÷ 1.000 = 0,23 A = 230 mA: muy peligroso. 
+  [bench] En el banco: simula la avería con el maniquí de pruebas
+  [ask num] Sin tierra y con el suelo mojado (1.000 Ω), ¿cuántos mA pasarían por una persona que toca la carcasa? [mA]
+     pista: I = V ÷ R = 230 ÷ 1.000, en amperios.
+     pista: Pásalo a mA: × 1.000.
+     ok: Muchísimo. Por eso es tan importante la tierra.
+  [ask num] Con la tierra conectada (20 Ω), ¿cuántos amperios se van por el cable de tierra? [A]
+     pista: I = V ÷ R.
+     pista: 230 ÷ 20 = ?
+     ok: Una fuga enorme: el diferencial salta al momento.
+  [ask choice] ¿Por qué le hacía cosquillas la lavadora a Pili?
+     opciones: Por la electricidad estática que acumula la ropa al girar | La fase tocaba la carcasa y la tierra estaba suelta | Porque gasta mucho y lo que sobra sale por la carcasa (buena 1)
+     pista: ¿Qué cable has tenido que conectar en el banco?
+     ok: ¡Madre mía! Menos mal que te escribí 😰
+  lola> Ya he ido a casa de Pili y le he conectado la tierra, con todo cortado. En tu casa también está hecho. Ahora mira qué hace el diferencial.
+  [goal] Sube el C4 en el cuadro y mira qué pasa
+  [ask choice] ¿Qué ha pasado al subir el C4?
+     opciones: Ha saltado el C4 por la sobrecarga de la lavadora | La fuga se va por la tierra y salta el diferencial al instante | Ha cortado el contador porque la lavadora pide demasiada potencia (buena 1)
+     pista: ¿Qué palanca está abajo ahora?
+     ok: Eso es: la tierra y el diferencial trabajan en equipo.
+  [goal] Desenchufa la lavadora (E sobre ella) y rearma el diferencial
+  [ask choice] ¿Qué tiene que hacer Pili ahora?
+     opciones: Seguir usándola: con la tierra puesta ya no hay ningún peligro | No usarla y llamar al servicio técnico: la avería sigue ahí | Quitar la toma de tierra del enchufe para que no salte (buena 1)
+     pista: La fase sigue tocando la carcasa.
+     ok: ¡Ya he llamado al técnico! Gracias, cielo 💐
+  real: Si un aparato da calambre, no se toca: se corta en el cuadro y se llama al servicio técnico o a un electricista. Nunca se quita la tierra ni se usan adaptadores sin ella.
+
+== 7.2 (14) «El portero de la discoteca» who=lola hora=16 sitio=cuadro
+  [img portero]
+  them> Hoy te presento al portero de la discoteca de tu casa: el diferencial 🕺
+  [card] El diferencial ::  El diferencial (ID) es como el portero de una discoteca: cuenta la gente que entra y la que sale. Si entran 100 y salen 97, ¡faltan 3! Compara la corriente que va por la fase con la que vuelve por el neutro. Si vuelve menos, es que una parte se escapa por otro camino (por la tierra… o por una persona): fuga = va − vuelve . El de casa salta seguro con 30 mA de fuga, en milésimas de segundo. (En la realidad puede saltar ya entre 15 y 30 mA; en el juego, el límite es 30 mA.) Los aparatos normales tienen fugas pequeñitas (1 o 2 mA). Muchos juntos pueden sumar bastante. 
+  them> En la pantalla del cuadro, la columna ID te dice cuánto va, cuánto vuelve y la fuga. Vamos a verlo.
+  [goal] Enciende la tele, el PC y la lavadora, y apunta la fuga del ID en la pantalla del cuadro (E)
+  [ask choice] Con esa fuga, ¿salta el diferencial?
+     opciones: Sí: cualquier fuga lo hace saltar | No: es mucho menos de 30 mA (buena 1)
+     pista: ¿A partir de cuántos mA salta?
+     ok: Bien. Son las fuguitas normales de los aparatos.
+  them> Raúl me ha traído un calefactor viejo. En el taller le medí una fuga de 40 mA. Lo tienes en el dormitorio.
+  [ask choice] Si enciendes el calefactor con lo demás encendido, ¿saltará el diferencial?
+     opciones: Sí | No (buena 0)
+     pista: Suma la fuga de la pizarra y la del calefactor.
+     pista: Compara con 30 mA.
+     ok: Vamos a comprobarlo.
+  [goal] Enciende el calefactor del dormitorio. Si salta el diferencial, apaga el calefactor y vuelve a subirlo
+  [ask num] Una lavadora pierde 20 mA y un termo, 28 mA, y están los dos encendidos. ¿Cuántos mA de fuga ve el diferencial? [mA]
+     pista: Las fugas se suman.
+     ok: Exacto.
+  [ask choice] Y con esa fuga, ¿salta?
+     opciones: Sí: pasa de 30 mA | No: no llega a 30 mA (buena 0)
+     pista: Compara con 30 mA.
+     ok: Salta. Por eso a veces el diferencial «salta solo»: hay que buscar qué aparato pierde.
+  [ask choice] ¿Qué compara el diferencial?
+     opciones: La potencia que pide la casa con la potencia contratada | La corriente que va por la fase y la que vuelve por el neutro | La tensión de la fase con la tensión del neutro (buena 1)
+     pista: Piensa en el portero que cuenta.
+     ok: Correcto.
+  [ask choice] ¿Por qué el magnetotérmico (PIA) no protege a las personas de una fuga?
+     opciones: El PIA salta con amperios; 30 mA por una persona ni lo nota | Porque el PIA es más lento: tarda minutos en saltar | Sí que las protege, igual que el diferencial, pero más tarde (buena 0)
+     pista: ¿Cuántos mA son 16 A?
+     ok: ¡Ya conoces al portero! 🕺
+  real: Pulsa el botón T del diferencial una vez al mes: si no salta, llama a un electricista. Y si salta y no sabes por qué, no lo fuerces: busca el aparato que pierde o llama a un profesional.
+
+== 7.3 (15) «La trampa» who=raul hora=11.5 sitio=banco
+  [img trampa]
+  them> ¡Buenas otra vez! Raúl, el del PIA de 25 A 😅🔧. Oye, que yo con el diferencial ya no corto nada: si toco algo, salta y listo. ¿A que sí?
+  lola> Raúl es muy manitas… y muy peligroso 😬. Enséñale la trampa con el maniquí de pruebas del banco.
+  [card] La trampa del diferencial ::  El diferencial solo ve las corrientes que se escapan (las que van y no vuelven). Si una persona toca la fase y algo conectado a tierra (una tubería, el suelo), la corriente se escapa por ella: hay fuga y el ID salta. Pero si toca la fase y el neutro a la vez , estando aislada del suelo, la corriente va por una mano y vuelve por la otra: no falta nada y el ID no salta. Para el circuito, esa persona es un aparato más. Y el PIA tampoco salta: 230 mA es poquísimo para él. Por eso la regla de oro no es «tengo diferencial», sino cortar y comprobar antes de tocar. 
+  [bench] En el banco: prueba los dos casos con el maniquí aislado del suelo
+  [ask num] Tocando la fase y el neutro, la corriente que va es 230 mA y la que vuelve, 230 mA. ¿Cuánta fuga ve el diferencial? [mA]
+     pista: Fuga = va − vuelve.
+     ok: Cero. Para el portero no falta nadie.
+  [ask choice] Entonces, en ese caso, ¿salta el diferencial?
+     opciones: Sí: pasan 230 mA, mucho más de 30 mA | No: no hay fuga, va y vuelve lo mismo (buena 1)
+     pista: ¿Supera la fuga los 30 mA?
+     ok: Esa es la trampa.
+  [ask choice] ¿Y el magnetotérmico de 16 A?
+     opciones: Salta al instante por la parte magnética | Tampoco salta: 0,23 A es poquísimo para él (buena 1)
+     pista: 230 mA = 0,23 A.
+     ok: Ninguno de los dos se entera.
+  them> Vaaale… ¿y entonces qué hago para cambiar mi enchufe?
+  [ask choice] ¿Qué le dices a Raúl?
+     opciones: Que con diferencial no pasa nada: siempre salta a tiempo | Que corte en el cuadro, compruebe sin tensión y, si duda, llame a un electricista | Que trabaje con guantes de fregar y sobre una alfombra de goma seca (buena 1)
+     pista: La regla de oro está al final del apunte.
+     ok: Vale, vale… lo he pillado 😅
+  lola> Y ya que estás: comprueba que tu diferencial funciona. Tiene un botón de prueba.
+  [goal] Pulsa el botón T del diferencial y vuelve a subirlo
+  [ask choice] ¿Cada cuánto conviene pulsar el botón T del diferencial?
+     opciones: Nunca: se puede estropear | Una vez al mes, más o menos | Solo cuando salta (buena 1)
+     pista: Lo dice el apunte de la misión anterior.
+     ok: ¡Raúl convencido! Misión casi imposible 🏆
+  real: El diferencial salva vidas, pero no protege de todo. Antes de tocar una instalación: cortar en el cuadro, comprobar que no hay tensión y, si hay dudas, llamar a un electricista.
+
+== 7.4 (16) «Cambia la lámpara del pasillo» who=abuela hora=18.5 sitio=pasillo
+  [img aplique]
+  them> Cariño, se me ha roto la lámpara del pasillo. Mi nieto dice que la cambia él en un momento, con la luz encendida, «que así ve mejor» 😅
+  lola> ¡Ni se le ocurra! Antes de tocar nada de la instalación hay unas reglas de oro. Te las mando.
+  [card] Cortar y comprobar ::  Antes de tocar cualquier cosa de la instalación: 1. Cortar el circuito en el cuadro (bajar su PIA). Apagar el interruptor de la pared no basta: a veces corta el neutro y la fase sigue llegando. 2. Avisar : una nota en el cuadro para que nadie lo vuelva a subir. 3. Comprobar con un buscapolos o un polímetro que de verdad no hay tensión. 4. Trabajar o, si hay la más mínima duda, llamar a un electricista . Nunca: puentear el diferencial, enchufar regletas unas en otras ni trabajar con tensión «con cuidado». 
+  [ask order] Ordena los pasos para cambiar la lámpara con seguridad.
+     pista: Lo primero, siempre, es cortar.
+     pista: Comprobar va justo antes de tocar.
+     ok: ¡Así se hace!
+  [ask choice] ¿Por qué no basta con apagar el interruptor del pasillo?
+     opciones: Puede cortar solo el neutro y dejar la fase; y alguien lo encendería | Porque el interruptor solo corta la luz, no la tensión del cable | Sí que basta: sin luz encendida no puede pasar corriente (buena 0)
+     pista: Míralo en el punto 1 del apunte.
+     ok: Exacto. Por eso se corta en el cuadro.
+  [goal] Corta: baja el C1 (alumbrado) en el cuadro
+  [goal] Comprueba con el buscapolos que no hay tensión: E en el interruptor del pasillo
+  lola> Sin tensión y comprobado. Como es la primera vez, la cambio yo y tú miras. Listo: lámpara nueva.
+  [goal] Quita la nota, sube el C1 y comprueba que la luz del pasillo funciona
+  [ask choice] ¿Cuál de estas cosas NO se hace nunca?
+     opciones: Cortar en el cuadro antes de tocar | Puentear el diferencial porque salta mucho | Comprobar con el buscapolos (buena 1)
+     pista: Una de ellas quita la protección de las personas.
+     ok: ¡Qué luz más bonita! Y nadie se ha llevado un susto 💡
+  real: Cortar, comprobar y, si hay dudas, llamar a un electricista. Si eres menor, nunca trabajes en la instalación sin un profesional al lado.
+
+######## Capítulo 8 · Que no se apague nunca (La recompensa)
+  [noa] ¿Te conectas esta noche a jugar online?
+  [me] Si no se va la luz… En el portal hay cortes de un segundo cada dos por tres y Carmen está desesperada.
+  [noa] Jajaja, pues ya tienes deberes 😂
+
+== 8.1 (81) «Un apagón de 2 segundos» who=carmen hora=16 sitio=salonTV
+  [img sai]
+  them> Hola otra vez 👋. Tengo un problema en la portería: cada vez que hay un microcorte de luz, aunque dure 2 segundos, el router y la grabadora de las cámaras del portal se reinician. ¡Y se pierden minutos de grabación! 😩
+  lola> En tu salón tienes el mismo router y la misma grabadora. Simula el microcorte bajando el C2, que es el circuito de esos enchufes.
+  [goal] Baja el C2 en el cuadro y mira el router y la grabadora del salón
+  [ask choice] ¿Qué les ha pasado al router y a la grabadora?
+     opciones: Siguen encendidos: la red de la calle tarda en vaciarse | Se han apagado: sin red, no tienen de dónde sacar electricidad (buena 1)
+     pista: Mira sus lucecitas.
+     ok: Eso me pasa a mí cada dos por tres.
+  [goal] Vuelve a subir el C2
+  [card] El SAI ::  Un SAI (sistema de alimentación ininterrumpida) se enchufa a la pared, y los aparatos delicados se enchufan a él. Por dentro tiene tres partes: 🔋 Una batería , que guarda energía en continua. 🔌 Un cargador , que la mantiene llena mientras hay red. 🔁 Un inversor , que convierte la continua de la batería en alterna de 230 V. Hace lo contrario que la fuente del PC. Si se va la luz, el SAI sigue dando 230 V a lo que tiene enchufado y pita para avisar. 
+  lola> Ya he instalado un SAI en el salón (el aparato negro junto a la tele) y he enchufado a él el router y la grabadora. Prueba otra vez.
+  [goal] Baja otra vez el C2: ¿siguen encendidos el router y la grabadora?
+  [ask choice] Sin red, ¿de dónde sacan ahora la electricidad?
+     opciones: De la batería del SAI | Del contador, que guarda algo de reserva | De los condensadores del propio router (buena 0)
+     pista: ¿Qué parte del SAI guarda energía?
+     ok: ¡Siguen grabando! 🎥
+  [ask choice] La batería da continua, pero el router necesita 230 V de alterna. ¿Quién hace la conversión?
+     opciones: La fuente del PC | El inversor del SAI: convierte continua en alterna | Nadie: el router funciona con cualquier cosa (buena 1)
+     pista: Es lo contrario de lo que hace la fuente del PC.
+     ok: Correcto.
+  [goal] Sube el C2: el SAI vuelve a cargar su batería
+  [ask choice] ¿Qué tres partes tiene un SAI?
+     opciones: Batería, cargador e inversor | Contador, cuadro y diferencial | Pila, bombilla e interruptor (buena 0)
+     pista: Míralo en el apunte (H).
+     ok: ¡Adiós a los microcortes! Te debo una 🙌
+  real: Un SAI se enchufa a un enchufe normal y los aparatos a él. No se abre: su batería y su inversor tienen tensiones peligrosas aunque esté desenchufado.
+
+== 8.2 (82) «¿Cuánto aguanta?» who=carmen hora=10 sitio=salonTV
+  [img sai]
+  them> ¡El SAI es una maravilla! Ahora tengo enchufados a él el router, la grabadora de las cámaras y la tele del portal para verlas. Pero si un día el apagón es largo… ¿cuánto aguanta? ⏱️
+  lola> En tu salón está montado igual. Necesitas los vatios de lo que va enchufado al SAI y los datos de sus baterías.
+  [goal] Lee las etiquetas (Q) de: router wifi, grabadora de cámaras, tele (salón) · 0/3
+  them> La pegatina de debajo del SAI dice: 1 batería de 12 V y 7 Ah.
+  [card] Energía de la batería y autonomía ::  La energía que guarda una batería: Wh = V × Ah . Una de 12 V y 9 Ah guarda 108 Wh. Con dos baterías en serie (como las pilas), se suman los voltios: 24 V × 9 Ah = 216 Wh. El inversor pierde algo por el camino (rendimiento de ejemplo: 85 %). La autonomía es: minutos = Wh × 0,85 ÷ W de la carga × 60 Cuanto menos enchufes al SAI, más aguanta. 
+  [ask num] ¿Cuántos Wh de energía guardan las baterías del SAI? [Wh]
+     pista: Wh = V × Ah.
+     pista: Es una sola batería de 12 V.
+     ok: Bien.
+  [ask num] ¿Cuántos vatios suman los aparatos enchufados al SAI? [W]
+     pista: Suma los tres de la pizarra.
+     ok: Vale.
+  [ask num] ¿Cuántos minutos aguantará? (rendimiento del 85 %) [min]
+     pista: minutos = Wh × 0,85 ÷ W × 60
+     pista: 84 × 0,85 ÷ 162 × 60 = ?
+     ok: ¿Seguro? Vamos a comprobarlo.
+  lola> Comprobémoslo de verdad: simula un apagón largo bajando el C2 y deja que el SAI se descargue. Yo cronometro.
+  [goal] Baja el C2 y espera a que se agote la batería del SAI (mantén R para ir más rápido)
+  lola> Ha aguantado 1,0 minutos y tú calculaste 26,4. ¡Las cuentas funcionan!
+  [goal] Sube el C2 para que el SAI recargue la batería
+  [ask num] Carmen necesita que aguante al menos 45 minutos. Si quita la tele del SAI y deja solo el router y la grabadora, ¿cuántos minutos aguantaría? [min]
+     pista: La misma fórmula, pero con menos vatios.
+     pista: 84 × 0,85 ÷ 42 × 60 = ?
+     ok: ¡De sobra! La tele, a un enchufe normal.
+  [ask choice] En la etiqueta del SAI pone «600 VA / 360 W». ¿Qué cifra miras para saber cuánto le puedes enchufar?
+     opciones: Los 600 VA | Los 360 W | La suma: 960 (buena 1)
+     pista: Tus cuentas son en vatios.
+     ok: Perfecto. Los VA los dejamos para otro curso 😉
+  real: Las baterías de los SAI se gastan con los años (unos 3 a 5). Si pita sin motivo o aguanta poco, toca cambiarlas: lo hace el servicio técnico.
+
+== 8.3 (83) «¿Qué enchufo al SAI?» who=raul hora=17.5 sitio=salonVentana
+  [img sai]
+  them> Oye, he visto el SAI de la portería. Si aguanta apagones, le pido a Carmen que me deje enchufar ahí mi radiador y así no paso frío cuando se vaya la luz 😎
+  lola> Raúl… 🤦‍♀️ Antes de que lo hagas, lo probamos en tu salón, que está montado igual que la portería: el radiador del salón ya va enchufado al SAI. Ojo, que el SAI da como mucho 360 W.
+  [ask choice] El radiador gasta unos 1.800 W. ¿Qué pasará si lo enciendes enchufado al SAI?
+     opciones: Que calienta, pero vacía la batería del SAI en un ratito de nada | El SAI se sobrecarga y corta: 1.800 W es mucho más que 360 W | Nada: el SAI se adapta y toma de la red lo que le falte (buena 1)
+     pista: Compara 1.800 W con 360 W.
+     ok: Vamos a verlo (sin peligro: el SAI se protege solo).
+  [goal] Enciende el radiador del salón y mira qué hace el SAI
+  [ask choice] ¿Qué les ha pasado al router y a la grabadora?
+     opciones: Nada: siguen con la batería del SAI | Se han apagado también: el SAI ha cortado toda su salida | Se han reiniciado, pero siguen con la red de casa (buena 1)
+     pista: ¿Siguen sus luces encendidas?
+     ok: Por enchufar lo que no es, Carmen se queda sin cámaras.
+  [goal] Apaga el radiador para que el SAI vuelva a funcionar
+  [card] Qué SAI y para qué ::  Qué se enchufa : equipos delicados que no deben apagarse de golpe (PC, router, grabadoras, servidores). Nunca estufas, radiadores ni impresoras láser: piden muchísimos vatios. Tipos de SAI : Off-line : deja pasar la red tal cual y, si se corta, pasa a batería. Barato. Para casa. Interactivo : además corrige las subidas y bajadas de tensión. Para zonas con red inestable. Online (doble conversión): todo pasa siempre por el inversor, sin ningún corte. Para servidores y hospitales. 
+  [ask choice] Para el router y la grabadora de Carmen, contra microcortes y apagones, ¿qué tipo de SAI basta?
+     opciones: Off-line (o interactivo) | Online: el más caro | Ninguno (buena 0)
+     pista: Es para casa, y un instante de conmutación no le afecta.
+     ok: Bien.
+  [ask choice] Para los servidores de un hospital, que no pueden tener ni un instante de corte, ¿qué tipo de SAI?
+     opciones: Off-line: conmuta a batería si se corta | Interactivo: además corrige la tensión | Online (doble conversión) (buena 2)
+     pista: El que pasa siempre por el inversor.
+     ok: Exacto.
+  [ask choice] En una aldea donde la tensión sube y baja a menudo, ¿cuál?
+     opciones: Interactivo: corrige subidas y bajadas | Off-line: conmuta a batería si se corta | Da igual: todos se comportan igual (buena 0)
+     pista: El que corrige la tensión.
+     ok: Correcto.
+  [ask choice] ¿Cuál de estas listas se puede enchufar a un SAI?
+     opciones: Estufa, radiador e impresora láser | PC, router y grabadora de cámaras | Lavadora y horno (buena 1)
+     pista: Equipos delicados y de poco consumo.
+     ok: Vaaale, el radiador a la pared y una manta 🧣
+  real: Nunca se enchufan estufas, radiadores ni impresoras láser a un SAI. Y no se enchufa un SAI a otro SAI ni a una regleta en cascada.
+
+######## Capítulo 9 · Energía del sol (La recompensa)
+  [mama] En la reunión de vecinos han propuesto poner algo en el tejado para ahorrar en la factura.
+  [lola] Ya les he dicho que las cuentas las haces tú 😎
+
+== 9.1 (17) «Placas en el tejado» who=lola hora=12 sitio=terraza
+  [img placas]
+  them> El bloque quiere poner placas solares en el tejado y la comunidad me ha pedido números. Tú me ayudas 😎
+  [card] Placas solares ::  Una placa solar da continua cuando le da el sol. Unidas en serie (como las pilas) suman su tensión: unos 30 V cada una. Un inversor convierte esa continua en alterna de 230 V para la casa. Wp (vatios pico): lo que da una placa a pleno sol. kWp = n.º de placas × Wp ÷ 1.000 Energía al día (aproximada): kWh/día = kWp × horas de sol . En una zona nublada, unas 3,5 h de media; en una media, 4,5; en una muy soleada, 5. Lo que no se gasta en casa en ese momento se entrega a la red como excedente , y se compensa a un precio mucho menor (0,05 €/kWh, precio de ejemplo). De noche, cero. Por eso la casa sigue conectada a la red (o necesita baterías). 
+  them> Las placas son de 400 Wp. En el tejado caben entre 4 y 10. Elige cuántas pondrías y prueba la gráfica moviendo la hora.
+  [bench] En el banco: elige cuántas placas y mira la producción a lo largo del día
+  [ask num] Las placas en serie suman su tensión. Con unos 30 V cada una, ¿cuántos voltios de continua llegan al inversor? [V]
+     pista: Como las pilas en serie: se suman.
+     pista: n.º de placas × 30 V.
+     ok: Bien.
+  [ask num] ¿Cuántos kWp tiene la instalación que has elegido? [kWp]
+     pista: kWp = n.º de placas × Wp ÷ 1.000.
+     ok: Apuntado.
+  [ask num] Con 3,5 horas de sol al día de media, ¿cuántos kWh producirán al día? [kWh]
+     pista: kWh/día = kWp × horas de sol.
+     ok: Bastante, ¿no?
+  [ask num] Si toda esa energía se gasta en casa (sin excedentes), a 0,15 €/kWh (precio de ejemplo), ¿cuánto se ahorra al año (365 días)? [€]
+     pista: kWh/día × 365 × precio.
+     ok: Se lo digo a la comunidad.
+  [ask choice] Las placas dan continua. ¿Qué aparato la convierte en alterna de 230 V para la casa?
+     opciones: El contador | El inversor | El diferencial, que vigila las fugas (buena 1)
+     pista: El mismo que hay dentro del SAI.
+     ok: Exacto: el inversor.
+  [ask choice] A las 3 de la madrugada, ¿cuánto producen las placas, y de dónde sale entonces la luz de casa?
+     opciones: Lo mismo que a mediodía: guardan la energía del día | Nada: la luz sale de la red (o de baterías, si las hay) | La mitad: la luna y las farolas también las cargan un poco (buena 1)
+     pista: Míralo en la gráfica del banco.
+     ok: ¡Informe para la comunidad listo! ☀️
+  real: Las placas y el inversor tienen tensiones de continua peligrosas incluso de día con todo «apagado»: la instalación y el mantenimiento son cosa de instaladores autorizados.
+
+######## Final · La noche de la tormenta (La prueba final y el regreso)
+  [lola] Mañana es el examen práctico para tu certificado. Sin pistas. Confío en ti.
+  [noa] ¡Mucha suerte! Si apruebas, el bocadillo lo pagas tú 😜
+  [mama] Y dicen que mañana por la noche viene una tormenta fuerte… Cena pronto y a dormir, que mañana es el gran día.
+
+== F.1 (90) «El examen de Lola» who=lola hora=10 sitio=banco
+  [img examen]
+  them> Hoy es el día 📋. Examen práctico para tu certificado de «Electricista de confianza del bloque»: 10 pruebas en el banco y en el móvil.
+  them> Sin pistas, pero puedes usar la calculadora (C) y tu cuaderno (📓 en el móvil o tecla N). No se pasa de prueba sin acertar, y cada fallo baja la nota: 0 fallos, Sobresaliente; 1 o 2, Notable; 3 o 4, Bien; 5 o más, Aprobado. ¡Adelante!
+  [ask num] Prueba 1/10 · ¿Cuántos amperios son 4.700 mA? [A]
+  [bench] Prueba 2/10 · En el banco: mide la resistencia R (sin tensión) y la tensión de la batería
+  [ask num] Prueba 3/10 · ¿Cuántos mA pasarán por R cuando se cierre el interruptor? [mA]
+  [bench] Prueba 4/10 · En el banco: enciende el probador y mide los tres raíles de la fuente
+  [ask choice] Prueba 4/10 · ¿Qué raíl está fuera de la tolerancia del ±5 %?
+     opciones: 12 V (amarillo) | 5 V (rojo) | 3,3 V (naranja) | Ninguno (buena 0)
+  [ask num] Prueba 5/10 · En el C2 (PIA de 16 A) se encienden un aparato de 800 W y otro de 1.800 W. ¿Cuántos amperios pasan? [A]
+  [ask choice] Prueba 5/10 · Y con esa corriente, ¿qué hace el PIA de 16 A?
+     opciones: Nada: aguanta | Salta la parte térmica al cabo de unos minutos | Salta la parte magnética al instante (buena 0)
+  [ask num] Prueba 6/10 · Una carcasa tiene la fase tocando y está bien conectada a una tierra de 20 Ω. ¿Cuántos amperios se van por la tierra? [A]
+  [ask num] Prueba 7/10 · Dos aparatos pierden 5 mA y 8 mA. ¿Cuántos mA de fuga ve el diferencial? [mA]
+  [ask choice] Prueba 7/10 · ¿Salta el diferencial de 30 mA?
+     opciones: Sí | No (buena 1)
+  [ask num] Prueba 8/10 · Un SAI con dos baterías de 12 V y 9 Ah en serie alimenta 180 W. Con rendimiento del 85 %, ¿cuántos minutos aguanta? [min]
+  [ask num] Prueba 9/10 · 8 placas de 400 Wp, con 3,5 h de sol al día. ¿Cuántos kWh producen al día? [kWh]
+  [ask order] Prueba 10/10 · Ordena los pasos antes de trabajar en un circuito.
+  lola> ¡Examen terminado! Fallos: undefined. Nota: APROBADO 🎓 Mañana te doy el certificado…
+  them> Y esta noche llega la tormenta de la que habla todo el mundo ⛈️. Si se va la luz, el bloque te va a necesitar.
+  real: Un certificado de juego no habilita para trabajar en instalaciones reales: para eso hacen falta la formación y la habilitación oficiales. ¡Pero es un gran comienzo!
+
+== F.2 (91) «La noche de la tormenta» who=lola hora=22.5 sitio=salonTV group="Vecinos del bloque 🏢"
+  [img tormenta]
+  them> Esta noche no te vas a aburrir… ⛈️ Se ha ido la luz en todo el barrio. Te he metido en el grupo del bloque: esta vez los avisos los resuelves tú. Yo solo miro 😉
+  carmen> ¡El SAI de la portería está pitando! Dicen que la luz tardará unos 45 minutos en volver. ¿Aguantará? Tengo enchufados el router (10 W), la grabadora (25 W) y la tele del portal (120 W), y le acabo de poner una batería nueva de 12 V y 9 Ah 😰
+  [ask num] ¿Cuántos minutos aguantará el SAI con todo eso? (rendimiento del 85 %) [min]
+     pista: Wh = V × Ah. Luego, Wh × 0,85 ÷ W × 60.
+     ok: ¡No llega a los 45 minutos! ¿Qué hago?
+  [ask choice] ¿Qué le dices a Carmen?
+     opciones: Que enchufe también la estufa al SAI para no pasar frío | Que apague la tele del portal: con menos carga aguanta más | Que desenchufe el SAI y lo vuelva a enchufar para reiniciarlo (buena 1)
+     pista: Cuanta menos carga, más minutos.
+     ok: ¡Apagada! En tu salón está igual, apágala tú también.
+  [goal] Apaga la tele del salón (va enchufada al SAI)
+  [ask num] Y ahora, solo con el router y la grabadora, ¿cuántos minutos aguanta? [min]
+     pista: La misma fórmula, sin la tele.
+     ok: ¡De sobra! Las cámaras siguen grabando 🎥
+  iker> Justo antes del apagón la luz parpadeó en plena partida, la fuente hizo «clac» y ahora mi PC no arranca 😭 Te he dejado la fuente en el banco con el probador (tu banco del lavadero tiene un SAI pequeño, así que puedes probarla).
+  [bench] En el banco: prueba la fuente de Iker
+  [ask choice] ¿Qué le pasa a mi fuente?
+     opciones: Nada: es normal que dé 0 V si no hay luz en la casa | Solo da el 5VSB: los raíles no arrancan; hay que cambiarla | El cable verde está suelto: basta con volver a conectarlo bien (buena 1)
+     pista: Con el probador encendido, el amarillo debería dar unos 12 V.
+     ok: Vaya… ¿y cuál me compro?
+  [ask choice] Mis piezas a tope: CPU 65 W, gráfica 220 W y el resto 70 W. Con el 30 % de margen, ¿qué fuente compro?
+     opciones: 450 W | 550 W | 650 W | 750 W | 850 W (buena 1)
+     pista: Suma, multiplica por 1,3 y elige la primera que llegue.
+     ok: Pedida. ¡Gracias, crack! 🙏
+  lola> Ahora toca esperar a la compañía…
+  [goal] Espera a que vuelva la luz (mantén R para ir más rápido)
+  pili> ¡Ha vuelto la luz… y se me ha vuelto a ir! El diferencial salta cada vez que lo subo 😫 ¿A ti te pasa lo mismo?
+  lola> Mira tu cuadro. Truco de electricista: baja todos los PIA, sube el diferencial y ve subiendo los PIA de uno en uno. El que lo haga saltar, ese es el circuito con la fuga.
+  [goal] Baja los cinco PIA (C1 a C5) y sube el diferencial
+  [goal] Sube los PIA de uno en uno hasta que salte el diferencial
+  [ask choice] ¿En qué circuito está la fuga?
+     opciones: C1 (luces) | C2 (enchufes) | C3 (cocina) | C4 (lavadora) | C5 (baño y cocina) (buena 1)
+     pista: ¿Qué PIA acababas de subir cuando saltó?
+     ok: ¿Y qué hay en el C2 que se haya mojado? 🤔
+  [goal] Con el diferencial bajado (sin tensión), busca en el C2 lo que se ha mojado y desenchúfalo. Pista: está fuera
+  [goal] Sube el diferencial y todos los PIA
+  [ask num] Con el agua, el foco perdía 50 mA, más 1 mA de la nevera. ¿Cuántos mA de fuga veía el diferencial? [mA]
+     pista: Las fugas se suman.
+     ok: ¡Por encima de 30 mA! Normal que saltara. ¡Gracias! 💐
+  raul> Pues yo, para que no me salte más, puenteo el diferencial y a dormir 😎
+  [ask choice] ¿Qué le contestas a Raúl?
+     opciones: Buena idea: si salta tanto, mejor quitarlo de en medio | Ni hablar: desenchufa lo que pierde y que lo revise un electricista | Que lo cambie por uno de 300 mA, que salta menos y protege igual de bien (buena 1)
+     pista: ¿Qué te protege si la fase toca algo que tú tocas?
+     ok: Vaaale, vale. Nada de puentes 😅
+  lola> Las horas pasan entre mensajes del grupo… Son las 3 de la madrugada y alguien del bloque pregunta si las placas del tejado están ayudando ahora…
+  [ask num] ¿Cuántos kW están produciendo ahora mismo las placas del tejado? [kW]
+     pista: ¿Hay sol a las 3 de la madrugada?
+     ok: Cero. De noche, la luz viene de la red.
+  [ask choice] Última pregunta de la noche: antes de tocar cualquier cosa de una instalación, ¿qué es lo primero?
+     opciones: Ponerse guantes y calzado de goma | Cortar en el cuadro y comprobar que no hay tensión | Avisar a los vecinos de que vas a trabajar (buena 1)
+     pista: La regla de oro.
+     ok: Exacto.
+  lola> Tormenta superada 🌈. No solo te sabes la teoría: sabes ponerla en práctica. Estoy muy orgullosa de ti. Mañana, fiesta del bloque… y tengo algo para ti 🎁
+  real: Con tormenta, nada mojado que tenga electricidad se toca con tensión: primero se corta en el cuadro. Y el diferencial no se puentea nunca.
