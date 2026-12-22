@@ -40,7 +40,7 @@ export function makeFun(X) {
   const { $, el, on, esc, close, toast, snd, world: W } = X, S = () => X.save(), store = X.store; let busy = null; const F = {};
   const bolt = '<i class="bolt on"></i>', coins = () => { const c = $('#coins b'); if (c) c.textContent = S().sp; };
   F.earn = (n, quiet) => { S().sp += n; store(); coins(); const c = $('#coins'); if (c && !quiet) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } };
-  F.ach = id => { const s = S(); if (s.ach[id] || !ACH[id]) return; s.ach[id] = 1; s.sp += 5; store(); coins(); snd.play.ach(); const n = el(`<div class="ach" role="status"><i class="bolt on"></i><span><small>Logro conseguido · +5 chispas</small><b>${ACH[id][0]}</b>${ACH[id][1]}</span></div>`, document.body); setTimeout(() => n.classList.add('o'), 4200); setTimeout(() => n.remove(), 4800); };
+  F.ach = id => { const s = S(); if (s.ach[id] || !ACH[id]) return; s.ach[id] = 1; s.sp += 5; store(); coins(); cola.push(id); if (cola.length === 1) aviso(); }; const cola = [], aviso = () => { const id = cola[0]; if (!id) return; snd.play.ach(); const n = el(`<div class="ach" role="status"><i class="bolt on"></i><span><small>Logro conseguido · +5 chispas</small><b>${ACH[id][0]}</b>${ACH[id][1]}</span></div>`, document.body); setTimeout(() => n.classList.add('o'), 4200); setTimeout(() => { n.remove(); cola.shift(); aviso(); }, 4800); };
   F.sync = () => { const s = S(); W.life.taken(s.spk, s.cards); W.dress(s.wear); };
   F.after = () => { const s = S(), n = Object.keys(s.done).length; if ('0.2' in s.done) F.ach('luz'); if (X.ended()) F.ach('caso'); if (Object.keys(s.jobs).length >= 7) F.ach('avisos'); };
   // ── lo que se recoge

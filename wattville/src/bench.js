@@ -131,17 +131,18 @@ export class Bench {
     this.check(real);
   }
 
+  /** Resistencia entre dos nudos: mete 1 mA y mira cuánto sube la tensión. Un camino roto da millones (OL), aunque quede «flotando» algún voltio. */
+  ohms(a, b, v) { const N = this.net, keep = N.x.slice(); this.assemble(N, { ...this.env, first: false }); N.I(a, b, 1e-3); N.solve(); const r = Math.abs((N.x[a] - N.x[b] - v) / 1e-3); N.x.set(keep); return r; }
+
   readMeter(real) {
     const m = this.meter;
     if (!m.on || !m.red || !m.black) { m.val = null; m.stable = 0; return; }
     const N = this.net, a = N.idx.get(m.red), b = N.idx.get(m.black), v = N.x[a] - N.x[b];
     if (m.mode === 'v') { m.err = false; m.val = v; }
-    else if (Math.abs(v) > 0.05) { m.err = true; m.val = null; if (!m.told) { m.told = true; this.emit('msg', { text: 'Para medir ohmios, el circuito tiene que estar SIN tensión.' }); } return; }
+    else if (Math.abs(v) > 0.05 && this.ohms(a, b, v) < 2e6) { m.err = true; m.val = null; if (!m.told) { m.told = true; this.emit('msg', { text: 'Para medir ohmios, el circuito tiene que estar SIN tensión.' }); } return; }
     else {
       m.err = false; m.told = false;
-      const keep = N.x.slice();
-      this.assemble(N, { ...this.env, first: false }); N.I(a, b, 1e-3); N.solve();
-      m.val = Math.abs((N.x[a] - N.x[b] - v) / 1e-3); N.x.set(keep);
+      m.val = this.ohms(a, b, v);
     }
     m.stable += real;
     if (m.stable > 0.35 && !m.logged?.has(m.red + m.black + m.mode + this.stage)) {

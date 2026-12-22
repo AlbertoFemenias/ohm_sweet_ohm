@@ -163,8 +163,8 @@ export const LEVELS = [
         test: c => c.measured('r.1', 'r.2') && c.measured('d.+', 'd.−'),
         hints: ['Una punta a cada lado de la resistencia. Después, una a cada lado del LED.'], sol: [['m', 'r.1', 'r.2'], ['wait', 0.6], ['m', 'd.+', 'd.−'], ['wait', 0.6]],
         say: [] },
-      { goal: 'Suma las dos tensiones', ask: { q: 'Resistencia + LED: ¿cuántos voltios suman?', unit: 'V', value: 9, tol: 0.03 }, hints: ['Unos 7 V en la resistencia y unos 2 V en el LED.'], sol: [['a', '9']],
-        say: [['amparo', 'Ni uno más ni uno menos que la batería. En un camino en fila, el empuje se reparte entre todo lo que hay por el camino. No se pierde: se gasta.']] },
+      { goal: 'Suma las dos tensiones', hud: c => [['En la resistencia', (m => m ? eng(Math.abs(m.val), 'V') : '—')(c.measured('r.1', 'r.2'))], ['En el LED', (m => m ? eng(Math.abs(m.val), 'V') : '—')(c.measured('d.+', 'd.−'))]], ask: { q: 'Resistencia + LED: ¿cuántos voltios suman?', unit: 'V', value: 9, tol: 0.03 }, hints: ['Unos 7 V en la resistencia y unos 2 V en el LED.'], sol: [['a', '9']],
+        say: [['amparo', 'Ni uno más ni uno menos que la batería. En un camino en fila, el empuje se reparte entre todo lo que hay por el camino. Ni sobra ni falta: se reparte.']] },
     ],
     learn: { t: 'Reparto de tensión', f: '9 V = 7 V + 2 V', html: 'En <b>serie</b> hay un solo camino: la corriente es la misma en todas partes y la tensión <b>se reparte</b>. El LED se queda unos 2 V y la resistencia, el resto. Resistencia necesaria: (9 − 2) ÷ 0,02 = <b>350 Ω</b>; la más cercana es 330 Ω.', ojo: 'Las bombillas LED de casa llevan dentro su propio circuito que hace este trabajo.' },
     real: 'Si una tira LED se calienta mucho o parpadea, el problema suele estar en su fuente, no en los LED.',
@@ -443,7 +443,7 @@ export const LEVELS = [
         sol: [['x', 'r.2', 'g.B'], ['w', 'g.B', 'd2.A', 'azul'], ['w', 'd2.K', 'r.1', 'rojo'], ['w', 'r.2', 'd3.A', 'negro'], ['w', 'd3.K', 'g.A', 'rojo'], ['w', 'r.2', 'd4.A', 'negro'], ['w', 'd4.K', 'g.B', 'azul'], ['wait', 3]],
         say: [['omar', '¡Anda! Van y vienen por un lado y por el otro van siempre hacia delante. Es una puerta giratoria.'], ['amparo', 'Puente rectificador. Está en todos los cargadores de tu casa. Ahora es todo positivo, pero sigue siendo una montaña rusa. Etapa dos.']] },
     ],
-    learn: { t: 'Rectificar', f: '~ → ⌒⌒⌒', html: 'Un <b>diodo</b> conduce en un solo sentido. Cuatro diodos en <b>puente</b> hacen que las dos mitades de la onda alterna salgan en el mismo sentido. Es la primera etapa de cualquier fuente.', ojo: 'Cada diodo se queda unos 0,7 V. Con dos en el camino, el pico pasa de 17 a unos 15,5 V.' },
+    learn: { t: 'Rectificar', f: 'alterna → siempre hacia delante', html: 'Un <b>diodo</b> conduce en un solo sentido. Cuatro diodos en <b>puente</b> hacen que las dos mitades de la onda alterna salgan en el mismo sentido. Es la primera etapa de cualquier fuente.', ojo: 'Cada diodo se queda unos 0,7 V. Con dos en el camino, el pico pasa de 17 a unos 15,5 V.' },
     real: 'La fuente de tu PC rectifica directamente los 230 V. Dentro hay un punto a unos 325 V de continua: el pico que vio Hertha.',
   },
   {
@@ -545,7 +545,7 @@ export const LEVELS = [
     stages: [
       { goal: 'Devuelve la luz a los edificios y a las farolas, y deja aislado el ramal de la fuga', hold: 1.5, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('id').st.on && c.part('h').run && lit(c, 'f') && !c.part('q3').st.on,
         hints: ['Como en casa de Farah: baja todos, sube el general y ve de uno en uno.', 'Es el ramal del riego. Déjalo bajado.'], sol: [['c', 'q3'], ['c', 'id'], ['wait', 2]],
-        say: [['julia', '¡Ha vuelto la luz! ¡Y son las diez y veinte, no la una!'], ['amparo', 'Fuga en el riego. Pero son sesenta metros de cable enterrado y tres cajas. No voy a levantar el jardín entero.']] },
+        say: [['julia', '¡Ha vuelto la luz! ¡Llegamos a tiempo para las campanadas!'], ['amparo', 'Fuga en el riego. Pero son sesenta metros de cable enterrado y tres cajas. No voy a levantar el jardín entero.']] },
       { goal: 'Mide el aislamiento: ohmios entre la fase (L) del ramal y tierra (T). Abre cajas para separar tramos', ask: { q: '¿Qué caja tiene la fuga?', options: ['La caja 1, la del seto', 'La caja 2, la de la fuente', 'La caja 3, la del cartel'], good: 2 }, hud: c => ['c1', 'c2', 'c3'].map((k, i) => [`Caja ${i + 1}`, c.part(k).st.open ? 'puente abierto' : 'puente cerrado']),
         hints: ['Con el riego bajado, una punta en la L de la caja 1 y otra en la T de la acometida: unos 400 Ω. Un cable sano marcaría OL.', 'Pulsa una caja para abrir su puente: lo de después queda separado. Si al abrir la 2 la fuga sigue estando en la L de la caja 3, está en la 3.'],
         sol: [['m', 'c1.L', 'red.T', 'ohm'], ['wait', 0.6], ['c', 'c2'], ['wait', 0.6], ['m', 'c3.L', 'red.T', 'ohm'], ['wait', 0.6], ['a', 2]],

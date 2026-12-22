@@ -21,7 +21,7 @@ export const STORY = {
     end: [
       ['narr', 'Con luz, Amparo abre el armario. Hay una fila de palancas y una está bajada: la más ancha, la que tiene un botón con una T.'],
       ['amparo', 'Siempre es esta. La subo y…', 'on'],
-      ['amparo', 'Luz hasta mañana a las 22:10. Este cuadro es provisional y la compañía se lo lleva el día 31. Si para entonces no sabemos qué lo hace saltar, el pueblo pasa el invierno a oscuras.'],
+      ['amparo', 'Luz hasta mañana a las 22:10. Este cuadro es provisional y la compañía se lo lleva el 1 de enero. Si para entonces no sabemos qué lo hace saltar, el pueblo pasa el invierno a oscuras.'],
       ['amparo', 'Yo tengo cuarenta años de oficio y las rodillas fatal. Tú tienes buenas rodillas. Te quedas en el cuarto, te enseño el oficio y lo investigamos entre los dos. ¿Trato? En la puerta tienes una bici.'],
     ],
     clue: { t: 'Cada noche a las 22:10 salta siempre la misma palanca del cuadro de la plaza: la más ancha, con un botón T.' } },
@@ -211,7 +211,7 @@ export const STORY = {
     clue: { t: 'Comprobado en directo: arranca el riego y, diez segundos después, salta el diferencial.' } },
   '7.2': { at: 'cuadro', why: 'Sabemos que es una fuga, que está en la plaza y que tiene que ver con el agua. Falta el sitio exacto.',
     intro: [['amparo', 'Una fuga, en la plaza, con agua. Yo pongo las manos y tú, la cabeza. Tú mandas.']],
-    end: [['narr', '22:41. El agua corre por la plaza y el pueblo sigue encendido.', 'on'], ['farah', '¡No se va! ¡Está regando y no se va!'], ['walter', 'Yo siempre dije que era el riego.'], ['narr', 'Todos miran a Walter.'], ['amparo', 'Queda una cosa. El cartel de la plaza. Esa caja era la suya, y lleva a oscuras desde octubre. Lo puso mi marido. Me gustaría que lo encendieras tú.']],
+    end: [['narr', '22:41. El agua corre por la plaza y el pueblo sigue encendido.', 'on'], ['farah', '¡No se va! ¡Está regando y no se va!'], ['walter', 'Yo siempre dije que era el riego.'], ['narr', 'Todos miran a Walter.', 'mirar'], ['amparo', 'Queda una cosa. El cartel de la plaza. Esa caja era la suya, y lleva a oscuras desde octubre. Lo puso mi marido. Me gustaría que lo encendieras tú.']],
     clue: { t: 'CASO RESUELTO: la tormenta arrancó la tapa de la caja del cartel. El riego la inundaba y la corriente se escapaba a tierra.' } },
   '7.3': { at: 'cartel', why: 'Una instalación nueva y completa para el cartel. Todo lo que has aprendido, en un solo montaje.',
     intro: [['amparo', 'Sin ayudas. Diferencial, magnetotérmico, interruptor en la fase, tierra al metal y cada cable con su color. Como si fuera para siempre. Porque lo es.']],

@@ -48,8 +48,8 @@ export const DEFS = {
   },
   bateria: {
     name: 'Batería', size: [2, 1.5], terms: { '+': [0.6, -0.95], '−': [-0.6, -0.95] },
-    stamp(N, p, n) { N.V(n('+'), n('−'), p.v, p.r ?? 0.05); },
-    post(p, v) { p.i = (p.v - (v('+') - v('−'))) / (p.r ?? 0.05); },
+    stamp(N, p, n) { N.V(n('+'), n('−'), p.v, p.r ?? 0.01); },
+    post(p, v) { p.i = (p.v - (v('+') - v('−'))) / (p.r ?? 0.01); },
     info: p => `Batería de ${fmt(p.v, 0)} V${p.ah ? ` · ${p.ah} Ah` : ''}`,
     opts: ['ah'],
   },

@@ -79,7 +79,7 @@ export const BUILD = {
   bombilla(p) {
     const b = p.look === 'farol' ? group(bulbTop(1.1)) : bulbTop(1.15), top = p.look === 'farol' ? b.children[0] : b; b.position.y = 0.16;
     const g = group(cyl(0.62, 0.66, 0.16, p.look === 'farol' ? M.green : M.dark), b); if (p.look === 'farol') g.add([0, 1, 2, 3].map(i => cyl(0.025, 0.025, 1.4, M.green, 0.5 * Math.cos(i * Math.PI / 2 + 0.78), 0.1, 0.5 * Math.sin(i * Math.PI / 2 + 0.78), 8)), torus(0.5, 0.03, M.green, 0, 1.5), torus(0.5, 0.03, M.green, 0, 0.8), torus(0.2, 0.025, M.green, 0, 1.68, 0, false));
-    g.lamp = { y: 1, color: '#ffae5a', k: 9 }; g.tick = p => top.lum(p.lum || 0, p.st.blown && !p.secret); return g;
+    g.lamp = { y: 1, color: '#ffae5a', k: 9 }; g.tick = p => top.lum(Math.pow(p.lum || 0, 0.6), p.st.blown && !p.secret); return g;
   },
   led() {
     const m = new THREE.MeshPhysicalMaterial({ color: '#d02a2a', emissive: '#ff2a1a', emissiveIntensity: 0, roughness: 0.15, transparent: true, opacity: 0.85 });

@@ -198,7 +198,7 @@ export class BenchView {
       v.body.tick?.(v.p, t, dt, B); v.tag.set(tag(v.p)); if (v.smoke) { v.smokeT -= dt; v.smoke.run(clamp(v.smokeT), t); }
       if (v.lamp && v.p.lum > 0.02) lamps.push(v); const hot = this.drag?.moved && (this.drag.term || this.drag.probe); for (const k in v.terms) { const T = v.terms[k], on = (this.drag?.to === v.p.id + '.' + k) || this.hover?.term === v.p.id + '.' + k; const s = lerp(T.ring.scale.x, on ? 1.7 : hot ? 1.25 : 1, 0.3); T.ring.scale.set(s, s, s); }
     }
-    lamps.sort((a, b) => b.p.lum - a.p.lum); this.lamps.forEach((l, i) => { const v = lamps[i]; if (v) { l.position.copy(v.g.position); l.position.y = v.lamp.y; l.color.set(v.lamp.color); } l.intensity = lerp(l.intensity, v ? v.lamp.k * Math.min(1.5, v.p.lum) : 0, 0.3); });
+    lamps.sort((a, b) => b.p.lum - a.p.lum); this.lamps.forEach((l, i) => { const v = lamps[i]; if (v) { l.position.copy(v.g.position); l.position.y = v.lamp.y; l.color.set(v.lamp.color); } l.intensity = lerp(l.intensity, v ? v.lamp.k * Math.min(1.5, Math.pow(v.p.lum, 0.6)) : 0, 0.3); });
     this.tickWires(t, dt); this.tickProbes(dt); this.tickClamp(); if (this.ghostG) this.ghostG.userData.m.opacity = 0.45 + 0.4 * Math.sin(t * 5);
     const m4 = new THREE.Matrix4(); this.sp = this.sp.filter(s => (s.l -= dt) > 0); this.sp.forEach((s, i) => { if (i >= 80) return; s.v.y -= 16 * dt; s.p.addScaledVector(s.v, dt); if (s.p.y < 0.05) { s.p.y = 0.05; s.v.y *= -0.4; } m4.makeScale(1, 1, 1).scale(new V3().setScalar(s.l * 1.4)).setPosition(s.p); this.sparks.setMatrixAt(i, m4); }); this.sparks.count = Math.min(80, this.sp.length); this.sparks.instanceMatrix.needsUpdate = true;
   }
