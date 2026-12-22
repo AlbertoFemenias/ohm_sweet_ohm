@@ -21,6 +21,10 @@ Guía para personas y asistentes de IA. JavaScript sin frameworks, three.js y es
 | `src/world.js` · `src/bust.js` | Quien juega, cámara, colisiones, luces, día y noche; los retratos |
 | `src/scenery.js` · `src/build3d.js` | Paisaje y lugares; casas, coches y personajes |
 | `src/life.js` | Lo que se mueve: tren, coches, gente, animales, noria, balón, carreras, partículas |
+| `src/models.js` | Personas, coches, tren, animales y barcas. `fuse` funde cada pieza en una malla con colores por vértice |
+| `src/water.js` · `src/drawn.js` | Agua con reflejos; escaparates, pósteres y señales dibujados |
+| `src/guinos.js` | Rincones con gracia: fuente, cabina, caja, enanito, ranas, ovni |
+| `src/ruta.js` · `src/pc.js` | Ruta de la corriente y banco de fuentes de PC (`test/pc.mjs` comprueba que cada avería se distingue) |
 | `src/fun.js` · `src/finds.js` | Actividades por gusto y sus pantallas; chispas y cromos escondidos |
 | `src/main.js` | Estados, diálogos, interfaz, guardado, bucle |
 | `src/audio.js` | Sonido y música sintetizados |
@@ -59,7 +63,7 @@ Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `story`, `jobs`, `terrain`, 
 ```bash
 npm test                      # rápido: simulador, misiones y ejercicios
 npm run build                 # antes de las de navegador
-python3 test/flow.py          # partida con ratón y teclado (SIZE=390x844 para móvil)
+python3 test/flow.py          # partida con ratón y teclado (solo ordenador)
 python3 test/story.py         # las 28 misiones encadenadas con la interfaz
 python3 test/fun.py           # se llega a todo, y carreras, tren, noria, barca y tienda funcionan
 python3 test/sheet.py 2.1 6.3 # fotos de misiones, al empezar y resueltas, en shots/

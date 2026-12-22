@@ -11,18 +11,22 @@ Wattville se queda a oscuras cada noche a las 22:10. Amparo, la de la ferreterí
 ## Qué tiene
 
 - **Un valle para recorrer** a pie, en bici o en minimoto (que tendrás que arreglar tú): cuestas, río, lago con isla y faro, granja, camping y la presa de donde sale la corriente. Con mapa, minimapa y un menú que explica qué toca hacer.
-- **Cosas que hacer por gusto:** un tren que da la vuelta al valle, noria, barcas, pesca, tres carreras con medallas, una recreativa, fútbol, 16 cromos de quienes descubrieron la electricidad, bazar, logros, radio y modo foto.
+- **Cosas que hacer por gusto:** un tren que da la vuelta al valle, noria, barcas, pesca, tres carreras con medallas, una recreativa, fútbol, 16 cromos de quienes descubrieron la electricidad, bazar, logros, radio y modo foto. Y guiños escondidos.
+- **La ruta de la corriente:** seis paneles que siguen la electricidad desde la presa hasta la etiqueta de una fuente de PC.
+- **Banco de reparación de fuentes:** nueve averías que se diagnostican midiendo, como en un taller de verdad.
 - **28 misiones encadenadas.** Cada una existe porque el caso la necesita, y deja una pista en tu libreta.
 - **7 avisos sueltos** en negocios: el letrero del cine, la parada de emergencia de la gasolinera, el robot de la escuela…
 - **Circuitos de verdad.** Se cablea en 3D sobre un simulador, con polímetro, pinza y osciloscopio. Vale cualquier montaje que funcione.
 - **Libreta y móvil dentro de la trama.** Para seguir hay que apuntar lo aprendido (un ejercicio con números cambiantes) y contestar a los vecinos: unas veces con una cuenta, otras deduciendo.
 - **La fuente del PC, por dentro,** etapa a etapa.
+- **Solo para ordenador:** hacen falta teclado y ratón o panel táctil.
 - **A 230 V no se toca un cable con corriente.** El juego no te deja.
 
 | | |
 |---|---|
 | ![En minimoto por la calle Mayor](docs/img/bici.jpg) | ![Puente de diodos con osciloscopio](docs/img/puente.jpg) |
 | ![El tren llega al pueblo](docs/img/tren.jpg) | ![La feria del muelle](docs/img/feria.jpg) |
+| ![Banco de reparación de fuentes](docs/img/pc.jpg) | ![Puente de diodos](docs/img/puente.jpg) |
 | ![El tablero del caso](docs/img/caso.jpg) | ![Mapa del pueblo](docs/img/mapa.jpg) |
 
 ## Contenidos

@@ -1,0 +1,5 @@
+// Toda avería tiene que poder distinguirse de las demás con las medidas permitidas.
+import { AVERIAS, PUNTOS, PIEZAS, mide, choca, caso, onda } from '../src/pc.js'; import { RUTA } from '../src/ruta.js';
+let bad = 0; const F = Object.keys(AVERIAS), P = Object.keys(PUNTOS); for (const k of F) { if (!PIEZAS[k]) { bad++; console.log('MAL sin pieza', k); } let best = 99; for (let m = 1; m < 256; m++) { const s = P.filter((_, i) => m >> i & 1); if (s.length < best && F.every(x => x === k || choca(x, k, s))) best = s.length; } if (best > 4) { bad++; console.log('MAL', k, 'necesita', best); } for (const p of P) if (/NaN|undefined/.test(onda(mide(k, p)[0]))) { bad++; console.log('MAL onda', k, p); } }
+for (let i = 0; i < 40; i++) if (!AVERIAS[caso(i).k]) bad++; for (const k in RUTA) if (!RUTA[k].o[RUTA[k].g] || /undefined|NaN/.test(RUTA[k].d)) { bad++; console.log('MAL panel', k); }
+console.log(bad ? 'fallos ' + bad : `Banco de fuentes: ${F.length} averías, todas se distinguen con 4 medidas o menos. Ruta: ${Object.keys(RUTA).length} paneles`); process.exit(bad ? 1 : 0);

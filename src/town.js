@@ -9,7 +9,7 @@ export const BUILDINGS = [
   { id: 'julia', name: 'Panadería de Julia', short: 'Panadería', kind: 'shop', near: [18, -9], w: 9, d: 8, h: 4.4, wall: 'wood', color: '#e8c78d', awn: '#d9882f', sign: 'PANADERÍA', sc: '#ffb46a' },
   { id: 'omar', name: 'Recreativos Omar', short: 'Recreativos', kind: 'shop', near: [-23, 8], w: 10, d: 8, h: 4.8, wall: 'plaster', color: '#3b4a78', awn: null, sign: 'RECREATIVOS', sc: '#6df0ff', neon: true },
   { id: 'farah', name: 'Clínica del pueblo', short: 'Clínica', kind: 'shop', near: [21, 9], w: 11, d: 8.5, h: 4.6, wall: 'plaster', color: '#dfe9e6', awn: '#2f8f89', sign: 'CLÍNICA', sc: '#7ff0dc' },
-  { id: 'hertha', name: 'Radio Wattville', short: 'Radio', kind: 'radio', road: 'radio', near: [79, -50], w: 9, d: 8, h: 4.6, wall: 'wood', color: '#8d7bc0', sign: 'RADIO WATTVILLE', sc: '#d9a8ff', set: 6.5 },
+  { id: 'hertha', name: 'Radio Wattville', short: 'Radio', kind: 'radio', fixed: [84, -60.6, 0.12], court: 9, w: 9, d: 8, h: 4.6, wall: 'wood', color: '#8d7bc0', sign: 'RADIO WATTVILLE', sc: '#d9a8ff' },
   { id: 'walter', name: 'Casa de Walter', short: 'Walter', kind: 'house', road: 'roble', near: [-14, -45], w: 8, d: 7.5, h: 3.4, wall: 'wood', color: '#7f9f7a', roof: '#4a4f5c', two: true, messy: true },
   { id: 'cine', name: 'Cine Lumen', short: 'Cine', kind: 'cinema', near: [5, -9], w: 12, d: 9, h: 7.2, wall: 'plaster', color: '#8f3b4c', sign: 'CINE LUMEN', sc: '#ffd98a', job: true },
   { id: 'barberia', name: 'Barbería Kelvin', short: 'Barbería', kind: 'shop', near: [-43.2, -8], w: 7.5, d: 7, h: 4.4, wall: 'brick', color: '#7b8894', awn: '#33588f', sign: 'BARBERÍA', sc: '#cfe4ff', job: true, pole: true },
@@ -27,14 +27,14 @@ export const BUILDINGS = [
   { name: 'Casa', kind: 'house', road: 'roble', near: [4, -42], w: 7.5, d: 7, h: 3.2, wall: 'wood', color: '#8fb0c4', roof: '#46566e', two: true },
   { name: 'Casa', kind: 'house', road: 'roble', near: [20, -43], w: 8, d: 7, h: 3.2, wall: 'wood', color: '#d99a7a', roof: '#4a4f5c' },
   { name: 'Casa', kind: 'house', road: 'roble', near: [-28, -42], w: 7.5, d: 7, h: 3.2, wall: 'wood', color: '#c9b0d0', roof: '#5a4a5c' },
-  { name: 'Casa', kind: 'house', road: 'ronda', near: [-52, 22], w: 7.5, d: 7, h: 3.2, wall: 'wood', color: '#a8c49a', roof: '#6d4a3a', two: true },
+  { name: 'Casa', kind: 'house', road: 'ronda', near: [-52, 25], w: 7.5, d: 7, h: 3.2, wall: 'wood', color: '#a8c49a', roof: '#6d4a3a', two: true },
   { name: 'Casa', kind: 'house', road: 'ronda', near: [54, 30], w: 7.5, d: 7, h: 3.2, wall: 'wood', color: '#e0b87a', roof: '#46566e' },
 ];
 /** Sitios sin edificio propio. look: hacia dónde queda la cámara (ángulo). */
 export const SPOTS = {
   cuadro: { name: 'Cuadro de la plaza', short: 'El cuadro', x: -10, z: 11, look: 1.25 },
   farola: { name: 'Farola 4', short: 'La farola', x: 13.2, z: 3.6, look: 3.8 },
-  caseta: { name: 'Caseta de la compañía', short: 'La caseta', x: -50, z: -9, look: 0.6 },
+  caseta: { name: 'Caseta de la compañía', short: 'La caseta', x: -51.5, z: 12.6, look: 3.05 },
   cartel: { name: 'La plaza', short: 'La plaza', x: 0, z: 11.8, look: 3.14 },
   deposito: { name: 'Depósito de agua', short: 'Depósito', x: -47, z: -41, look: 1.0, job: true },
 };
@@ -48,25 +48,34 @@ export const FUN = {
   cisne: { name: 'Barcas cisne', short: 'Cisnes', icon: '🦢', x: 49, z: 92 },
   arcade: { name: 'Máquina «Electrón»', short: 'Recreativa', icon: '🕹️', at: 'omar' },
   bazar: { name: 'Bazar de Simón', short: 'Bazar', icon: '🛍️', at: 'bazar' },
-  futbol: { name: 'Campo de fútbol', short: 'Balón', icon: '⚽', x: -24, z: 60, hide: true },
+  futbol: { name: 'Campo de fútbol', short: 'Balón', icon: '⚽', x: -24, z: 67.8, hide: true },
   barro: { name: 'Circuito El Barrizal', short: 'Barrizal', icon: '🏁', x: -81.5, z: 11.6 },
   bajada: { name: 'Descenso de la Radio', short: 'Descenso', icon: '🏁', x: 88.5, z: -45 },
   vuelta: { name: 'Vuelta al pueblo', short: 'Vuelta', icon: '🏁', x: 38, z: 7.6 },
   faro: { name: 'El faro', short: 'Faro', icon: '🗼', x: 79.4, z: 109 },
-  presa: { name: 'La presa', short: 'Presa', icon: '💧', x: -52.5, z: -49 },
-  molinos: { name: 'Los aerogeneradores', short: 'Molinos', icon: '🌬️', x: -117, z: -34 },
+  presa: { name: 'La presa', short: 'Presa', icon: '⚡', x: -53.2, z: -47.2 },
+  molinos: { name: 'Los aerogeneradores', short: 'Molinos', icon: '⚡', x: -113.4, z: -31.8 },
   granja: { name: 'La granja', short: 'Granja', icon: '🐄', x: 90, z: 31 },
   camping: { name: 'El camping', short: 'Camping', icon: '⛺', x: -97, z: -40 },
+  torre: { name: 'La línea', short: 'La línea', icon: '⚡', x: -39, z: -26 },
+  trafo: { name: 'El transformador', short: 'Trafo', icon: '⚡', x: -48.4, z: 10 },
+  contador: { name: 'El contador', short: 'Contador', icon: '⚡', x: 50.4, z: 24.2 },
+  fuente: { name: 'La fuente de la plaza', short: 'La fuente', icon: '⚡', x: 2.8, z: 29 },
+  pc: { name: 'El banco de Walter', short: 'Arreglar PC', icon: '🖥️', at: 'taller' },
+  cabina: { name: 'La cabina', short: 'Cabina', icon: '☎️', x: -5.4, z: 28.6, hide: true },
+  caja: { name: 'Una caja', short: 'Caja', icon: '📦', x: 29.6, z: -6.6, hide: true },
+  muneco: { name: 'Un muñeco de nieve', short: 'Muñeco', icon: '⛄', x: -106, z: -32.5, hide: true },
+  gnomo: { name: 'Un enanito', short: 'Enanito', icon: '❔', x: 0, z: 60, hide: true },
   manzano: { name: 'Un manzano', short: 'Manzano', icon: '🍎', x: -38.5, z: -44.5, hide: true },
 };
 let done = false;
 /** Coloca los edificios en sus calles y allana sus solares. */
 export function layout() {
   if (done) return; done = true; buildTerrain(); for (const b of BUILDINGS) {
-    if (b.fixed) { [b.x, b.z, b.yaw] = b.fixed; b.y = ground(b.x + 9, b.z); pad(b.x, b.z - b.d / 2 + 1, b.yaw, b.w / 2 + 1, b.d / 2 + 2.4, b.y - 0.04, 3); continue; }
+    if (b.fixed) { [b.x, b.z, b.yaw] = b.fixed; if (b.court) { b.y = nearestRoad(b.x, b.z, 'radio').p.y + 0.1; pad(b.x, b.z + 2.5, b.yaw, b.w / 2 + 4.5, b.d + 3.5, b.y - 0.03, 7); continue; } b.y = ground(b.x + 9, b.z); pad(b.x, b.z - b.d / 2 + 1, b.yaw, b.w / 2 + 1, b.d / 2 + 2.4, b.y - 0.04, 3); continue; }
     const { r, p } = nearestRoad(b.near[0], b.near[1], b.road || 'mayor'), dx = b.near[0] - p.x, dz = b.near[1] - p.z, s = Math.sign(dx * p.tz - dz * p.tx) || 1, nx = p.tz * s, nz = -p.tx * s, off = r.w + r.side + (b.set ?? (b.kind === 'house' ? 5.4 : 0.35)); b.x = p.x + nx * off; b.z = p.z + nz * off; b.yaw = Math.atan2(-nx, -nz); b.y = p.y + (b.kind === 'house' || b.set ? 0.12 : 0.09); const hd = b.d / 2 + (b.kind === 'house' ? 2.6 : b.kind === 'gas' ? 5 : 0.5), sh = b.kind === 'house' ? 2 : b.kind === 'gas' ? 4.4 : 0; pad(b.x + nx * (b.d / 2 - sh), b.z + nz * (b.d / 2 - sh), b.yaw, b.w / 2 + (b.kind === 'house' ? 1.6 : 0.8), hd, b.y - 0.02, b.kind === 'house' || b.set ? 5 : 2.5);
   }
-  pad(PLAZA.x, PLAZA.z, 0, 8, 8, land(0, 12) * 0.5 + land(0, 28) * 0.5, 5); pad(-24, 61, 0, 9, 6.5, 2.6, 4); pad(-50, -9, 0.6, 2.2, 2.2, ground(-50, -4), 3); pad(-47, -41, 0, 4, 4, land(-47, -41), 5); pad(100, 33, 0, 9, 7, land(94, 31), 5); pad(-101, -44, 0, 6, 5, land(-99, -41), 5);
+  pad(-86, 103, 0, 16, 9, land(-86, 103), 8); pad(PLAZA.x, PLAZA.z, 0, 8, 8, land(0, 12) * 0.5 + land(0, 28) * 0.5, 5); pad(-24, 67.8, 0, 9.4, 5.6, 2.5, 4); pad(-51.5, 11.8, 0, 2.6, 3.4, ground(-50, 6), 3); pad(-47, -41, 0, 4, 4, land(-47, -41), 5); pad(100.5, 26, 0, 7.5, 9.5, land(94, 25), 4); pad(-101, -44, 0, 6, 5, land(-99, -41), 5);
   for (const o of [SPOTS, FUN]) for (const k in o) if (o[k].x !== undefined) o[k].y = ground(o[k].x, o[k].z);
 }
 const F = id => BUILDINGS.find(b => b.id === id) || SPOTS[id] || FUN[id];

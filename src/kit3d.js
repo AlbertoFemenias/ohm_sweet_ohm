@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 
 // Permite g.add(a, [b, c]): cómodo para piezas repetidas.
 const add0 = THREE.Object3D.prototype.add;
-THREE.Object3D.prototype.add = function (...a) { return add0.apply(this, a.flat(2)); };
+THREE.Object3D.prototype.add = function (...a) { return add0.apply(this, a.flat(3).filter(Boolean)); };
 
 const std = (color, rough = 0.6, metal = 0, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...o });
 export const M = {
@@ -25,6 +25,9 @@ export function box(w, h, d, m, x = 0, y = 0, z = 0, r = 0.05) {
   const g = cached(`b${w},${h},${d},${r}`, () => r ? new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)) : new THREE.BoxGeometry(w, h, d));
   const o = new THREE.Mesh(g, m); o.position.set(x, y + h / 2, z); o.castShadow = o.receiveShadow = true; return o;
 }
+/** Versiones ligeras para el pueblo, donde hay miles de piezas. */
+export function lbox(w, h, d, m, x = 0, y = 0, z = 0, r = 0.05) { const o = new THREE.Mesh(cached(`B${w},${h},${d},${r}`, () => new RoundedBoxGeometry(w, h, d, 1, Math.min(r, w / 2.01, h / 2.01, d / 2.01))), m); o.position.set(x, y + h / 2, z); o.castShadow = o.receiveShadow = true; return o; }
+export function ltorus(R, r, m, x = 0, y = 0, z = 0, flat = true, arc = Math.PI * 2) { const o = new THREE.Mesh(cached(`T${R},${r},${arc}`, () => new THREE.TorusGeometry(R, r, r / R > 0.2 ? 8 : 6, R > 2 ? 44 : 20, arc)), m); o.position.set(x, y, z); if (flat) o.rotation.x = Math.PI / 2; o.castShadow = true; return o; }
 export function cyl(r1, r2, h, m, x = 0, y = 0, z = 0, seg = 28, axis = 'y') {
   const o = new THREE.Mesh(cached(`c${r1},${r2},${h},${seg}`, () => new THREE.CylinderGeometry(r1, r2, h, seg)), m);
   o.position.set(x, axis === 'y' ? y + h / 2 : y, z); if (axis === 'x') o.rotation.z = -Math.PI / 2; if (axis === 'z') o.rotation.x = Math.PI / 2;
@@ -62,7 +65,7 @@ export function bake(root) {
   root.updateMatrixWorld(true);
   const by = new Map(), out = new THREE.Group(), inv = root.matrixWorld.clone().invert(), gone = [];
   root.traverse(o => {
-    if (!o.isMesh || o.isInstancedMesh || o.userData.live || o.material.transparent || Array.isArray(o.material)) return;
+    if (!o.isMesh || o.isInstancedMesh || o.userData.live || o.material.transparent || o.material.vertexColors || o.isReflector || Array.isArray(o.material)) return;
     for (let p = o; p && p !== root; p = p.parent) if (p.userData.live) return;
     let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);

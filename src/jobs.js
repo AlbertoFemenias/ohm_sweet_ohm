@@ -8,6 +8,7 @@ export const FOLK = {
   becky: { name: 'Becky', role: 'gasolinera', color: '#c9702e' },
   celsa: { name: 'Celsa', role: 'cafetería', color: '#b5463c' },
   pascual: { name: 'Pascual', role: 'maestro', color: '#5c7f3f' },
+  simon: { name: 'Simón', role: 'lleva el bazar', color: '#7a4fb5' },
   newton: { name: 'Newton', role: 'cuida el depósito de agua', color: '#6a6f86' },
 };
 

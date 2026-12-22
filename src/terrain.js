@@ -34,7 +34,7 @@ export const ROADS = [
   { id: 'roble', name: 'Calle del Roble', w: 2.5, side: 1.5, kind: 'town', P: [[-30, -1], [-37, -15], [-30, -29], [-10, -34], [12, -30], [30, -33]] },
   { id: 'radio', name: 'Subida de la Radio', w: 2.4, side: 0, kind: 'road', P: [[56, 2.6], [63, -14], [55, -28], [66, -37], [82, -31], [93, -41], [87, -52]] },
   { id: 'muelle', name: 'Camino del Muelle', w: 2.5, side: 1.4, kind: 'town', P: [[33, 39.7], [41, 48], [45, 58], [46, 69]] },
-  { id: 'estacion', name: 'Paseo de la Estación', w: 2.4, side: 1.4, kind: 'town', P: [[4, 43.8], [3, 49], [2, 53.5]] },
+  { id: 'estacion', name: 'Paseo de la Estación', w: 2.4, side: 1.4, kind: 'town', P: [[4, 43.8], [3.4, 47], [3, 49.6]] },
   { id: 'presa', name: 'Camino de la Presa', w: 1.9, side: 0, kind: 'dirt', P: [[-51, 4], [-55.5, -14], [-57, -28], [-53.5, -38], [-53, -46]] },
   { id: 'camping', name: 'Senda del Camping', w: 1.8, side: 0, kind: 'dirt', P: [[-86, 6], [-92, -10], [-90, -26], [-97, -38]] },
   { id: 'granja', name: 'Camino de la Granja', w: 1.9, side: 0, kind: 'dirt', P: [[86, -7], [90, 8], [84, 20], [91, 30]] },
