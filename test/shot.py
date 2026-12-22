@@ -7,7 +7,7 @@ W, H = map(int, os.environ.get('SIZE', '1280x720').split('x'))
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-        pg = await b.new_page(viewport={'width': W, 'height': H}); pg.on('pageerror', lambda e: print('ERROR', e)); pg.on('console', lambda m: print('consola', m.text) if m.type in ('error', 'warning') and 'GPU stall' not in m.text else None)
+        pg = await b.new_page(viewport={'width': W, 'height': H}, has_touch='TOUCH' in os.environ, is_mobile='TOUCH' in os.environ); pg.on('pageerror', lambda e: print('ERROR', e)); pg.on('console', lambda m: print('consola', m.text) if m.type in ('error', 'warning') and 'GPU stall' not in m.text else None)
         await pg.add_init_script('window.__hold=true;window.__cdwtest=true'); await pg.goto('file://' + str(pathlib.Path(__file__).parent.parent / 'dist/index.html')); await pg.wait_for_selector('body[data-ready]', timeout=90000)
         await pg.add_style_tag(content='#fade{transition:none!important}')
         for name, js in steps:

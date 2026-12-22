@@ -12,16 +12,20 @@ Guía para personas y asistentes de IA. JavaScript sin frameworks, three.js y es
 | `src/levels.js` | Las 28 misiones, vecinos, capítulos y taller libre |
 | `src/story.js` | La trama: dónde ocurre cada misión, para qué sirve en el caso, diálogos de antes y después, pistas, charlas |
 | `src/jobs.js` | Avisos sueltos y sus vecinos |
-| `src/town.js` · `src/map.js` | Plano del pueblo (datos), rutas, mapa y minimapa |
+| `src/terrain.js` | El valle en números: relieve, agua, calles, vía, suelo que se pisa (`ground`) y rutas |
+| `src/town.js` · `src/map.js` | Edificios y sitios (se colocan solos en su calle), mapa y minimapa |
 | `src/route.js` | Trazado ordenado de los cables de la mesa |
 | `src/extras.js` | Ejercicios de la libreta y mensajes del móvil |
 | `src/parts3d.js` · `src/kit3d.js` | Aspecto de los componentes y piezas de modelado |
 | `src/benchview.js` | Vista 3D del banco: gestos, cables, electrones, encuadre |
-| `src/world.js` · `src/bust.js` | El pueblo 3D, vehículos, día y noche; los retratos |
+| `src/world.js` · `src/bust.js` | Quien juega, cámara, colisiones, luces, día y noche; los retratos |
+| `src/scenery.js` · `src/build3d.js` | Paisaje y lugares; casas, coches y personajes |
+| `src/life.js` | Lo que se mueve: tren, coches, gente, animales, noria, balón, carreras, partículas |
+| `src/fun.js` · `src/finds.js` | Actividades por gusto y sus pantallas; chispas y cromos escondidos |
 | `src/main.js` | Estados, diálogos, interfaz, guardado, bucle |
 | `src/audio.js` | Sonido y música sintetizados |
 
-Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `story`, `jobs`, `town`, `route`, `extras`, `util`) no importa three.js: corre en Node y así se prueba.
+Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `story`, `jobs`, `terrain`, `town`, `finds`, `route`, `extras`, `util`) no importa three.js: corre en Node y así se prueba.
 
 ## Una misión
 
@@ -47,6 +51,8 @@ Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `story`, `jobs`, `town`, `ro
 5. Español de España, sin marcar el género de quien juega. Coma decimal: usa `fmt()` y `eng()`.
 6. Los jugadores son chavales: evita palabras con doble sentido o que den risa fuera de lugar («culote», «chupar», «gordo»…).
 7. Nada externo en tiempo de ejecución.
+8. El mundo no es plano: coloca las cosas con `ground(x, z)` y añade su obstáculo (`box`, `cir`). Lo escondido tiene que poder alcanzarse (`test/fun.py`).
+9. Lo que se hace por gusto nunca bloquea la historia ni la sustituye.
 
 ## Pruebas
 
@@ -55,6 +61,7 @@ npm test                      # rápido: simulador, misiones y ejercicios
 npm run build                 # antes de las de navegador
 python3 test/flow.py          # partida con ratón y teclado (SIZE=390x844 para móvil)
 python3 test/story.py         # las 28 misiones encadenadas con la interfaz
+python3 test/fun.py           # se llega a todo, y carreras, tren, noria, barca y tienda funcionan
 python3 test/sheet.py 2.1 6.3 # fotos de misiones, al empezar y resueltas, en shots/
 ```
 

@@ -19,7 +19,7 @@ async def main():
         async def drag(a, c):
             await pg.mouse.move(*a); await pg.mouse.down(); await pg.mouse.move((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, steps=3); await pg.mouse.move(*c, steps=4); await pg.mouse.up(); await adv(0.6)
         term = lambda t: pos(f"v.tpos('{t}')")
-        await pg.fill('#name', 'Alba'); await shot('1portada'); await pg.click('.go'); await pg.wait_for_timeout(500); await adv(1); await shot('2intro'); await talk()
+        await pg.fill('#name', 'Alba'); await shot('1portada'); await pg.click('.go'); await pg.wait_for_selector('.cinema .sk'); await pg.wait_for_timeout(1500); await adv(4); await shot('1llegada'); await pg.click('.cinema .sk'); await pg.wait_for_timeout(1300); await adv(1); await shot('2intro'); await talk()
         await adv(1); assert await pg.evaluate("__cdw.B.level.id") == '0.1'
         await drag(await term('p.+'), await term('b.1')); await drag(await term('b.2'), await term('p.−')); await adv(1); await pg.wait_for_timeout(700); await shot('3luce'); await talk()
         print('apuesta:', await pg.evaluate("!!document.querySelector('#pred')")); await shot('4apuesta'); await pg.click('#pred .opt:nth-child(2)'); await adv(.3)
