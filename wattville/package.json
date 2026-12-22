@@ -1,0 +1,19 @@
+{
+  "name": "cul-de-watt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wattville: juego 3D para aprender electricidad desde cero",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "test": "node test/sim.mjs && node test/levels.mjs && node test/extras.mjs && node test/pc.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "dseg": "^0.46.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
