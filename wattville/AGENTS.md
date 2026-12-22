@@ -66,6 +66,7 @@ npm run build                 # antes de las de navegador
 python3 test/flow.py          # partida con ratón y teclado (solo ordenador)
 python3 test/story.py         # las 28 misiones encadenadas con la interfaz
 python3 test/fun.py           # se llega a todo, y carreras, tren, noria, barca y tienda funcionan
+python3 test/mono.py         # teclas y botones al azar en partidas de distinto avance: nada se rompe ni se bloquea
 python3 test/sheet.py 2.1 6.3 # fotos de misiones, al empezar y resueltas, en shots/
 ```
 
