@@ -323,8 +323,8 @@ export const DEFS = {
   },
   // ───────── Fuente ATX ─────────
   atx: {
-    name: 'Fuente ATX', size: [3.4, 2.6], terms: {
-      '12V': [-1.5, 1.6], '5V': [-1, 1.6], '3V3': [-0.5, 1.6], '5VSB': [0, 1.6], PS_ON: [0.5, 1.6], PWR_OK: [1, 1.6], GND: [1.5, 1.6],
+    name: 'Fuente ATX', size: [4.8, 2.6], terms: {
+      '12V': [-2.1, 1.6], '5V': [-1.4, 1.6], '3V3': [-0.7, 1.6], '5VSB': [0, 1.6], PS_ON: [0.7, 1.6], PWR_OK: [1.4, 1.6], GND: [2.1, 1.6],
     },
     init(p) { p.st.run = false; },
     stamp(N, p, n) {

@@ -1,0 +1,56 @@
+# Cómo trabajar en Cul de Watt
+
+Guía para personas y asistentes de IA. JavaScript sin frameworks, three.js y esbuild. Sale un único HTML sin dependencias externas.
+
+## Mapa
+
+| Archivo | Qué hay |
+|---|---|
+| `src/net.js` | Solucionador nodal (Norton). Cada borne es un nodo y cada cable, 2 mΩ |
+| `src/parts.js` | Componentes: bornes, `stamp` (ecuaciones), `post` (medidas y averías), `click`, `opts` |
+| `src/bench.js` | El banco sin dibujo: acciones del jugador, polímetro, pinza, etapas, «¿qué pasaría si…?» |
+| `src/levels.js` | Las 28 misiones, vecinos, capítulos y taller libre |
+| `src/extras.js` | Ejercicios de la libreta y mensajes del móvil |
+| `src/parts3d.js` · `src/kit3d.js` | Aspecto de los componentes y piezas de modelado |
+| `src/benchview.js` | Vista 3D del banco: gestos, cables, electrones, encuadre |
+| `src/world.js` · `src/bust.js` | La calle y los retratos |
+| `src/main.js` | Estados, diálogos, interfaz, guardado, bucle |
+| `src/audio.js` | Sonido y música sintetizados |
+
+Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `extras`, `util`) no importa three.js: corre en Node y así se prueba.
+
+## Una misión
+
+```js
+{ id: '1.3', ch: 1, who: 'amparo', title: '…', board: 'tapete', colors: ['rojo', 'negro'], meter: 'v',
+  parts: [['g', 'bateria', x, z, giro, { v: 12 }], …], wires: [['g.+', 'r.1', 'rojo', { fixed: true, cuttable: true }]],
+  intro: [['amparo', '…']],
+  stages: [{ goal: '…', test: c => …, predict: { q, options, good }, ask: { q, unit, value }, hud: c => […], tip: c => '…', hints: […], sol: […], say: […] }],
+  learn: { t, f, html, ojo }, real: '…' }
+```
+
+- `test` mira el estado del simulador, **no** los cables concretos: cualquier montaje que funcione vale. `c.what({ s: { on: false } }, g => …)` comprueba qué pasaría sin tocar el circuito.
+- `sol` resuelve la etapa. La usan las pruebas y la última pista. Sin `sol` no hay misión.
+- `mode`: `dc`, `ac` (valores eficaces) o `wave` (onda en el tiempo, con `wave: { dt, speed }`).
+- `hv: true` prohíbe tocar cables con tensión.
+- `expect: 'burn'` marca una avería que se busca a propósito y no cuenta como fallo.
+
+## Reglas
+
+1. Descubrir primero, nombrar después. El concepto se explica cuando ya se ha visto.
+2. La historia no se frena con cuentas: van a la libreta y al móvil, variadas y sin bloquear.
+3. Nunca se anima a tocar 230 V. Cada misión lleva su `real`.
+4. Español de España, sin marcar el género de quien juega. Coma decimal: usa `fmt()` y `eng()`.
+5. Nada externo en tiempo de ejecución.
+
+## Pruebas
+
+```bash
+npm test                      # rápido: simulador, misiones y ejercicios
+npm run build                 # antes de las de navegador
+python3 test/flow.py          # partida con ratón y teclado (SIZE=390x844 para móvil)
+python3 test/story.py         # las 28 misiones encadenadas con la interfaz
+python3 test/sheet.py 2.1 6.3 # fotos de misiones, al empezar y resueltas, en shots/
+```
+
+Necesitan Playwright para Python. Sin tarjeta gráfica van lentas: de una en una. `window.__hold = true` para el bucle y `window.__cdw` da acceso al juego.
