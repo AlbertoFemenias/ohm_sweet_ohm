@@ -1,4 +1,4 @@
-# Cómo trabajar en Cul de Watt
+# Cómo trabajar en Wattville (repositorio cul-de-watt)
 
 Guía para personas y asistentes de IA. JavaScript sin frameworks, three.js y esbuild. Sale un único HTML sin dependencias externas.
 
@@ -10,21 +10,24 @@ Guía para personas y asistentes de IA. JavaScript sin frameworks, three.js y es
 | `src/parts.js` | Componentes: bornes, `stamp` (ecuaciones), `post` (medidas y averías), `click`, `opts` |
 | `src/bench.js` | El banco sin dibujo: acciones del jugador, polímetro, pinza, etapas, «¿qué pasaría si…?» |
 | `src/levels.js` | Las 28 misiones, vecinos, capítulos y taller libre |
+| `src/story.js` | La trama: dónde ocurre cada misión, para qué sirve en el caso, diálogos de antes y después, pistas, charlas |
+| `src/jobs.js` | Avisos sueltos y sus vecinos |
+| `src/town.js` · `src/map.js` | Plano del pueblo (datos), rutas, mapa y minimapa |
+| `src/route.js` | Trazado ordenado de los cables de la mesa |
 | `src/extras.js` | Ejercicios de la libreta y mensajes del móvil |
 | `src/parts3d.js` · `src/kit3d.js` | Aspecto de los componentes y piezas de modelado |
 | `src/benchview.js` | Vista 3D del banco: gestos, cables, electrones, encuadre |
-| `src/world.js` · `src/bust.js` | La calle y los retratos |
+| `src/world.js` · `src/bust.js` | El pueblo 3D, vehículos, día y noche; los retratos |
 | `src/main.js` | Estados, diálogos, interfaz, guardado, bucle |
 | `src/audio.js` | Sonido y música sintetizados |
 
-Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `extras`, `util`) no importa three.js: corre en Node y así se prueba.
+Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `story`, `jobs`, `town`, `route`, `extras`, `util`) no importa three.js: corre en Node y así se prueba.
 
 ## Una misión
 
 ```js
 { id: '1.3', ch: 1, who: 'amparo', title: '…', board: 'tapete', colors: ['rojo', 'negro'], meter: 'v',
   parts: [['g', 'bateria', x, z, giro, { v: 12 }], …], wires: [['g.+', 'r.1', 'rojo', { fixed: true, cuttable: true }]],
-  intro: [['amparo', '…']],
   stages: [{ goal: '…', test: c => …, predict: { q, options, good }, ask: { q, unit, value }, hud: c => […], tip: c => '…', hints: […], sol: […], say: […] }],
   learn: { t, f, html, ojo }, real: '…' }
 ```
@@ -38,10 +41,12 @@ Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `extras`, `util`) no importa
 ## Reglas
 
 1. Descubrir primero, nombrar después. El concepto se explica cuando ya se ha visto.
-2. La historia no se frena con cuentas: van a la libreta y al móvil, variadas y sin bloquear.
-3. Nunca se anima a tocar 230 V. Cada misión lleva su `real`.
-4. Español de España, sin marcar el género de quien juega. Coma decimal: usa `fmt()` y `eng()`.
-5. Nada externo en tiempo de ejecución.
+2. Cada misión responde a una pregunta del caso (`why`) y lo siguiente depende de lo que se descubre (`clue`). Si no encaja en la trama, es un aviso (`jobs.js`).
+3. Libreta y móvil son obligatorios, pero variados: no todo son cuentas, y nadie se queda bloqueado.
+4. Nunca se anima a tocar 230 V. Cada misión lleva su `real`.
+5. Español de España, sin marcar el género de quien juega. Coma decimal: usa `fmt()` y `eng()`.
+6. Los jugadores son chavales: evita palabras con doble sentido o que den risa fuera de lugar («culote», «chupar», «gordo»…).
+7. Nada externo en tiempo de ejecución.
 
 ## Pruebas
 

@@ -2,10 +2,12 @@
 
 ## La idea
 
-La historia avanza montando circuitos y midiendo, con pocas cuentas y siempre para algo. Las cuentas se practican en dos sitios que **no bloquean** la historia pero **sí cuentan** para el diploma:
+La historia es una investigación. Cada misión enseña algo porque el caso lo necesita, y deja una pista. Para pasar a la siguiente hay dos cosas **obligatorias**:
 
-- **Libreta.** Cada misión añade una página (idea, fórmula, error típico) con un ejercicio. Al resolverlo, la página queda sellada. Los números cambian en cada intento, así que se puede repetir sin copiar.
-- **Móvil.** Los vecinos escriben al acabar algunas misiones. De los 16 mensajes, 5 son cuentas, 5 averías por diagnosticar y 6 bulos.
+- **Apuntar en la libreta.** Al acabar cada misión hay un ejercicio corto. Si se falla, se ve cómo se hace y salen números nuevos, así que nadie se queda bloqueado ni sirve copiar.
+- **Contestar el móvil.** 18 mensajes antes de misiones concretas: 8 son cuentas, 6 piden deducir algo del caso y el resto son averías o bulos.
+
+Los 7 avisos del pueblo son voluntarios y repasan lo mismo con otro tipo de reto.
 
 ## Cómo usarlo
 
@@ -16,7 +18,7 @@ La historia avanza montando circuitos y midiendo, con pocas cuentas y siempre pa
 
 ## Evaluar
 
-El diploma se descarga como imagen. Muestra las misiones, los rayos (sin fallos y sin pistas), las páginas selladas por tema y los vecinos ayudados. Se puede ver al terminar la historia.
+El diploma se descarga como imagen. Muestra las misiones, los avisos, y cuántos ejercicios y mensajes se han resuelto **a la primera**, con una barra por tema. Se puede ver al terminar la historia.
 
 Todo ocurre en el navegador del alumno, sin cuentas ni servidor. El progreso se guarda en **ese** navegador: si se borran sus datos, se pierde. El diploma tampoco es a prueba de trampas; úsalo como apoyo y no como nota.
 

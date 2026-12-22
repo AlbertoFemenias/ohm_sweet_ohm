@@ -3,10 +3,12 @@
 //   sol: acciones que la resuelven (las usan las pruebas automáticas y la pista «Enséñame»).
 import { fmt, eng } from './util.js';
 import { STORY } from './story.js';
+import { FOLK } from './jobs.js';
 import { IZ } from './parts.js';
 
 export const CAST = {
-  amparo: { name: 'Amparo', role: 'electricista jubilada', color: '#e2574c' },
+  ...FOLK,
+  amparo: { name: 'Amparo', role: 'ferretera y electricista', color: '#e2574c' },
   walter: { name: 'Walter', role: 'manitas (dice él)', color: '#4f8f5b' },
   julia: { name: 'Julia', role: 'panadera', color: '#e59a2f' },
   farah: { name: 'Farah', role: 'enfermera del turno de noche', color: '#3aa6a0' },
@@ -15,14 +17,14 @@ export const CAST = {
 };
 
 export const CHAPTERS = [
-  { id: 0, title: 'Las 22:10', house: 'amparo', text: 'Tu primera noche en la calle, y se va la luz.' },
+  { id: 0, title: 'Las 22:10', house: 'amparo', text: 'Tu primera noche en Wattville, y se va la luz.' },
   { id: 1, title: 'Preparar la guardia', house: 'amparo', text: '¿A quién se le va la luz primero? Hay que fabricar lo que hace falta para averiguarlo.' },
-  { id: 2, title: 'Detrás de la pared', house: 'walter', text: '¿Y si una avería en una casa apaga la calle? A las 22:10, Walter enciende la luz de la escalera.' },
+  { id: 2, title: 'Detrás de la pared', house: 'walter', text: '¿Y si una avería en una casa apaga el pueblo? A las 22:10, Walter enciende la luz de la escalera.' },
   { id: 3, title: 'Lo que cuesta el pan', house: 'julia', text: '¿Y si entre todos gastamos demasiado? A esa hora, Julia prepara el pan.' },
   { id: 4, title: 'El portero que cuenta', house: 'farah', text: '¿Qué es la palanca ancha con un botón T? En casa de Farah hay una pista.' },
-  { id: 5, title: 'Cincuenta veces por segundo', house: 'hertha', text: '¿Qué pasa en la calle a las 22:10? Hertha lo tiene grabado, si conseguimos oírlo.' },
+  { id: 5, title: 'Cincuenta veces por segundo', house: 'hertha', text: '¿Qué pasa ahí fuera a las 22:10? Hertha lo tiene grabado, si conseguimos oírlo.' },
   { id: 6, title: 'Dentro de la fuente', house: 'omar', text: 'La cámara de Omar lo vio todo, pero su PC se apaga al abrir el vídeo.' },
-  { id: 7, title: 'La noche del 31', house: 'cartel', text: 'Todas las pistas apuntan a la rotonda. Queda una noche.' },
+  { id: 7, title: 'La noche del 31', house: 'cartel', text: 'Todas las pistas apuntan a la plaza. Queda una noche.' },
 ];
 
 // ───── ayudas para los tests ─────
@@ -168,7 +170,7 @@ export const LEVELS = [
     real: 'Si una tira LED se calienta mucho o parpadea, el problema suele estar en su fuente, no en los LED.',
   },
   {
-    id: '1.5', ch: 1, who: 'amparo', title: 'La guirnalda de la calle', board: 'tapete', colors: DC, meter: 'ohm',
+    id: '1.5', ch: 1, who: 'amparo', title: 'La guirnalda de la plaza', board: 'tapete', colors: DC, meter: 'ohm',
     parts: [['g', 'bateria', -4.6, 1.4, 0, { v: 12 }], ['s', 'interruptor', -4, -1.2, 0, { on: false }], ['b1', 'bombilla', -1.2, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 1' }], ['b2', 'bombilla', 1.6, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 2' }], ['b3', 'bombilla', 4.4, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 3' }]],
     wires: [['g.+', 's.1', 'rojo'], ['s.2', 'b1.1', 'rojo', G], ['b1.2', 'b2.1', 'amarillo', G], ['b2.2', 'b3.1', 'amarillo', G], ['b3.2', 'g.−', 'negro', G]],
     start: c => { c.part('b2').st.blown = true; c.part('b2').secret = true; },
@@ -290,7 +292,7 @@ export const LEVELS = [
       { goal: 'Enciende también la amasadora y la cafetera', test: c => c.part('m').st.count > 0, hud: c => [['Ahora', eng(c.part('m').w1, 'W')], ['Contratado', '3,45 kW']],
         predict: { q: 'Julia tiene contratados 3,45 kW. Horno + amasadora + cafetera son 5,3 kW. ¿Quién cortará?', options: ['El contador, por pasarse de lo contratado', 'Nadie: la factura subirá y ya', 'Se fundirá la cafetera'], good: 0 },
         hints: ['Pulsa los dos aparatos y espera un momento.'], sol: [['c', 'a'], ['c', 'c'], ['wait', 4]],
-        say: [['julia', '¡Eso me pasa los domingos! Creía que era la calle.'], ['amparo', 'No: es tu contador, que lleva un tope dentro. Corta solo tu casa. Apagas algo, lo rearmas y listo.']] },
+        say: [['julia', '¡Eso me pasa los domingos! Creía que era el pueblo entero.'], ['amparo', 'No: es tu contador, que lleva un tope dentro. Corta solo tu casa. Apagas algo, lo rearmas y listo.']] },
       { goal: 'Deja dos aparatos funcionando a la vez sin que corte', hold: 2.5, hud: c => [['Ahora', eng(c.part('m').w1, 'W')], ['Contratado', '3,45 kW']], test: c => ['h', 'a', 'c'].filter(x => c.part(x).run).length === 2,
         hints: ['Suma los vatios por parejas. ¿Cuál no pasa de 3.450?', 'Amasadora y cafetera: 2.300 W. Apaga el horno y rearma el contador pulsándolo.'], sol: [['c', 'h'], ['c', 'm'], ['wait', 3]], say: [['julia', 'Primero amaso con café y luego horneo. Tiene hasta sentido.']] },
     ],
@@ -357,7 +359,7 @@ export const LEVELS = [
         predict: { q: '¿Salvará el diferencial a Paco?', options: ['Sí: 230 mA son mucho más que 30', 'No: lo que entra por una mano sale por la otra y las cuentas cuadran'], good: 1 },
         test: c => c.part('p').i > 0.1 && c.part('id').st.on, hold: 1.2, hud: c => [['Por Paco pasan', eng(c.part('p').i, 'A')], ['El diferencial echa en falta', eng(c.part('id').leak, 'A')]],
         hints: ['Pulsa el PIA «Nevera».'], sol: [['c', 'q1'], ['wait', 1.5]],
-        say: [['amparo', 'Para el diferencial, Paco es una bombilla más: entra y sale lo mismo. Ningún aparato te protege de esto. Solo cortar antes de tocar.'], ['farah', 'Me lo llevo para las charlas de seguridad del hospital.']] },
+        say: [['amparo', 'Para el diferencial, Paco es una bombilla más: entra y sale lo mismo. Ningún aparato te protege de esto. Solo cortar antes de tocar.'], ['farah', 'Me lo llevo para las charlas de seguridad de la escuela.']] },
     ],
     learn: { t: 'Diferencial', f: 'va − vuelve > 30 mA → corta', html: 'Compara la corriente que <b>sale por la fase</b> con la que <b>vuelve por el neutro</b>. Si falta más de 30 mA (0,030 A), alguien o algo la está desviando a tierra, y corta en centésimas de segundo.', ojo: 'No te protege si tocas fase y neutro a la vez y estás aislado del suelo. Tampoco protege los cables: para eso están los PIA.' },
     real: 'El diferencial tiene un botón T. Púlsalo de vez en cuando (muchos fabricantes piden una vez al mes): debe saltar. Si no salta, no te protege; cámbialo.',
@@ -510,7 +512,7 @@ export const LEVELS = [
         say: [['amparo', 'EPS y PCIe se parecen y los dos llevan 12 voltios, pero con el + y el − cambiados. Por eso las formas son distintas. Si no entra, no es ahí.']] },
       { goal: 'Suma lo que pide cada pieza, añade un 30 % o más de margen y elige la fuente justa', test: c => c.part('f').wmax === 750, tip: c => c.part('f').wmax === 1200 ? 'Funcionaría, pero pagas el doble por vatios que no vas a usar nunca.' : c.part('f').wmax === 550 ? 'Llega, pero sin margen: la gráfica da picos muy por encima de su media.' : null,
         hud: () => [['Placa base', '60 W'], ['Procesador', '125 W'], ['Gráfica', '285 W'], ['SSD', '10 W']], hints: ['60 + 125 + 285 + 10 = 480 W.', '480 × 1,3 = 624 W. La primera que lo supera. Pulsa la fuente para cambiarla.'], sol: [['set', 'f', 'wmax', 750]],
-        say: [['omar', 'Vale. Y ahora, ¿cuánto le pido a la calle con esto a tope?']] },
+        say: [['omar', 'Vale. Y ahora, ¿cuánto le pido al pueblo con esto a tope?']] },
       { goal: 'Calcula lo que el PC pide al enchufe', ask: { q: 'Da 480 W y aprovecha el 90 %. Del enchufe salen 480 ÷ 0,9 = 533 W. ¿Cuántos amperios son a 230 V?', unit: 'A', value: 2.32, tol: 0.05 }, hints: ['Corriente = potencia ÷ tensión.', '533 ÷ 230'], sol: [['a', '2,32']],
         say: [['omar', '¿Dos amperios y pico? ¡Menos que un tostador! Quiero disculpas en el grupo de vecinos. Por escrito.'], ['amparo', 'Las tendrás. Venga, abre ese vídeo.']] },
     ],
@@ -536,19 +538,19 @@ export const LEVELS = [
   },
   {
     id: '7.2', ch: 7, who: 'amparo', title: 'La caza', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'ohm', wide: true,
-    parts: [['red', 'red', -5.8, -2.6, 0, { name: 'Acometida' }], ['id', 'diferencial', -3.8, -2.2, 0, { ma: 300, on: false, name: 'Diferencial de la calle' }], ['q1', 'pia', -1.4, -2.2, 0, { a: 40, name: 'Casas' }], ['q2', 'pia', 1, -2.2, 0, { a: 16, name: 'Farolas' }], ['q3', 'pia', 3.4, -2.2, 0, { a: 16, name: 'Riego' }],
-      ['h', 'aparato', -5, 2.8, 0, { w: 3000, on: true, lock: true, name: 'Las seis casas', look: 'casas' }], ['f', 'lampara', -2.4, 2.8, 2, { w: 100, name: 'Farolas' }],
+    parts: [['red', 'red', -5.8, -2.6, 0, { name: 'Acometida' }], ['id', 'diferencial', -3.8, -2.2, 0, { ma: 300, on: false, name: 'Diferencial de la plaza' }], ['q1', 'pia', -1.4, -2.2, 0, { a: 40, name: 'Casas' }], ['q2', 'pia', 1, -2.2, 0, { a: 16, name: 'Farolas' }], ['q3', 'pia', 3.4, -2.2, 0, { a: 16, name: 'Riego' }],
+      ['h', 'aparato', -5, 2.8, 0, { w: 3000, on: true, lock: true, name: 'Los edificios', look: 'casas' }], ['f', 'lampara', -2.4, 2.8, 2, { w: 100, name: 'Farolas' }],
       ['c1', 'caja', 0, 1.6, 0, { name: 'Caja 1, seto' }], ['c2', 'caja', 2.2, 1.6, 0, { name: 'Caja 2, fuente' }], ['c3', 'caja', 4.4, 1.6, 0, { name: 'Caja 3, cartel', leak: 400 }], ['b', 'aparato', 6.2, -1.2, 2, { w: 400, on: true, lock: true, name: 'Bomba de riego', look: 'bomba' }]],
     wires: [['red.L', 'id.L', 'marron'], ['red.N', 'id.N', 'azul'], ['id.L2', 'q1.L', 'marron'], ['id.N2', 'q1.N', 'azul'], ['q1.L', 'q2.L', 'marron'], ['q1.N', 'q2.N', 'azul'], ['q2.L', 'q3.L', 'marron'], ['q2.N', 'q3.N', 'azul'], ['q1.L2', 'h.L', 'marron'], ['q1.N2', 'h.N', 'azul'], ['q2.L2', 'f.L', 'marron'], ['q2.N2', 'f.N', 'azul'], ['q3.L2', 'c1.L', 'marron'], ['q3.N2', 'c1.N', 'azul'], ['c1.L2', 'c2.L', 'marron'], ['c1.N2', 'c2.N', 'azul'], ['c2.L2', 'c3.L', 'marron'], ['c2.N2', 'c3.N', 'azul'], ['c3.L2', 'b.L', 'marron'], ['c3.N2', 'b.N', 'azul'], ['red.T', 'h.T', 'tierra']],
     stages: [
-      { goal: 'Devuelve la luz a las casas y a las farolas, y deja aislado el ramal de la fuga', hold: 1.5, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('id').st.on && c.part('h').run && lit(c, 'f') && !c.part('q3').st.on,
+      { goal: 'Devuelve la luz a los edificios y a las farolas, y deja aislado el ramal de la fuga', hold: 1.5, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('id').st.on && c.part('h').run && lit(c, 'f') && !c.part('q3').st.on,
         hints: ['Como en casa de Farah: baja todos, sube el general y ve de uno en uno.', 'Es el ramal del riego. Déjalo bajado.'], sol: [['c', 'q3'], ['c', 'id'], ['wait', 2]],
         say: [['julia', '¡Ha vuelto la luz! ¡Y son las diez y veinte, no la una!'], ['amparo', 'Fuga en el riego. Pero son sesenta metros de cable enterrado y tres cajas. No voy a levantar el jardín entero.']] },
       { goal: 'Mide el aislamiento: ohmios entre la fase (L) del ramal y tierra (T). Abre cajas para separar tramos', ask: { q: '¿Qué caja tiene la fuga?', options: ['La caja 1, la del seto', 'La caja 2, la de la fuente', 'La caja 3, la del cartel'], good: 2 }, hud: c => ['c1', 'c2', 'c3'].map((k, i) => [`Caja ${i + 1}`, c.part(k).st.open ? 'puente abierto' : 'puente cerrado']),
         hints: ['Con el riego bajado, una punta en la L de la caja 1 y otra en la T de la acometida: unos 400 Ω. Un cable sano marcaría OL.', 'Pulsa una caja para abrir su puente: lo de después queda separado. Si al abrir la 2 la fuga sigue estando en la L de la caja 3, está en la 3.'],
         sol: [['m', 'c1.L', 'red.T', 'ohm'], ['wait', 0.6], ['c', 'c2'], ['wait', 0.6], ['m', 'c3.L', 'red.T', 'ohm'], ['wait', 0.6], ['a', 2]],
-        say: [['narr', 'Amparo aparta la tierra al pie del viejo cartel de la calle. La caja está abierta y llena de agua. Dentro, una regleta verde de óxido.'], ['amparo', 'La tormenta le arrancó la tapa. Cada noche a las 22:10 el riego la inundaba, la fase encontraba el suelo mojado y el diferencial hacía lo suyo. Nos estaba protegiendo. Y nosotros, insultándolo.']] },
-      { goal: 'Repara la caja 3, cierra los puentes y pon en marcha toda la calle', setup: c => { c.part('c3').st.seen = true; c.part('c3').st.open = false; }, hold: 2, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('c3').st.fixed && c.part('b').run && c.part('h').run && lit(c, 'f'),
+        say: [['narr', 'Amparo aparta la tierra al pie del viejo cartel de la plaza. La caja está abierta y llena de agua. Dentro, una regleta verde de óxido.'], ['amparo', 'La tormenta le arrancó la tapa. Cada noche a las 22:10 el riego la inundaba, la fase encontraba el suelo mojado y el diferencial hacía lo suyo. Nos estaba protegiendo. Y nosotros, insultándolo.']] },
+      { goal: 'Repara la caja 3, cierra los puentes y pon en marcha todo el pueblo', setup: c => { c.part('c3').st.seen = true; c.part('c3').st.open = false; }, hold: 2, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('c3').st.fixed && c.part('b').run && c.part('h').run && lit(c, 'f'),
         hints: ['Con el riego bajado, pulsa la caja 3 para repararla. Cierra las demás si las abriste y sube el PIA del riego.'], sol: [['c', 'c3'], ['c', 'c2'], ['c', 'q3'], ['wait', 2.4]],
         say: [['amparo', 'Ninguna corriente se pierde por el camino. Lo que va, vuelve.']] },
     ],
@@ -556,7 +558,7 @@ export const LEVELS = [
     real: 'Las cajas de exterior llevan un grado de protección (IP). Una caja sin tapa, aunque «funcione», es una avería esperando la lluvia.',
   },
   {
-    id: '7.3', ch: 7, who: 'amparo', title: 'Cul de Watt', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'v', exam: true,
+    id: '7.3', ch: 7, who: 'amparo', title: 'Que se vea desde lejos', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'v', exam: true,
     parts: [['red', 'red', -5, -2.2, 0, { sw: true, on: false, name: 'Acometida del cartel' }], ['id', 'diferencial', -2.4, -1.8, 0, { ma: 30, name: 'Diferencial' }], ['q', 'pia', 0, -1.8, 0, { a: 10, name: 'PIA del cartel' }], ['s', 'interruptor', 0.4, 1.8, 0, { on: false, name: 'Interruptor del cartel' }], ['l', 'lampara', 4.2, -0.6, 0, { w: 120, name: 'El cartel', look: 'cartel' }]],
     stages: [
       { goal: 'Monta la instalación completa del cartel y enciéndelo', hold: 0.8,

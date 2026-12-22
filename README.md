@@ -1,54 +1,57 @@
-# Cul de Watt ⚡
+# Wattville ⚡
 
 **Un juego 3D de navegador para aprender electricidad desde cero: la de tu casa y la de la fuente de tu PC.**
 
 ▶ **Jugar:** https://albertofemenias.github.io/cul-de-watt/
 
-![La calle de noche](docs/img/portada.jpg)
+![Wattville](docs/img/portada.jpg)
 
-Una calle sin salida se apaga entera cada noche a las 22:10. Hay cinco sospechosos, un gato y tú, que todavía no sabes qué es un voltio. Amparo, electricista jubilada, te enseña a medir. Con lo que aprendes en cada casa descartas a un vecino, hasta dar con la causa la noche del 31.
+Wattville se queda a oscuras cada noche a las 22:10. Amparo, la de la ferretería y electricista del pueblo, te aloja encima de la tienda y te enseña el oficio. Con lo que aprendes en cada sitio descartas a un sospechoso, hasta dar con la causa en Nochevieja.
 
-## Qué lo hace distinto
+## Qué tiene
 
-- **Se aprende montando.** Tiendes cables entre bornes en 3D y ves moverse los electrones. Debajo hay un simulador de circuitos de verdad, así que vale cualquier montaje que funcione.
-- **Primero apuestas, luego compruebas.** «Si quito un cable, ¿qué hará la bombilla?». Equivocarse no resta: es la forma de aprenderlo.
-- **La fuente del PC, por dentro.** La construyes por etapas (rectificar, filtrar, conmutar, regular) con un osciloscopio delante.
-- **A 230 V no se toca un cable con corriente.** El juego no te deja, y para lo peligroso está Paco, el maniquí.
+- **Un pueblo para recorrer** a pie, en bici o en minimoto (que tendrás que arreglar tú), con mapa, minimapa y un menú que explica qué toca hacer.
+- **28 misiones encadenadas.** Cada una existe porque el caso la necesita, y deja una pista en tu libreta.
+- **7 avisos sueltos** en negocios: el letrero del cine, la parada de emergencia de la gasolinera, el robot de la escuela…
+- **Circuitos de verdad.** Se cablea en 3D sobre un simulador, con polímetro, pinza y osciloscopio. Vale cualquier montaje que funcione.
+- **Libreta y móvil dentro de la trama.** Para seguir hay que apuntar lo aprendido (un ejercicio con números cambiantes) y contestar a los vecinos: unas veces con una cuenta, otras deduciendo.
+- **La fuente del PC, por dentro,** etapa a etapa.
+- **A 230 V no se toca un cable con corriente.** El juego no te deja.
 
 | | |
 |---|---|
-| ![Puente de diodos con osciloscopio](docs/img/puente.jpg) | ![Panel de 230 V](docs/img/panel.jpg) |
-| ![Libreta con ejercicio](docs/img/libreta.jpg) | ![Mensajes de los vecinos](docs/img/movil.jpg) |
+| ![En bici por el pueblo](docs/img/bici.jpg) | ![Puente de diodos con osciloscopio](docs/img/puente.jpg) |
+| ![El tablero del caso](docs/img/caso.jpg) | ![Mapa del pueblo](docs/img/mapa.jpg) |
 
 ## Contenidos
 
-| Capítulo | Qué se aprende |
-|---|---|
-| 0 · Las 22:10 | Circuito, conductores y aislantes, buscar una avería |
-| 1 · Empuje, caudal y freno | Tensión, polímetro, ley de Ohm, LED, serie y paralelo |
-| 2 · Detrás de la pared | Fase, neutro y tierra, conmutada, sobrecarga, sección del cable, cortocircuito |
-| 3 · Lo que cuesta el pan | Potencia, potencia contratada, energía y factura |
-| 4 · El portero que cuenta | Toma de tierra, diferencial y lo que no cubre, trabajar sin tensión |
-| 5 · Cincuenta veces por segundo | Alterna, frecuencia, valor eficaz, transporte y transformadores |
-| 6 · Dentro de la fuente | Puente de diodos, condensador, conmutación, líneas ATX, elegir fuente |
-| 7 · La noche del 31 | Baterías, SAI y placas, localizar una fuga, instalación completa |
+| Capítulo | Qué se investiga | Qué se aprende |
+|---|---|---|
+| 0 · Las 22:10 | Qué palanca salta | Circuito, conductores y aislantes |
+| 1 · Preparar la guardia | A quién se le va la luz primero | Tensión, polímetro, ley de Ohm, LED, serie y paralelo |
+| 2 · Detrás de la pared | ¿Una avería en una casa? | Fase, neutro y tierra, sobrecarga, sección del cable, cortocircuito |
+| 3 · Lo que cuesta el pan | ¿Demasiado consumo? | Potencia, energía y factura |
+| 4 · El portero que cuenta | Qué es la palanca ancha | Toma de tierra, diferencial, trabajar sin tensión |
+| 5 · Cincuenta veces por segundo | Qué se oye antes del corte | Alterna, valor eficaz, transporte |
+| 6 · Dentro de la fuente | Qué grabó la cámara | Rectificar, filtrar, conmutar, líneas ATX, elegir fuente |
+| 7 · La noche del 31 | Dónde está la fuga | Baterías, localizar averías, instalación completa |
 
-28 misiones, 28 páginas de libreta con ejercicios de números cambiantes, 16 líos de los vecinos por el móvil y un taller libre para montar lo que quieras.
+El pueblo tiene aire americano, pero la electricidad es la de España: 230 V, magnetotérmicos y diferenciales.
 
 ## Para clase
 
-Hay una [guía para docentes](docs/guia_docente.md). En resumen: las cuentas están en la libreta y en el móvil, no bloquean la historia y salen desglosadas por tema en el diploma.
+[Guía para docentes](docs/guia_docente.md) · [Simplificaciones de la física](docs/fisica.md)
 
 ## Desarrollo
 
 ```bash
 npm install
-npm run dev     # http://localhost:5173, recompila al recargar
+npm run dev     # http://localhost:5173
 npm run build   # dist/index.html: un solo archivo, funciona sin conexión
-npm test        # simulador contra cuentas a mano, las 28 misiones ganables, ejercicios
+npm test
 ```
 
-Cómo está hecho y cómo añadir misiones: [`AGENTS.md`](AGENTS.md). Simplificaciones de la física: [`docs/fisica.md`](docs/fisica.md).
+Cómo está hecho y cómo añadir misiones: [`AGENTS.md`](AGENTS.md).
 
 ## Créditos
 

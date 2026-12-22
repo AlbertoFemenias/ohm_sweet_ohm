@@ -2,6 +2,7 @@
 // y comprueba que ninguna etapa se da por buena antes de hacer nada.
 import { Bench } from '../src/bench.js';
 import { LEVELS, planEval } from '../src/levels.js';
+import { JOBS } from '../src/jobs.js';
 import { DEFS } from '../src/parts.js';
 globalThis.CDW_STRICT = true;
 const only = process.argv[2]; let bad = 0;
@@ -24,7 +25,7 @@ export function play(l, onStage) {
   const sh = b.hist.filter(h => h.type === 'shock').length; if (sh) err(l, `la solución toca cables con tensión (${sh})`);
   return b;
 }
-for (const l of LEVELS) {
+for (const l of [...LEVELS, ...JOBS]) {
   if (only && l.id !== only) continue;
   const t0 = Date.now();
   if (l.kind === 'plan') { const a = planEval(l.plan, Object.fromEntries(l.plan.tasks.map(t => [t.id, t.at]))), z = planEval(l.plan, l.plan.sol); if (a.ok) err(l, 'ya resuelto'); if (!z.ok) err(l, 'solución no vale ' + JSON.stringify(z)); console.log(`${l.id} ${l.title}: ${a.cost.toFixed(2)} → ${z.cost.toFixed(2)}`); continue; }

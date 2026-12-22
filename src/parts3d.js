@@ -103,6 +103,11 @@ export const BUILD = {
     if (p.look === 'camara') { const e = glow('#ff2a2a', 0); const g = group(cyl(0.5, 0.55, 0.12, M.dark), cyl(0.05, 0.05, 0.6, M.steel, 0, 0.1), box(0.6, 0.42, 0.9, M.white, 0, 0.62, 0), cyl(0.17, 0.17, 0.12, M.black, 0, 0.84, 0.5, 24, 'z'), sphere(0.04, e, 0.2, 1, 0.46)); g.tick = (p, t) => { e.emissiveIntensity = p.run && t % 1 < 0.6 ? 5 : 0; }; return g; }
     const e = mat('#e8e2d4', 0.5); e.emissive = new THREE.Color('#ff5a1a'); e.emissiveIntensity = 0; const g = group(box(1.7, 0.42, 0.7, e, 0, 0.1, 0, 0.05), cyl(0.04, 0.04, 1.9, M.steel, 0, 0.3, 0, 10, 'x')); g.tick = p => { e.emissiveIntensity = clamp((p.w1 || 0) / 30) * 0.5; }; return g;
   },
+  motor(p) {
+    const st = canvasTex(64, 256, x => { x.fillStyle = '#f4ead6'; x.fillRect(0, 0, 64, 256); for (let i = -2; i < 8; i++) { x.fillStyle = i % 2 ? '#c7362c' : '#2f6fbf'; x.beginPath(); x.moveTo(0, i * 48); x.lineTo(64, i * 48 + 40); x.lineTo(64, i * 48 + 64); x.lineTo(0, i * 48 + 24); x.fill(); } }); const rot = p.name === 'Poste' ? group(cyl(0.34, 0.34, 1.5, new THREE.MeshStandardMaterial({ map: st, roughness: 0.4 }), 0, 0.3), sphere(0.34, M.white, 0, 1.86, 0)) : group(cyl(0.12, 0.12, 0.5, M.steel, 0, 0.75), [0, 1, 2].map(i => { const h = group(box(0.16, 0.06, 0.6, M.yellow, 0, 1.15, 0.36, 0.02)); h.rotation.y = i * Math.PI * 2 / 3; return h; }));
+    const g = group(box(1.7, 0.22, 1.5, M.dark, 0, 0, 0, 0.06), p.name === 'Poste' ? cyl(0.44, 0.48, 0.14, M.steel, 0, 0.2) : cyl(0.55, 0.55, 0.6, M.alu, 0, 0.2), rot); g.tick = (p, t, dt) => { rot.rotation.y -= (p.spin || 0) * dt * 7; }; return g;
+  },
+  fusible(p) { const w = tube([[-0.6, 0.34, 0], [0, 0.4, 0], [0.6, 0.34, 0]], 0.018, M.steel, 10), burn = sphere(0.1, mat('#1b1512', 0.9), 0, 0.36, 0, 10), g = group(box(1.8, 0.12, 0.7, M.dark, 0, 0, 0, 0.04), cyl(0.2, 0.2, 1.2, glass('#dfeaf2', 0.25), 0, 0.34, 0, 24, 'x'), cyl(0.22, 0.22, 0.24, M.steel, -0.66, 0.34, 0, 24, 'x'), cyl(0.22, 0.22, 0.24, M.steel, 0.66, 0.34, 0, 24, 'x'), w, burn); g.tick = p => { w.visible = !p.st.blown; burn.visible = !!p.st.blown; }; return g; },
   interruptor(p) {
     const k = group(box(0.62, 0.16, 0.5, M.white, 0, -0.08, 0, 0.05)); k.position.y = 0.3; const led = glow('#58e08a', 0);
     const g = group(base(1.5, 0.95, M.cream, 0.2), box(0.76, 0.06, 0.62, M.grey, 0, 0.18), k, sphere(0.045, led, 0.52, 0.22, 0.3));
@@ -199,7 +204,7 @@ function atxBox(p, small) {
   g.tick = (p, t, dt) => { w = lerp(w, p.st.run || small ? 1 : 0, 0.03); f.rotation.y += w * dt * 11; e.emissiveIntensity = p.st.run ? 4 : p.on !== false ? (t % 2 < 0.2 ? 2 : 0) : 0; }; return g;
 }
 function neon() {
-  const e = glow('#ffd27a', 0), e2 = glow('#58d7ff', 0); const tex = canvasTex(1024, 512, () => { }); const draw = x => { x.clearRect(0, 0, 1024, 512); x.textAlign = 'center'; x.lineJoin = 'round'; for (const [s, y, c, f] of [['CUL DE', 190, '#58d7ff', 170], ['WATT', 425, '#ffd27a', 250]]) { x.font = `700 ${f}px "Barlow Condensed"`; x.strokeStyle = c; x.lineWidth = 9; x.strokeText(s, 512, y); } }; tex.redraw(draw);
+  const e = glow('#ffd27a', 0), e2 = glow('#58d7ff', 0); const tex = canvasTex(1024, 512, () => { }); const draw = x => { x.clearRect(0, 0, 1024, 512); x.textAlign = 'center'; x.lineJoin = 'round'; for (const [s, y, c, f] of [['BIENVENIDOS A', 160, '#58d7ff', 120], ['WATTVILLE', 400, '#ffd27a', 230]]) { x.font = `700 ${f}px "Barlow Condensed"`; x.strokeStyle = c; x.lineWidth = 9; x.strokeText(s, 512, y); } }; tex.redraw(draw);
   const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }), s = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.7), m); s.position.set(0, 1.45, 0.17); s.rotation.x = -0.3;
   const b = box(3.7, 1.95, 0.14, mat('#1c2531', 0.5, 0.5), 0, 0, 0, 0.08); b.position.set(0, 1.42, 0.08); b.rotation.x = -0.3;
   const g = group(box(0.16, 0.9, 0.16, M.steel, -1.2, 0, 0), box(0.16, 0.9, 0.16, M.steel, 1.2, 0, 0), box(3, 0.1, 0.8, M.dark), b, s); g.lamp = { y: 1.5, color: '#ffd08a', k: 14 }; let l = 0;
@@ -229,6 +234,7 @@ export function tag(p) {
     case 'piezapc': return `${p.name} · ${p.w} W`;
     case 'linea': return `5 km · ${p.r} Ω`;
     case 'red': return p.name === 'Red de 230 V' ? '' : p.name;
+    case 'fusible': return `${p.name} · ${p.a} A`;
     case 'candado': return 'Candado';
     case 'paco': return 'Paco';
     default: return p.name;

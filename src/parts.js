@@ -142,6 +142,19 @@ export const DEFS = {
     click(p, B) { if (p.st.blown) { if (B.isLive(p)) { B.emit('shock', { part: p }); return; } p.st.blown = false; B.emit('replace', { part: p }); } },
     info: p => p.st.blown ? `${p.name || 'Lámpara'} fundida · pulsa para cambiar la bombilla` : `${p.name || 'Lámpara'} · 230 V · ${p.w} W`,
   },
+  motor: {
+    name: 'Motor', size: [2.2, 1.8], terms: two(1.15),
+    stamp(N, p, n) { N.G(n('1'), n('2'), 1 / p.r); },
+    post(p, v) { p.u = v('1') - v('2'); p.i = p.u / p.r; p.w1 = p.u * p.i; p.spin = clamp(p.u / p.v, -1.3, 1.3); },
+    info: p => `${p.name} · ${Math.abs(p.spin || 0) < 0.05 ? 'parado' : p.spin > 0 ? 'gira a la derecha' : 'gira a la izquierda'}`,
+  },
+  fusible: {
+    name: 'Fusible', size: [2, 0.8], terms: two(1),
+    stamp(N, p, n) { N.G(n('1'), n('2'), p.st.blown ? 1e-12 : 50); },
+    post(p, v, B, E) { p.i = p.st.blown ? 0 : (v('1') - v('2')) * 50; if (!E.what && Math.abs(p.i) > p.a) { p.st.blown = true; B.emit('blow', { part: p, why: `Han pasado más de ${p.a} A` }); } },
+    click(p, B) { if (p.st.blown) { p.st.blown = false; B.emit('replace', { part: p }); } },
+    info: p => `${p.name} de ${p.a} A · pulsa para cambiarlo`,
+  },
   bobinado: { // carga genérica en etapas de fuente (lo que pide el PC)
     name: 'Carga', size: [1.8, 1.2], terms: two(0.95),
     stamp(N, p, n) { N.G(n('1'), n('2'), 1 / p.r); },

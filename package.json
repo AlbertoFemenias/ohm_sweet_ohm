@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Juego 3D para aprender electricidad desde cero: la de tu casa y la de la fuente de tu PC",
+  "description": "Wattville: juego 3D para aprender electricidad desde cero",
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs --serve",
