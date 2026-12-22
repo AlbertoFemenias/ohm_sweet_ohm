@@ -2,6 +2,7 @@
 // Una etapa se supera cuando su «test» se cumple en el simulador: vale cualquier montaje que funcione.
 //   sol: acciones que la resuelven (las usan las pruebas automáticas y la pista «Enséñame»).
 import { fmt, eng } from './util.js';
+import { STORY } from './story.js';
 import { IZ } from './parts.js';
 
 export const CAST = {
@@ -14,14 +15,14 @@ export const CAST = {
 };
 
 export const CHAPTERS = [
-  { id: 0, title: 'Las 22:10', house: 'amparo', text: 'Tu primera noche en la calle, y se queda a oscuras.' },
-  { id: 1, title: 'Empuje, caudal y freno', house: 'amparo', text: 'El taller de Amparo: voltios, amperios y ohmios.' },
-  { id: 2, title: 'Detrás de la pared', house: 'walter', text: 'Sospechoso n.º 1: las chapuzas de Walter.' },
-  { id: 3, title: 'Lo que cuesta el pan', house: 'julia', text: 'Sospechoso n.º 2: el horno de Julia.' },
-  { id: 4, title: 'El portero que cuenta', house: 'farah', text: 'Sospechosa n.º 3: la lavadora de Farah.' },
-  { id: 5, title: 'Cincuenta veces por segundo', house: 'hertha', text: 'Sospechosa n.º 4: Hertha y sus máquinas.' },
-  { id: 6, title: 'Dentro de la fuente', house: 'omar', text: 'Sospechoso n.º 5: el PC de Omar.' },
-  { id: 7, title: 'La noche del 31', house: 'cartel', text: 'Todos descartados. Entonces, ¿quién?' },
+  { id: 0, title: 'Las 22:10', house: 'amparo', text: 'Tu primera noche en la calle, y se va la luz.' },
+  { id: 1, title: 'Preparar la guardia', house: 'amparo', text: '¿A quién se le va la luz primero? Hay que fabricar lo que hace falta para averiguarlo.' },
+  { id: 2, title: 'Detrás de la pared', house: 'walter', text: '¿Y si una avería en una casa apaga la calle? A las 22:10, Walter enciende la luz de la escalera.' },
+  { id: 3, title: 'Lo que cuesta el pan', house: 'julia', text: '¿Y si entre todos gastamos demasiado? A esa hora, Julia prepara el pan.' },
+  { id: 4, title: 'El portero que cuenta', house: 'farah', text: '¿Qué es la palanca ancha con un botón T? En casa de Farah hay una pista.' },
+  { id: 5, title: 'Cincuenta veces por segundo', house: 'hertha', text: '¿Qué pasa en la calle a las 22:10? Hertha lo tiene grabado, si conseguimos oírlo.' },
+  { id: 6, title: 'Dentro de la fuente', house: 'omar', text: 'La cámara de Omar lo vio todo, pero su PC se apaga al abrir el vídeo.' },
+  { id: 7, title: 'La noche del 31', house: 'cartel', text: 'Todas las pistas apuntan a la rotonda. Queda una noche.' },
 ];
 
 // ───── ayudas para los tests ─────
@@ -44,13 +45,6 @@ export const LEVELS = [
   {
     id: '0.1', ch: 0, who: 'amparo', title: 'Una linterna en la oscuridad', board: 'tapete', colors: DC,
     parts: [['p', 'pila', -3, 0.6, 0, { v: 3, name: 'Pila' }], ['b', 'bombilla', 2.6, -1.2, 0, { v: 3, w: 1 }]],
-    intro: [
-      ['narr', 'Calle Cul de Watt, sin salida. Tu primera noche en el cuarto de alquiler que hay sobre el taller del número 1.'],
-      ['narr', 'A las 22:10, las seis casas y todas las farolas se apagan de golpe.', 'off'],
-      ['amparo', 'Tranquilidad, que nadie se ha muerto. Soy Amparo, tu casera. Pasa todas las noches a la misma hora, desde la tormenta de octubre.'],
-      ['amparo', 'Yo ahora bajaría a rearmar el cuadro de la calle, pero mi linterna no va. Está ahí, desmontada en la mesa.'],
-      ['amparo', '¿Sabes algo de electricidad? ¿Nada? Mejor: así no hay que quitarte manías. Arrastra de un borne a otro para tender un cable.'],
-    ],
     stages: [
       { goal: 'Une la pila y la bombilla con cables para que luzca', test: c => lit(c, 'b', 0.6),
         hints: ['Con un cable no basta. La pila tiene dos bornes y la bombilla también.', 'Un cable va de + a un lado de la bombilla. El otro vuelve del otro lado de la bombilla a −.'],
@@ -61,11 +55,11 @@ export const LEVELS = [
         hints: ['Pulsa sobre cualquiera de los dos cables y elige «Cortar».'], sol: [['x', 'p.+', 'b.1']],
         say: [['amparo', 'Apagada del todo. Y fíjate: los electrones se han parado en los dos cables a la vez. Es un corro: si uno se suelta de la mano, se para el corro entero.'], ['amparo', 'A ese corro lo llamamos circuito. Ahora ponle un interruptor, que no voy a ir cortando cables por la calle.']] },
       { goal: 'Añade el interruptor: que encienda y apague la linterna. Déjala encendida',
-        setup: c => c.addPart('s', 'interruptor', -0.6, -1.6, 0, { on: false }),
+        setup: c => c.addPart('s', 'interruptor', -0.6, -1.2, 0, { on: false }),
         test: c => c.what({ s: { on: true } }, g => lit(g, 'b', 0.6)) && c.what({ s: { on: false } }, g => g.part('b').lum < 0.02) && c.part('s').on,
         hints: ['El interruptor tiene que estar en medio del camino: los electrones deben pasar por él.', 'De + al interruptor, del interruptor a la bombilla, de la bombilla a −. Luego pulsa el interruptor.'],
         sol: [['w', 'p.+', 's.1', 'rojo'], ['w', 's.2', 'b.1', 'rojo'], ['c', 's']],
-        say: [['amparo', 'Eso es un interruptor: un trozo de camino que se abre y se cierra. No «da» la luz. Cierra el corro.'], ['amparo', 'Baja conmigo, que rearmo el cuadro. Tienes buena mano. Y yo tengo un problema que resolver antes de Nochevieja.']] },
+        say: [['amparo', 'Eso es un interruptor: un trozo de camino que se abre y se cierra. No «da» la luz. Cierra el corro.']] },
     ],
     learn: { t: 'Circuito', f: 'camino de ida + camino de vuelta', html: 'La electricidad que usamos son <b>electrones moviéndose</b>. Solo se mueven si tienen un camino completo: salir de la pila, pasar por el aparato y volver. Eso es un <b>circuito cerrado</b>. Si se corta en cualquier punto, está <b>abierto</b> y se para entero.', ojo: 'En los esquemas la corriente se dibuja de + a −. Los electrones van en realidad de − a +. Se decidió antes de descubrirlos, y ya nadie lo cambia.' },
     real: 'Si se va la luz en toda la calle, no es cosa de tu casa. Llama a averías de la distribuidora; no toques nada de la calle.',
@@ -74,11 +68,6 @@ export const LEVELS = [
     id: '0.2', ch: 0, who: 'amparo', title: 'Lo que deja pasar', board: 'tapete', colors: DC,
     parts: [['p', 'pila', -3.4, 1.4, 0, { v: 3 }], ['b', 'bombilla', 0, -1.8, 0, { v: 3, w: 1 }], ['m', 'muestra', 2.8, 1.4, 0, { mat: 'moneda' }]],
     wires: [['p.+', 'b.1', 'rojo'], ['b.2', 'm.2', 'negro'], ['m.1', 'p.−', 'negro']],
-    intro: [
-      ['amparo', 'La calle cuelga de un cuadro provisional desde la tormenta. Cada noche, a las 22:10, algo lo hace saltar. La distribuidora dice que es cosa nuestra.'],
-      ['amparo', 'El día 31 se llevan el cuadro. Si para entonces no sé qué pasa, nos quedamos sin luz hasta que rehagan la calle. Meses.'],
-      ['amparo', 'Yo tengo la experiencia y tú tienes las rodillas. ¿Me ayudas? Pues primera lección: por dónde pasa la corriente y por dónde no.'],
-    ],
     stages: [
       { goal: 'Prueba los seis objetos en el hueco: pulsa el hueco para cambiarlo', hold: 0.2,
         test: c => { const p = c.part('m'); (p.seen ||= new Set()).add(p.mat); return p.seen.size === 6; },
@@ -86,13 +75,13 @@ export const LEVELS = [
         hints: ['Pulsa el hueco de prueba y elige otro objeto. Mira la bombilla cada vez.'],
         sol: ['moneda', 'llave', 'goma', 'palillo', 'tapon', 'lapiz'].flatMap(m => [['set', 'm', 'mat', m], ['wait', 0.5]]),
         say: [['amparo', 'Los metales conducen. Madera, goma y plástico, no. Y la mina del lápiz… regular. No es sí o no: hay grados. Guárdate esa idea.'], ['amparo', 'Un cable es las dos cosas: cobre por dentro para que pase, plástico por fuera para que no pase a ti.']] },
-      { goal: 'La linterna de Julia no luce. Puentea tramos con un cable hasta dar con el que falla',
-        setup: c => { for (const id of ['m', 'p', 'b']) c.removePart(id); c.addPart('p', 'pila', -3.8, 1.6, 0, { v: 3 }); c.addPart('s', 'interruptor', -2.6, -1.4, 0, { on: true }); c.addPart('k', 'objeto', 0.4, -1.4, 0, { name: 'Muelle de contacto', r: 0.02, look: 'muelle' }); c.addPart('b', 'bombilla', 3.4, -1.4, 0, { v: 3, w: 1 }); c.addPart('k2', 'objeto', 1.6, 1.6, 0, { name: 'Chapa del culote', r: 1e8, look: 'chapa' });
+      { goal: 'La linterna sigue sin lucir. Puentea tramos con un cable hasta dar con el que falla',
+        setup: c => { for (const id of ['m', 'p', 'b']) c.removePart(id); c.addPart('p', 'pila', -3.8, 1.6, 0, { v: 3 }); c.addPart('s', 'interruptor', -2.6, -1.4, 0, { on: true }); c.addPart('k', 'objeto', 0.4, -1.4, 0, { name: 'Muelle de contacto', r: 0.02, look: 'muelle' }); c.addPart('b', 'bombilla', 3.4, -1.4, 0, { v: 3, w: 1 }); c.addPart('k2', 'objeto', 1.6, 1.6, 0, { name: 'Chapa del fondo', r: 1e8, look: 'chapa' });
           for (const [a, b] of [['p.+', 's.1'], ['s.2', 'k.1'], ['k.2', 'b.1'], ['b.2', 'k2.2'], ['k2.1', 'p.−']]) c.wire(a, b, 'gris', { fixed: true }); },
         test: c => lit(c, 'b', 0.6),
-        hints: ['Une los dos bornes de una misma pieza: así la corriente se la salta.', 'Si al saltarte una pieza la bombilla luce, esa pieza no conducía. Prueba con la chapa del culote.'],
+        hints: ['Une los dos bornes de una misma pieza: así la corriente se la salta.', 'Si al saltarte una pieza la bombilla luce, esa pieza no conducía. Prueba con la chapa del fondo.'],
         sol: [['w', 'k2.1', 'k2.2', 'rojo']],
-        say: [['amparo', 'La chapa. Parece metal, pero está cubierta de óxido, y el óxido no conduce. Una lija y como nueva.'], ['amparo', 'Acabas de buscar una avería: saltarse tramos hasta que funciona. En cuarenta años de oficio no he usado un truco mejor.'], ['amparo', 'Una cosa más. He pedido a los vecinos que por la noche no enciendan nada hasta que hayamos revisado su casa. Así que, si quieres ver la calle iluminada, ya sabes.']] },
+        say: [['amparo', 'La chapa. Parece metal, pero está cubierta de óxido, y el óxido no conduce. Una lija y como nueva.'], ['amparo', 'Acabas de buscar una avería: saltarse tramos hasta que funciona. En cuarenta años de oficio no he usado un truco mejor.']] },
     ],
     learn: { t: 'Conductores y aislantes', f: 'cobre dentro, plástico fuera', html: 'En los <b>conductores</b> (los metales) hay electrones sueltos que se mueven con facilidad. En los <b>aislantes</b> (plástico, goma, madera seca) están sujetos y casi no pasan. Entre medias hay materiales que dejan pasar con esfuerzo, como el grafito.', ojo: 'El agua del grifo y tu cuerpo conducen lo suficiente para que 230 V te hagan daño. Cuenta con ello.' },
     real: 'Un cable pelado o un enchufe roto es un aislante que ya no aísla. Corta en el cuadro y que lo cambien.',
@@ -102,10 +91,6 @@ export const LEVELS = [
   {
     id: '1.1', ch: 1, who: 'amparo', title: 'El empuje', board: 'tapete', colors: DC,
     parts: [['p1', 'pila', -4, -1.6, 0, { v: 1.5 }], ['p2', 'pila', -4, 0.3, 0, { v: 1.5 }], ['p3', 'pila', -4, 2.2, 0, { v: 1.5 }], ['b', 'bombilla', 2.4, -0.4, 0, { v: 4.5, w: 1.5, look: 'farol' }]],
-    intro: [
-      ['amparo', 'Buenos días. He hecho una lista de sospechosos: todos los vecinos. Pero no voy a acusar a nadie sin medir, y para medir hay que entender.'],
-      ['amparo', 'Este farol es de 4,5 voltios y las pilas son de 1,5. Empieza con una sola, a ver qué pasa.'],
-    ],
     stages: [
       { goal: 'Enciende el farol con una sola pila', test: c => c.part('b').lum > 0.05 && c.part('b').lum < 0.4,
         hints: ['Un cable de + de una pila al farol y otro de vuelta a − de la misma pila.'], sol: [['w', 'p1.+', 'b.1', 'rojo'], ['w', 'b.2', 'p1.−', 'negro']],
@@ -126,7 +111,6 @@ export const LEVELS = [
   {
     id: '1.2', ch: 1, who: 'amparo', title: 'El polímetro', board: 'tapete', colors: DC, meter: 'v',
     parts: [['p1', 'pila', -4, -2.4, 0, { v: 1.52, hide: true, name: 'Pila 1' }], ['p2', 'pila', -4, -0.8, 0, { v: 1.49, hide: true, name: 'Pila 2' }], ['p3', 'pila', -4, 0.8, 0, { v: 0.62, r: 6, hide: true, name: 'Pila 3' }], ['p4', 'pila', -4, 2.4, 0, { v: 1.5, hide: true, name: 'Pila 4' }], ['b', 'bombilla', 1.6, -1, 0, { v: 4.5, w: 1.5, look: 'farol' }]],
-    intro: [['amparo', 'Cuatro pilas del cajón. Una está muerta y por fuera son iguales. ¿Las chupas para probar? No. Les preguntas con esto.'], ['amparo', 'El polímetro. Arrastra las puntas a los bornes: la roja al +, la negra al −. Te dice los voltios que hay entre las dos.']],
     stages: [
       { goal: 'Mide la tensión de las cuatro pilas', hud: c => [1, 2, 3, 4].map(i => { const m = c.measured(`p${i}.+`, `p${i}.−`); return [`Pila ${i}`, m ? eng(Math.abs(m.val), 'V') : '—']; }),
         test: c => [1, 2, 3, 4].every(i => c.measured(`p${i}.+`, `p${i}.−`)),
@@ -144,7 +128,6 @@ export const LEVELS = [
   {
     id: '1.3', ch: 1, who: 'amparo', title: 'El freno', board: 'tapete', colors: DC, meter: 'v',
     parts: [['g', 'bateria', -3.2, 0.8, 0, { v: 12 }], ['r', 'resistencia', 1.6, -1.6, 0, { r: 120, choices: { r: [120, 60, 40, 24] } }]],
-    intro: [['amparo', 'Ya tienes el empuje. Ahora, cuánta electricidad pasa: la corriente, en amperios. Y lo que la frena: la resistencia, en ohmios.'], ['amparo', 'Si es agua, los voltios son el desnivel, los amperios el caudal y los ohmios lo estrecha que es la tubería.']],
     stages: [
       { goal: 'Conecta la resistencia a la batería y ponle la pinza a un cable (pulsa el cable)', test: c => c.clamped('r') && near(c.part('r').i, 0.1),
         hints: ['Primero cierra el circuito con dos cables.', 'Después pulsa uno de los cables y elige «Pinza».'],
@@ -168,8 +151,7 @@ export const LEVELS = [
   },
   {
     id: '1.4', ch: 1, who: 'amparo', title: 'El LED que no quería morir', board: 'tapete', colors: DC, meter: 'v',
-    parts: [['g', 'bateria', -3.6, 0.8, 0, { v: 9 }], ['r', 'resistencia', -0.4, -1.8, 0, { r: 10000, choices: { r: [33, 100, 330, 1000, 10000] } }], ['d', 'led', 3, -0.4, 0, {}]],
-    intro: [['amparo', 'Un LED no es una bombilla. Casi no frena: si le das barra libre, se atraganta y se quema. Hay que ponerle delante una resistencia que lo contenga.'], ['amparo', 'Quiero verlo brillante: entre 10 y 22 mA. Tengo LED de sobra, así que experimenta.']],
+    parts: [['g', 'bateria', -3.6, 0.8, 0, { v: 9 }], ['r', 'resistencia', -0.4, -1.8, 0, { r: 10000, choices: { r: [33, 100, 330, 1000, 10000] } }], ['d', 'led', 3, -1.8, 0, {}]],
     stages: [
       { goal: 'Haz lucir el LED con una corriente de entre 10 y 22 mA', hud: c => [['Corriente del LED', eng(c.part('d').i || 0, 'A')]], test: c => c.part('d').i > 0.01 && c.part('d').i < 0.0225, expect: 'blow',
         hints: ['En fila: batería, resistencia, LED y vuelta. El LED solo conduce de + a −.', 'Con 10.000 Ω pasa muy poco. Ve bajando la resistencia hasta que brille.'],
@@ -187,10 +169,9 @@ export const LEVELS = [
   },
   {
     id: '1.5', ch: 1, who: 'amparo', title: 'La guirnalda de la calle', board: 'tapete', colors: DC, meter: 'ohm',
-    parts: [['g', 'bateria', -4.6, 1.4, 0, { v: 12 }], ['s', 'interruptor', -4, -1.8, 0, { on: false }], ['b1', 'bombilla', -1.2, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 1' }], ['b2', 'bombilla', 1.6, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 2' }], ['b3', 'bombilla', 4.4, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 3' }]],
+    parts: [['g', 'bateria', -4.6, 1.4, 0, { v: 12 }], ['s', 'interruptor', -4, -1.2, 0, { on: false }], ['b1', 'bombilla', -1.2, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 1' }], ['b2', 'bombilla', 1.6, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 2' }], ['b3', 'bombilla', 4.4, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 3' }]],
     wires: [['g.+', 's.1', 'rojo'], ['s.2', 'b1.1', 'rojo', G], ['b1.2', 'b2.1', 'amarillo', G], ['b2.2', 'b3.1', 'amarillo', G], ['b3.2', 'g.−', 'negro', G]],
     start: c => { c.part('b2').st.blown = true; c.part('b2').secret = true; },
-    intro: [['amparo', 'Las luces de Navidad de la calle. Se funde una y se apagan todas. Mi difunto marido las cableó en fila para ahorrar cable, y así llevamos treinta años.'], ['amparo', 'He puesto el polímetro en ohmios: mide cuánto frena algo. Si marca OL, por ahí no pasa nada. Siempre con el circuito apagado.']],
     stages: [
       { goal: 'Mide los ohmios de cada bombilla y encuentra la fundida', ask: { q: '¿Cuál está fundida?', options: ['La 1', 'La 2', 'La 3'], good: 1 },
         hud: c => [1, 2, 3].map(i => { const m = c.measured(`b${i}.1`, `b${i}.2`, 'ohm'); return [`Bombilla ${i}`, m ? (m.val > 1e6 ? 'OL' : eng(m.val, 'Ω')) : '—']; }),
@@ -199,11 +180,11 @@ export const LEVELS = [
       { goal: 'Cambia la bombilla fundida y cierra el interruptor', test: c => [1, 2, 3].every(i => c.part('b' + i).lum > 0.05), hints: ['Pulsa la bombilla 2 para cambiarla y luego el interruptor.'], sol: [['c', 'b2'], ['c', 's']],
         say: [['amparo', 'Lucen, pero qué tristes: los 12 voltios se reparten entre tres. 4 para cada una.']] },
       { goal: 'Recablea: que cada bombilla luzca a tope y, si falla una, sigan las demás', board: 1,
-        predict: { q: '¿Cómo hay que conectarlas?', options: ['Cada bombilla directamente a los dos lados de la batería', 'En fila, pero con cables más gordos', 'En fila, con otra batería igual en medio'], good: 0 },
+        predict: { q: '¿Cómo hay que conectarlas?', options: ['Cada bombilla directamente a los dos lados de la batería', 'En fila, pero con cables más gruesos', 'En fila, con otra batería igual en medio'], good: 0 },
         test: c => c.part('s').on && [1, 2, 3].every(i => lit(c, 'b' + i, 0.85)) && [1, 2, 3].every(i => c.what(g => { g.part('b' + i).st.blown = true; }, g => [1, 2, 3].every(j => j === i || lit(g, 'b' + j, 0.85)))),
         hints: ['Quita los cables amarillos. Cada bombilla necesita su propio camino de ida y su propio camino de vuelta.', 'Todas las patas izquierdas al interruptor; todas las derechas al − de la batería.'],
         sol: [['x', 'b1.2', 'b2.1'], ['x', 'b2.2', 'b3.1'], ['w', 'b1.1', 'b2.1', 'rojo'], ['w', 'b2.1', 'b3.1', 'rojo'], ['w', 'b1.2', 'b2.2', 'negro'], ['w', 'b2.2', 'b3.2', 'negro']],
-        say: [['amparo', 'En paralelo. Cada una tiene los 12 voltios enteros y va a su aire. Los enchufes de tu casa están así: por eso apagar la tele no apaga la nevera.'], ['amparo', 'Pero fíjate en el cable de la batería: ahora pasa el triple. Todo lo que conectas en paralelo suma corriente. Eso explica la mitad de los apagones del mundo.'], ['amparo', 'Ya tienes lo básico. Vamos a por el primer sospechoso. Walter, el del 2, hizo su propia instalación viendo vídeos.']] },
+        say: [['amparo', 'En paralelo. Cada una tiene los 12 voltios enteros y va a su aire. Los enchufes de tu casa están así: por eso apagar la tele no apaga la nevera.'], ['amparo', 'Pero fíjate en el cable de la batería: ahora pasa el triple. Todo lo que conectas en paralelo suma corriente. Eso explica la mitad de los apagones del mundo.']] },
     ],
     learn: { t: 'Serie y paralelo', f: 'serie: reparte V · paralelo: suma I', html: '<b>Serie:</b> un solo camino. La tensión se reparte y, si se rompe uno, se apagan todos.<br><b>Paralelo:</b> un camino para cada uno. Todos reciben la tensión entera, son independientes y sus <b>corrientes se suman</b>.', ojo: 'En casa todo va en paralelo. Cada aparato que enciendes añade amperios al mismo cable.' },
     real: 'Una regleta con otra regleta detrás es sumar corriente en un solo cable fino. No lo hagas.',
@@ -212,8 +193,7 @@ export const LEVELS = [
   // ══════════ 2 · Walter ══════════
   {
     id: '2.1', ch: 2, who: 'walter', title: 'Fase, neutro y tierra', board: 'panel', colors: HV, hv: true, meter: 'v', mode: 'ac',
-    parts: [['red', 'red', -4.2, -2, 0, { sw: true, on: false }], ['s', 'interruptor', -0.2, -0.6, 0, { on: false }], ['l', 'lampara', 3.8, -1.6, 0, { w: 60, name: 'Lámpara del salón' }]],
-    intro: [['walter', '¿Que mi casa es sospechosa? ¡Si la hice yo entera! Bueno, menos lo que ardió.'], ['amparo', 'Antes de mirar sus paredes, al panel de prácticas. Es 230 voltios de verdad y aquí hay una sola norma: con corriente no se toca un cable. Se corta, se monta, se revisa y se da.'], ['amparo', 'Tres colores. Marrón, la fase: la que empuja, la que te mata. Azul, el neutro: la vuelta. Verde y amarillo, la tierra: el camino de emergencia.']],
+    parts: [['red', 'red', -4.2, -1.8, 0, { sw: true, on: false }], ['s', 'interruptor', -0.2, -0.6, 0, { on: false }], ['l', 'lampara', 3.8, -1.6, 0, { w: 60, name: 'Lámpara del salón' }]],
     stages: [
       { goal: 'Con el general cortado, monta la lámpara con su interruptor. Cables con su color. Luego da corriente y enciéndela',
         test: c => colorsOk(c) && c.part('red').on !== false && lit(c, 'l') && c.what({ s: { on: false } }, g => g.part('l').lum < 0.02 && Math.abs(g.v('l.L')) < 5),
@@ -232,7 +212,6 @@ export const LEVELS = [
   {
     id: '2.2', ch: 2, who: 'walter', title: 'La escalera de Walter', board: 'panel', colors: HV, hv: true, meter: 'v', mode: 'ac',
     parts: [['red', 'red', -5, -2.2, 0, { sw: true, on: false }], ['c1', 'conmutador', -2.4, 0.4, 0, { name: 'Conmutador de abajo' }], ['c2', 'conmutador', 1.6, 0.4, 2, { name: 'Conmutador de arriba' }], ['l', 'lampara', 4.4, -2, 0, { w: 60, name: 'Luz de la escalera' }]],
-    intro: [['walter', 'En la escalera enciendo abajo, subo y arriba no puedo apagar. Bajo, apago y subo a oscuras. Todas las noches.'], ['amparo', 'Eso se arregla con dos conmutadores. No cortan: eligen. La patilla C se une con la 1 o con la 2. Míralos bien antes de cablear.']],
     stages: [
       { goal: 'Que la luz cambie al pulsar CUALQUIERA de los dos, esté como esté el otro',
         test: c => { const f = (a, b) => c.what({ red: { on: true }, c1: { on: a }, c2: { on: b } }, g => ({ l: g.part('l').lum, v: Math.abs(g.v('l.L')) })); const [x, y, z, w] = [f(false, false), f(true, false), f(false, true), f(true, true)], on = q => q.l > 0.8, off = q => q.l < 0.02 && q.v < 60; return c.part('red').on !== false && ((on(x) && on(w) && off(y) && off(z)) || (off(x) && off(w) && on(y) && on(z))); },
@@ -246,9 +225,8 @@ export const LEVELS = [
   {
     id: '2.3', ch: 2, who: 'walter', title: 'Demasiado en el mismo cable', board: 'panel', colors: HV, hv: true, mode: 'ac',
     parts: [['red', 'red', -5, -2.4, 0, { sw: true }], ['q1', 'pia', -2, -2, 0, { a: 16, name: 'C2 Salón' }], ['q2', 'pia', 1.4, -2, 0, { a: 16, name: 'C5 Cocina' }],
-      ['e', 'aparato', -4.4, 2.2, 0, { w: 2500, name: 'Estufa', look: 'estufa' }], ['h', 'aparato', -1.5, 2.2, 0, { w: 2200, name: 'Hervidor', look: 'hervidor' }], ['pc', 'aparato', 1.4, 2.2, 0, { w: 500, name: 'Ordenador', look: 'pc' }], ['tv', 'aparato', 4.3, 2.2, 0, { w: 150, name: 'Tele', look: 'tele' }]],
+      ['e', 'aparato', -4.4, 2.8, 0, { w: 2500, name: 'Estufa', look: 'estufa' }], ['h', 'aparato', -1.5, 2.8, 0, { w: 2200, name: 'Hervidor', look: 'hervidor' }], ['pc', 'aparato', 1.4, 2.8, 0, { w: 500, name: 'Ordenador', look: 'pc' }], ['tv', 'aparato', 4.3, 2.8, 0, { w: 150, name: 'Tele', look: 'tele' }]],
     wires: [['red.L', 'q1.L', 'marron'], ['red.N', 'q1.N', 'azul'], ['q1.L', 'q2.L', 'marron'], ['q1.N', 'q2.N', 'azul'], ...['e', 'h', 'pc', 'tv'].flatMap(a => [['q1.L2', a + '.L', 'marron', G], ['q1.N2', a + '.N', 'azul', G]])],
-    intro: [['amparo', 'Este es el cuadro de Walter, a escala. Cada palanca es un magnetotérmico, un PIA. Aguanta 16 amperios; si pasa más, salta y protege el cable.'], ['walter', 'El de la cocina me sobraba, así que lo enchufé todo al del salón. Más limpio.']],
     stages: [
       { goal: 'Enciende todos los aparatos y mira qué pasa', test: c => tripped(c, 'q1'), hud: c => [['Salón', `${fmt(c.part('q1').i, 1)} de 16 A`], ['Cocina', `${fmt(c.part('q2').i, 1)} de 16 A`]],
         predict: { q: 'Suman 5.350 W a 230 V. ¿Aguantará el PIA de 16 A?', options: ['Sí, de sobra', 'Saltará al instante', 'Aguantará un poco y saltará'], good: 2 },
@@ -264,15 +242,14 @@ export const LEVELS = [
     real: 'Lo que más pide es lo que calienta: horno, estufa, hervidor, secador. Dos a la vez en el mismo circuito, mala idea.',
   },
   {
-    id: '2.4', ch: 2, who: 'walter', title: '«Le pongo uno más gordo»', board: 'panel', colors: HV, hv: true, mode: 'ac',
+    id: '2.4', ch: 2, who: 'walter', title: '«Le puse uno más grande»', board: 'panel', colors: HV, hv: true, mode: 'ac',
     parts: [['red', 'red', -4.8, -2.2, 0, { sw: true }], ['q', 'pia', -2, -1.6, 0, { a: 25, name: 'PIA del horno', choices: { a: [10, 16, 20, 25, 32] } }], ['k', 'cable', 1.6, -0.6, 0, { mm: 1.5, name: 'Cable de la pared', choices: { mm: [1.5, 2.5, 4, 6] } }], ['h', 'aparato', 4.4, 2.2, 0, { w: 5000, name: 'Horno', look: 'horno' }]],
     wires: [['red.L', 'q.L', 'marron'], ['red.N', 'q.N', 'azul'], ['q.L2', 'k.L', 'marron'], ['q.N2', 'k.N', 'azul'], ['k.L2', 'h.L', 'marron'], ['k.N2', 'h.N', 'azul']],
-    intro: [['walter', 'Este lo resolví yo solito. El horno hacía saltar el PIA de 10, así que puse uno de 25. Y ya no salta.'], ['amparo', '¿Y el cable?'], ['walter', '¿Qué cable?'], ['amparo', 'Ay, madre.']],
     stages: [
       { goal: 'Enciende el horno en la maqueta y vigila la temperatura del cable', test: c => had(c, 'burn'), expect: 'burn', hud: c => [['Corriente', eng(c.part('k').i, 'A')], ['El cable aguanta', IZ[c.part('k').mm] + ' A'], ['Temperatura', fmt(c.part('k').st.temp ?? 25, 0) + ' °C']],
         predict: { q: 'Pasan 21,7 A. El PIA es de 25 A. El cable, de 1,5 mm², aguanta 15 A. ¿Qué pasará?', options: ['Salta el PIA', 'El cable se quema y el PIA ni se entera', 'Nada, va sobrado'], good: 1 },
         hints: ['Pulsa el horno y espera.'], sol: [['c', 'h'], ['wait', 8]],
-        say: [['amparo', 'Así empiezan los incendios. El PIA no protege el horno: protege el cable. Si le pones un PIA más gordo que el cable, has despedido al guardia.'], ['walter', 'Voy a… voy a apagar el horno un momento. En casa. Ahora vuelvo.']] },
+        say: [['amparo', 'Así empiezan los incendios. El PIA no protege el horno: protege el cable. Si le pones un PIA más grande que el cable, has despedido al guardia.'], ['walter', 'Voy a… voy a apagar el horno un momento. En casa. Ahora vuelvo.']] },
       { goal: 'Elige sección de cable y PIA para que el horno funcione y el PIA siempre proteja el cable', hold: 4,
         hud: c => [['Corriente', eng(c.part('k').i, 'A')], ['PIA', c.part('q').a + ' A'], ['El cable aguanta', IZ[c.part('k').mm] + ' A'], ['Temperatura', fmt(c.part('k').st.temp ?? 25, 0) + ' °C']],
         test: c => c.part('h').run && c.part('q').a <= IZ[c.part('k').mm] && c.part('k').st.temp < 80 && c.part('q').i / c.part('q').a <= 1.13,
@@ -288,7 +265,6 @@ export const LEVELS = [
     id: '2.5', ch: 2, who: 'walter', title: 'Chispazo', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'ohm',
     parts: [['red', 'red', -5, -2.4, 0, {}], ['q', 'pia', -2.4, -2, 0, { a: 10, on: false, name: 'C1 Luces' }], ['l1', 'lampara', -3.4, 1.2, 2, { w: 60, name: 'Luz del salón' }], ['l2', 'lampara', 0, 1.2, 2, { w: 60, name: 'Luz de la cocina' }], ['l3', 'lampara', 3.4, 1.2, 2, { w: 60, name: 'Luz del pasillo', short: true }]],
     wires: [['red.L', 'q.L', 'marron'], ['red.N', 'q.N', 'azul'], ...['l1', 'l2', 'l3'].flatMap(a => [['q.L2', a + '.L', 'marron', G], ['q.N2', a + '.N', 'azul', G]])],
-    intro: [['walter', 'Pues ya que estáis: el de las luces salta nada más subirlo. Y son tres bombillas de nada, eso no es sobrecarga.'], ['amparo', 'No, eso huele a otra cosa. Súbelo una vez, solo una, y fíjate en cómo salta.']],
     stages: [
       { goal: 'Sube el PIA de las luces', test: c => tripped(c, 'q'), hints: ['Pulsa el PIA «C1 Luces».'], sol: [['c', 'q'], ['wait', 0.3]],
         say: [['amparo', 'Al instante y con ganas. Eso es un cortocircuito: fase y neutro se tocan en algún punto y la corriente encuentra un atajo casi sin freno. Cientos de amperios.'], ['amparo', 'Con el PIA bajado, usa los ohmios. Una lámpara sana marca cientos. Un atajo, casi cero. Pero ojo: conectadas en paralelo, el atajo de una se ve en todas. Hay que separarlas.']] },
@@ -296,7 +272,7 @@ export const LEVELS = [
         test: c => lit(c, 'l1') && lit(c, 'l2') && c.part('q').st.on,
         hints: ['Con el PIA bajado, desconecta un cable de una lámpara y vuelve a medir las otras. ¿Sigue el cero?', 'Es la del pasillo. Corta su cable marrón y sube el PIA.'],
         sol: [['m', 'l1.L', 'l1.N', 'ohm'], ['wait', 0.6], ['x', 'q.L2', 'l3.L'], ['wait', 0.6], ['c', 'q'], ['wait', 1.2]],
-        say: [['walter', 'La del pasillo… La colgué con un clavo. Igual el clavo…'], ['amparo', 'Igual el clavo, sí. Walter, eres un peligro, pero eres inocente.'], ['amparo', 'Piensa: su corto hacía saltar SU PIA, no el cuadro de la calle. Cada protección corta lo suyo. Lo que apaga la calle entera no está detrás de las protecciones de Walter. Un sospechoso menos.']] },
+        say: [['walter', 'La del pasillo… La colgué con un clavo. Igual el clavo…'], ['amparo', 'Igual el clavo, sí. Tocaba los dos cables. Menos mal que tu PIA cortó al instante.']] },
     ],
     learn: { t: 'Cortocircuito', f: 'R ≈ 0 → I enorme', html: 'Si fase y neutro se tocan, casi no hay resistencia y la corriente se dispara. El PIA tiene un <b>electroimán</b> que corta en centésimas de segundo.<br><br><b>Sobrecarga:</b> salta al rato. <b>Cortocircuito:</b> salta al instante.', ojo: 'No insistas subiendo un PIA que salta al momento: cada intento es un chispazo en la avería.' },
     real: 'Truco útil y seguro: desenchufa todo, sube el PIA y enchufa de uno en uno. El que lo haga saltar es el culpable.',
@@ -305,9 +281,8 @@ export const LEVELS = [
   // ══════════ 3 · Julia ══════════
   {
     id: '3.1', ch: 3, who: 'julia', title: 'Vatios de pan', board: 'panel', colors: HV, hv: true, mode: 'ac',
-    parts: [['red', 'red', -5, -2.2, 0, {}], ['m', 'contador', -1.8, -1.8, 0, { kw: 3.45, name: 'Contador' }], ['h', 'aparato', -3.8, 2.2, 0, { w: 3000, hide: true, name: 'Horno de pan', look: 'horno' }], ['a', 'aparato', 0, 2.2, 0, { w: 900, name: 'Amasadora', look: 'amasadora' }], ['c', 'aparato', 3.8, 2.2, 0, { w: 1400, name: 'Cafetera', look: 'cafetera' }]],
+    parts: [['red', 'red', -5, -2.2, 0, {}], ['m', 'contador', -1.8, -1.8, 0, { kw: 3.45, name: 'Contador' }], ['h', 'aparato', -3.8, 2.6, 0, { w: 3000, hide: true, name: 'Horno de pan', look: 'horno' }], ['a', 'aparato', 0, 2.6, 0, { w: 900, name: 'Amasadora', look: 'amasadora' }], ['c', 'aparato', 3.8, 2.6, 0, { w: 1400, name: 'Cafetera', look: 'cafetera' }]],
     wires: [['red.L', 'm.L', 'marron'], ['red.N', 'm.N', 'azul'], ...['h', 'a', 'c'].flatMap(x => [['m.L2', x + '.L', 'marron'], ['m.N2', x + '.N', 'azul']])],
-    intro: [['julia', 'Todo el mundo me mira a mí por el horno. Que si es enorme, que si apago la calle. ¡Pero si a las diez de la noche estoy durmiendo!'], ['amparo', 'Pues vamos a demostrarlo con números. ¿Cuánto pide ese horno, Julia?'], ['julia', 'La etiqueta se quemó en 2009.']],
     stages: [
       { goal: 'Enciende el horno, mide su corriente con la pinza y calcula su potencia', ask: { q: 'Potencia = tensión × corriente. ¿Cuántos vatios pide el horno?', unit: 'W', value: 3000, tol: 0.05 },
         hints: ['Pulsa el horno y luego uno de sus cables para ponerle la pinza.', '230 × los amperios de la pinza. Unos 13 A.'], sol: [['c', 'h'], ['clamp', 'm.L2', 'h.L'], ['wait', 0.3], ['a', c => String(Math.round(230 * c.part('h').i))]],
@@ -324,7 +299,6 @@ export const LEVELS = [
   },
   {
     id: '3.2', ch: 3, who: 'julia', title: 'La factura', kind: 'plan',
-    intro: [['julia', 'La factura me come. ¿Tanto da poner el horno a una hora u otra?'], ['amparo', 'Vatios son velocidad. Lo que pagas es la distancia: vatios por horas. Kilovatios hora. Y cada hora tiene su precio.'], ['amparo', 'Organízale el día. La cámara fría no se puede parar, el pan tiene que estar a las 8 y no puedes pasar de 4,6 kW.']],
     plan: {
       cap: 4.6, base: 0.3, target: 2.6,
       price: h => h < 8 ? 0.08 : (h >= 10 && h < 14) || (h >= 18 && h < 22) ? 0.2 : 0.13,
@@ -338,7 +312,6 @@ export const LEVELS = [
       rules: s => { const e = []; if (s.am + 2 > s.ho) e.push('La masa va antes que el horno'); if (s.ho + 3 > 8) e.push('El pan tiene que estar a las 8:00'); return e; },
       sol: { am: 0, la: 0, te: 2, lv: 2, ho: 5 },
     },
-    outro: [['julia', '¡Menos de la mitad! Me voy a comprar una cámara fría con ruedas.'], ['amparo', 'Y mira esto. El contador guarda el consumo hora a hora: a las 22:10 tu casa pide 300 vatios. La nevera y poco más. Julia, inocente.'], ['amparo', 'Es más: a esa hora la calle entera pide 3 kilovatios, y el cuadro aguanta 40. No se apaga por gastar mucho. Descartada la sobrecarga.']],
     learn: { t: 'Energía (kWh)', f: 'E = P × t', html: 'La <b>energía</b> es potencia × tiempo. Un horno de 3 kW durante 3 horas: 3 × 3 = <b>9 kWh</b>.<br>9 kWh × 0,20 € = 1,80 €. A 0,08 €, 0,72 €.', ojo: 'Los precios son de ejemplo. En España, la tarifa regulada tiene horas punta, llano y valle; los fines de semana y festivos nacionales son valle todo el día.' },
     real: 'Para ahorrar, mira primero lo que calienta o enfría y lo que está encendido siempre. Los cargadores enchufados son calderilla.',
   },
@@ -348,7 +321,6 @@ export const LEVELS = [
     id: '4.1', ch: 4, who: 'farah', title: 'La lavadora que da calambre', board: 'panel', colors: HV, hv: true, mode: 'ac',
     parts: [['red', 'red', -5, -2.2, 0, { sw: true }], ['q', 'pia', 0.6, -2, 0, { a: 20, on: false, name: 'C4 Lavadora' }], ['l', 'aparato', 1, 2, 0, { w: 2000, fault: 40, name: 'Lavadora', look: 'lavadora', lock: true }], ['p', 'paco', 4.6, 1.4, 0, {}]],
     wires: [['red.L', 'q.L', 'marron', G], ['red.N', 'q.N', 'azul', G], ['q.L2', 'l.L', 'marron'], ['q.N2', 'l.N', 'azul'], ['l.T', 'p.mano', 'gris', { touch: true }]],
-    intro: [['farah', 'Salgo del hospital a las tantas, pongo la lavadora y me da un calambrazo. Le he puesto un cartel de «no tocar». ¿Es grave?'], ['amparo', 'Lo bastante para que de aquí en adelante la toque Paco.'], ['narr', 'Paco es un maniquí de escaparate con mil ohmios dentro, como una persona con las manos mojadas.'], ['amparo', 'Dentro, un cable de fase pelado toca la chapa. La lavadora de Farah no tiene tierra. Mira.']],
     stages: [
       { goal: 'Sube el PIA y mira cuánta corriente atraviesa a Paco', test: c => c.part('p').i > 0.1, hold: 1, hud: c => [['Por Paco pasan', eng(c.part('p').i, 'A')], ['Peligro desde', '30 mA']],
         predict: { q: 'Paco toca la chapa. ¿Saltará el PIA de 20 A para protegerlo?', options: ['Sí, para eso está', 'No: por Paco pasa poca corriente para el PIA, pero demasiada para Paco'], good: 1 },
@@ -373,9 +345,8 @@ export const LEVELS = [
   {
     id: '4.2', ch: 4, who: 'farah', title: 'El portero que cuenta', board: 'panel', colors: HV, hv: true, mode: 'ac',
     parts: [['red', 'red', -5.2, -2.4, 0, {}], ['id', 'diferencial', -3, -2, 0, { ma: 30, on: false, name: 'Diferencial de Farah' }], ['q1', 'pia', -0.4, -2, 0, { a: 16, name: 'Nevera' }], ['q2', 'pia', 2, -2, 0, { a: 16, name: 'Caldera' }], ['q3', 'pia', 4.4, -2, 0, { a: 16, name: 'Congelador' }],
-      ['a1', 'aparato', -1.6, 2.2, 0, { w: 200, on: true, fault: 70000, name: 'Nevera', look: 'nevera', lock: true }], ['a2', 'aparato', 1.6, 2.2, 0, { w: 150, on: true, fault: 60000, name: 'Caldera', look: 'caldera', lock: true }], ['a3', 'aparato', 4.8, 2.2, 0, { w: 180, on: true, fault: 2300, name: 'Congelador del garaje', look: 'nevera', lock: true }]],
+      ['a1', 'aparato', -1.6, 2.6, 0, { w: 200, on: true, fault: 70000, name: 'Nevera', look: 'nevera', lock: true }], ['a2', 'aparato', 1.6, 2.6, 0, { w: 150, on: true, fault: 60000, name: 'Caldera', look: 'caldera', lock: true }], ['a3', 'aparato', 4.8, 2.6, 0, { w: 180, on: true, fault: 2300, name: 'Congelador del garaje', look: 'nevera', lock: true }]],
     wires: [['red.L', 'id.L', 'marron'], ['red.N', 'id.N', 'azul'], ['id.L2', 'q1.L', 'marron'], ['id.N2', 'q1.N', 'azul'], ['q1.L', 'q2.L', 'marron'], ['q1.N', 'q2.N', 'azul'], ['q2.L', 'q3.L', 'marron'], ['q2.N', 'q3.N', 'azul'], ...[1, 2, 3].flatMap(i => [[`q${i}.L2`, `a${i}.L`, 'marron'], [`q${i}.N2`, `a${i}.N`, 'azul']]), ['a1.T', 'a2.T', 'tierra'], ['a2.T', 'a3.T', 'tierra'], ['red.T', 'a1.T', 'tierra']],
-    intro: [['farah', 'Ahora que tengo diferencial… no hay quien lo suba. Se cae solo.'], ['amparo', 'Porque hace bien su trabajo. Es un portero de discoteca: cuenta los que entran y los que salen. Si faltan 30 miliamperios, cierra. No le importa cuántos sean, sino que cuadren.'], ['amparo', 'Uno de tus tres aparatos pierde. ¿Cuál?']],
     stages: [
       { goal: 'Encuentra el aparato con fuga y deja los otros dos funcionando', hold: 1.5, hud: c => [['Va', eng(c.part('id').i, 'A')], ['Vuelve', eng(c.part('id').back, 'A')], ['Falta', eng(c.part('id').leak, 'A')]],
         test: c => c.part('a1').run && c.part('a2').run && !c.part('q3').st.on,
@@ -386,23 +357,22 @@ export const LEVELS = [
         predict: { q: '¿Salvará el diferencial a Paco?', options: ['Sí: 230 mA son mucho más que 30', 'No: lo que entra por una mano sale por la otra y las cuentas cuadran'], good: 1 },
         test: c => c.part('p').i > 0.1 && c.part('id').st.on, hold: 1.2, hud: c => [['Por Paco pasan', eng(c.part('p').i, 'A')], ['El diferencial echa en falta', eng(c.part('id').leak, 'A')]],
         hints: ['Pulsa el PIA «Nevera».'], sol: [['c', 'q1'], ['wait', 1.5]],
-        say: [['amparo', 'Para el diferencial, Paco es una bombilla más. Entra y sale lo mismo. No hay ningún aparato que te proteja de esto. Solo cortar antes de tocar.'], ['farah', 'Me lo llevo para las charlas de seguridad del hospital.'], ['amparo', 'Y ahora lo gordo. Lo que salta en el cuadro de la calle es el aparato ancho, el del botón de prueba. ¡Es un diferencial! Lo que buscamos no es un corto ni una sobrecarga: es una FUGA.'], ['amparo', 'Pero si la fuga estuviera en una casa, saltaría antes el de la casa, que es de 30. El de la calle es de 300. Así que Farah también es inocente… y la fuga está en la calle.']] },
+        say: [['amparo', 'Para el diferencial, Paco es una bombilla más: entra y sale lo mismo. Ningún aparato te protege de esto. Solo cortar antes de tocar.'], ['farah', 'Me lo llevo para las charlas de seguridad del hospital.']] },
     ],
     learn: { t: 'Diferencial', f: 'va − vuelve > 30 mA → corta', html: 'Compara la corriente que <b>sale por la fase</b> con la que <b>vuelve por el neutro</b>. Si falta más de 30 mA (0,030 A), alguien o algo la está desviando a tierra, y corta en centésimas de segundo.', ojo: 'No te protege si tocas fase y neutro a la vez y estás aislado del suelo. Tampoco protege los cables: para eso están los PIA.' },
     real: 'El diferencial tiene un botón T. Púlsalo de vez en cuando (muchos fabricantes piden una vez al mes): debe saltar. Si no salta, no te protege; cámbialo.',
   },
   {
     id: '4.3', ch: 4, who: 'farah', title: 'Cortar, comprobar, tocar', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'v',
-    parts: [['red', 'red', -4.8, -2, 0, {}], ['q', 'pia', -1.4, -1.8, 0, { a: 10, name: 'C1 Luces' }], ['k', 'candado', 0.4, -2, 0, { of: 'q' }], ['l', 'lampara', 3, 1.4, 2, { w: 40, name: 'Luz del garaje' }]],
+    parts: [['red', 'red', -4.8, -2, 0, {}], ['q', 'pia', -1.4, -1.8, 0, { a: 10, name: 'Farolas' }], ['k', 'candado', 0.4, -2, 0, { of: 'q' }], ['l', 'lampara', 3, 1.4, 2, { w: 40, name: 'Farola 4' }]],
     wires: [['red.L', 'q.L', 'marron'], ['red.N', 'q.N', 'azul'], ['q.L2', 'l.L', 'marron'], ['q.N2', 'l.N', 'azul'], ['red.T', 'l.T', 'tierra']],
     start: c => { c.part('l').st.blown = true; },
-    intro: [['farah', 'La luz del garaje está fundida. En el quirófano tenemos una lista y nadie se la salta, ni el jefe. ¿Vosotros?'], ['amparo', 'Igual. Y la aprendimos igual: a base de sustos ajenos. A ver si la sacas tú.']],
     stages: [
-      { goal: 'Primer paso: deja la lámpara sin corriente', test: c => !c.part('q').st.on, predict: { q: '¿Qué es lo primero para cambiar la lámpara?', options: ['Apagar el interruptor de la pared', 'Bajar su magnetotérmico en el cuadro', 'Ponerse guantes de fregar'], good: 1 }, hints: ['Pulsa el PIA «C1 Luces».'], sol: [['c', 'q']], say: [['amparo', 'Cortado. ¿Y si ahora baja alguien, ve el PIA caído y lo sube por hacer un favor?']] },
+      { goal: 'Primer paso: deja la lámpara sin corriente', test: c => !c.part('q').st.on, predict: { q: '¿Qué es lo primero para cambiar la lámpara?', options: ['Apagar el interruptor de la pared', 'Bajar su magnetotérmico en el cuadro', 'Ponerse guantes de fregar'], good: 1 }, hints: ['Pulsa el PIA «Farolas».'], sol: [['c', 'q']], say: [['amparo', 'Cortado. ¿Y si ahora baja alguien, ve el PIA caído y lo sube por hacer un favor?']] },
       { goal: 'Evita que alguien lo suba mientras trabajas', test: c => c.part('q').st.lock, hints: ['Pulsa el candado.'], sol: [['c', 'k']], say: [['amparo', 'Candado y cartel. En casa, al menos, avisa a todos y pega una nota. Ahora habría que comprobar que no hay tensión. Pero… ¿y si el que está muerto es el polímetro?']] },
       { goal: 'Comprueba que el polímetro funciona midiendo donde SÍ hay corriente: L y N de la red', test: c => c.meas.some(m => m.stage === c.stage && Math.abs(m.val) > 200), hints: ['Punta roja a la L de la red, negra a la N.'], sol: [['m', 'red.L', 'red.N'], ['wait', 0.6]], say: [['amparo', '230. El polímetro está vivo. Ahora sí me lo creo cuando diga cero.']] },
       { goal: 'Comprueba que en la lámpara no hay tensión', test: c => c.meas.some(m => m.stage === c.stage && Math.abs(m.val) < 5 && [m.a, m.b].every(t => c.same(t, 'l.L') || c.same(t, 'l.N') || c.same(t, 'l.T')) && [m.a, m.b].some(t => c.same(t, 'l.L'))), hints: ['Una punta en la L de la lámpara y otra en la N o en la T.'], sol: [['m', 'l.L', 'l.N'], ['wait', 0.6]], say: [['amparo', 'Cero. Ahora, y solo ahora, se toca.']] },
-      { goal: 'Cambia la bombilla, quita el candado y devuelve la luz', test: c => lit(c, 'l'), hints: ['Pulsa la lámpara, luego el candado y por último el PIA.'], sol: [['c', 'l'], ['c', 'k'], ['c', 'q']], say: [['farah', 'Cortar, bloquear, comprobar, tocar. Es la misma lista que la mía, con menos sangre.'], ['amparo', 'De eso se trata.']] },
+      { goal: 'Cambia la bombilla de la farola, quita el candado y devuelve la luz', test: c => lit(c, 'l'), hints: ['Pulsa la lámpara, luego el candado y por último el PIA.'], sol: [['c', 'l'], ['c', 'k'], ['c', 'q']], say: [['farah', 'Cortar, bloquear, comprobar, tocar. Es la misma lista que la mía, con menos sangre.'], ['amparo', 'De eso se trata.']] },
     ],
     learn: { t: 'Trabajar sin tensión', f: 'cortar · bloquear · comprobar · tocar', html: '<b>1.</b> Corta en el cuadro. <b>2.</b> Impide que alguien lo suba y señalízalo. <b>3.</b> Comprueba el aparato de medida en algo con tensión. <b>4.</b> Comprueba que donde vas a tocar no la hay. En trabajos profesionales se añade poner a tierra y delimitar la zona.', ojo: 'Saltarse el paso 3 es fiarse de un polímetro que quizá tenga la pila gastada.' },
     real: 'En casa puedes cambiar bombillas y poco más. Enchufes, cuadros y cableado son trabajo de un electricista autorizado.',
@@ -413,7 +383,6 @@ export const LEVELS = [
     id: '5.1', ch: 5, who: 'hertha', title: 'La manivela', board: 'tapete', colors: DC, mode: 'wave', wave: { dt: 0.0005, speed: 0.04 }, tone: true,
     parts: [['g', 'dinamo', -3.4, -1, 0, { k: 0.34, f: 0 }], ['b', 'bombilla', 0.6, -1.8, 0, { v: 12, w: 10 }], ['o', 'osciloscopio', 3.8, 0.4, 0, { len: 160, rng: 24, ms: 80 }]],
     wires: [['o.señal', 'b.2', 'amarillo'], ['o.masa', 'b.1', 'negro']],
-    intro: [['hertha', '¡Pasad! Bajad la voz, que estoy grabando la nevera. Es un sol un poco desafinado.'], ['amparo', 'Hertha graba todos los ruidos de la calle, cada noche. Y tiene cables para dar la vuelta al mundo.'], ['hertha', 'Todos vuestros aparatos cantan la misma nota. Os enseño de dónde sale: un imán, una bobina y una manivela.']],
     stages: [
       { goal: 'Conecta el alternador a la bombilla y dale a la manivela', test: c => c.part('b').lum > 0.08, hud: c => [['Vueltas por segundo', String(c.part('g').f)]],
         hints: ['Dos cables, de A y B a la bombilla. Luego pulsa el alternador y sube la velocidad.'], sol: [['w', 'g.A', 'b.2', 'rojo'], ['w', 'g.B', 'b.1', 'negro'], ['set', 'g', 'f', 30], ['wait', 5]],
@@ -430,7 +399,6 @@ export const LEVELS = [
     id: '5.2', ch: 5, who: 'hertha', title: '325 no es 230', board: 'panel', colors: DC, mode: 'wave', wave: { dt: 0.0005, speed: 0.04 },
     parts: [['a', 'alterna', -4, -1.6, 0, { vp: 325, f: 50, name: 'Enchufe' }], ['b1', 'bombilla', -4, 1.8, 0, { v: 230, w: 60, name: 'Bombilla en alterna', lag: 12 }], ['d', 'regulable', 1.2, 1.8, 0, { v: 60 }], ['b2', 'bombilla', 1.2, -1.4, 0, { v: 230, w: 60, name: 'Bombilla en continua', lag: 12 }], ['o', 'osciloscopio', 4.6, -0.6, 0, { len: 160, rng: 400, ms: 80 }]],
     wires: [['a.A', 'b1.2', 'rojo'], ['a.B', 'b1.1', 'negro'], ['d.+', 'b2.2', 'rojo'], ['d.−', 'b2.1', 'negro'], ['o.señal', 'a.A', 'amarillo'], ['o.masa', 'a.B', 'negro']],
-    intro: [['hertha', 'Aquí hay algo que no me cuadra. Todo el mundo dice que el enchufe da 230 voltios, pero mi osciloscopio dibuja picos de 325. ¿Quién miente?'], ['amparo', 'Nadie. Haz la prueba: dos bombillas iguales, una en el enchufe y otra con continua regulable. Iguálalas.']],
     stages: [
       { goal: 'Ajusta la fuente de continua hasta que las dos bombillas brillen igual', test: c => Math.abs(c.part('d').v - 230) <= 8, hold: 1.5, hud: c => [['Brillo en alterna', '100 %'], ['Brillo en continua', fmt(Math.pow(c.part('d').v / 230, 2) * 100, 0) + ' %'], ['Continua', c.part('d').v + ' V']],
         predict: { q: '¿Con cuántos voltios de continua brillarán igual?', options: ['Con 325 V, los del pico', 'Con unos 230 V', 'Con 0 V: la alterna sube y baja, la media es cero'], good: 1 },
@@ -445,7 +413,6 @@ export const LEVELS = [
     id: '5.3', ch: 5, who: 'hertha', title: 'La línea larga', board: 'panel', colors: ['rojo', 'azul'], mode: 'ac',
     parts: [['g', 'central', -5, -2, 0, { v: 230 }], ['l', 'linea', 0, -0.6, 0, { r: 8 }], ['p', 'pueblo', 5, 2, 0, { r: 10 }]],
     wires: [['g.A', 'l.A', 'rojo', G], ['g.B', 'l.B', 'azul', G], ['l.C', 'p.A', 'rojo', G], ['l.D', 'p.B', 'azul', G]],
-    intro: [['hertha', 'Mi abuela contaba que en su pueblo la luz era amarilla y triste. La central estaba a cinco kilómetros.'], ['amparo', 'Porque el cable también frena. Mira la maqueta: 230 voltios salen de la central y al pueblo llega lo que llega.']],
     stages: [
       { goal: 'Pon la pinza en la línea y calcula cuánta potencia se pierde en el cable', ask: { q: 'La línea tiene 8 Ω. Pérdida = corriente × corriente × 8. ¿Cuántos vatios?', unit: 'W', value: c => c.part('l').loss, tol: 0.05 }, hud: c => [['Llega al pueblo', eng(c.part('p').u, 'V')]],
         hints: ['Pulsa un cable de la línea para ponerle la pinza.', 'Unos 12,7 A: 12,7 × 12,7 × 8.'], sol: [['clamp', 'g.A', 'l.A'], ['wait', 0.2], ['a', c => String(Math.round(c.part('l').loss))]],
@@ -454,7 +421,7 @@ export const LEVELS = [
         test: c => c.part('p').u > 210 && c.part('p').u < 245 && c.part('l').loss < 60, hud: c => [['Tensión en la línea', eng(Math.abs(c.v('l.A') - c.v('l.B')), 'V')], ['Se pierde', eng(c.part('l').loss, 'W')], ['Llega al pueblo', eng(c.part('p').u, 'V')]],
         hints: ['Quita los cuatro cables. La central entra por A y B del elevador (× 20); C y D van a la línea.', 'Al final de la línea, a A y B del reductor (÷ 20); C y D van al pueblo.'],
         sol: [['x', 'g.A', 'l.A'], ['x', 'g.B', 'l.B'], ['x', 'l.C', 'p.A'], ['x', 'l.D', 'p.B'], ['w', 'g.A', 'u.A', 'rojo'], ['w', 'g.B', 'u.B', 'azul'], ['w', 'u.C', 'l.A', 'rojo'], ['w', 'u.D', 'l.B', 'azul'], ['w', 'l.C', 'd.A', 'rojo'], ['w', 'l.D', 'd.B', 'azul'], ['w', 'd.C', 'p.A', 'rojo'], ['w', 'd.D', 'p.B', 'azul']],
-        say: [['hertha', '¡Mira qué blanco! Mi abuela habría llorado.'], ['amparo', 'Por eso las torres del campo llevan cientos de miles de voltios. Y por eso ganó la alterna: un transformador solo funciona si la corriente cambia.'], ['hertha', 'Por cierto, lo vuestro de las 22:10… Tengo grabadas todas las noches. Escuchad: justo antes del apagón.'], ['narr', 'Entre el zumbido de la calle se oye un clic, un siseo… y agua. Diez segundos después, silencio.'], ['amparo', '¿Agua? ¿Quién riega en diciembre?']] },
+        say: [['hertha', '¡Mira qué blanco! Mi abuela habría llorado.'], ['amparo', 'Por eso las torres del campo llevan cientos de miles de voltios, y por eso ganó la alterna: un transformador solo funciona si la corriente cambia. El de esta caseta es el último de la cadena.']] },
     ],
     learn: { t: 'Transformador y transporte', f: 'pérdida = I × I × R', html: 'El calor que se pierde en un cable depende de la <b>corriente al cuadrado</b>. Con 20 veces más tensión hacen falta 20 veces menos amperios y se pierde <b>400 veces menos</b>. El <b>transformador</b> sube o baja la tensión con dos bobinas y un núcleo de hierro.', ojo: 'Un transformador no regala energía: si sube los voltios, baja los amperios en la misma proporción.' },
     real: 'La caseta con el rayo amarillo de tu barrio es el último escalón: baja de miles de voltios a 230. No se abre, no se toca, no se trepa.',
@@ -465,7 +432,6 @@ export const LEVELS = [
     id: '6.1', ch: 6, who: 'omar', title: 'Etapa 1: enderezar', board: 'placa', colors: DC, mode: 'wave', wave: WAVE50,
     parts: [['g', 'alterna', -4.8, -1.4, 0, { vp: 17, f: 50, name: 'Alterna de prácticas' }], ['d1', 'diodo', -1.4, -2.4, 0, { name: 'D1' }], ['d2', 'diodo', -1.4, -1, 0, { name: 'D2' }], ['d3', 'diodo', -1.4, 0.6, 2, { name: 'D3' }], ['d4', 'diodo', -1.4, 2, 2, { name: 'D4' }], ['r', 'bobinado', 2.4, 2, 0, { r: 20, name: 'Carga', look: 'carga' }], ['o', 'osciloscopio', 3.4, -1.6, 0, { len: 300, rng: 20, ms: 60 }]],
     wires: [['o.señal', 'r.1', 'amarillo'], ['o.masa', 'r.2', 'negro']],
-    intro: [['omar', 'Os esperaba. Soy el del PC de mil luces, el culpable favorito del grupo de vecinos. Pero es que además el PC se me apaga jugando. No a las 22:10: cuando le da la gana.'], ['amparo', 'Entonces hay que entender su fuente. Es la caja donde se enchufa: come 230 de alterna y escupe 12 de continua, limpísimos.'], ['amparo', 'Las de verdad no se abren jamás, ahora verás por qué. Vamos a construir una en pequeño, a 12 voltios, por etapas.'], ['omar', 'O sea, desbloquear el árbol de habilidades. Me gusta.']],
     stages: [
       { goal: 'Alimenta la carga a través de un solo diodo y mira el osciloscopio', test: c => { const w = wf(c, 'o'); return w.min > -1 && w.max > 10 && w.mean > 2; }, hold: 0.8,
         hints: ['A de la alterna → diodo D1 (entra por A, sale por K) → borne 1 de la carga. Borne 2 → B.'], sol: [['w', 'g.A', 'd1.A', 'rojo'], ['w', 'd1.K', 'r.1', 'rojo'], ['w', 'r.2', 'g.B', 'negro'], ['wait', 3]],
@@ -482,7 +448,6 @@ export const LEVELS = [
     id: '6.2', ch: 6, who: 'omar', title: 'Etapa 2: el embalse', board: 'placa', colors: DC, mode: 'wave', wave: WAVE50, meter: 'v',
     parts: [['g', 'alterna', -4.8, -1, 0, { vp: 17, f: 50, sw: true, name: 'Alterna de prácticas' }], ['q', 'puente', -1.8, 0.8, 0, {}], ['c', 'condensador', 0.8, -1.4, 0, { uf: 100, choices: { uf: [100, 1000, 4700] } }], ['r', 'bobinado', 1.4, 2.4, 0, { r: 20, name: 'Carga', look: 'carga' }], ['o', 'osciloscopio', 4.2, -1.2, 0, { len: 300, rng: 20, ms: 60 }]],
     wires: [['g.A', 'q.~1', 'rojo'], ['g.B', 'q.~2', 'azul'], ['q.+', 'r.1', 'rojo', G], ['q.−', 'r.2', 'negro', G], ['o.señal', 'q.+', 'amarillo'], ['o.masa', 'q.−', 'negro']],
-    intro: [['omar', 'Vale, el puente ya viene en una pieza. ¿Cómo aplanamos esas montañas?'], ['amparo', 'Con un embalse. Se llena cuando llueve y suelta cuando no. En electricidad se llama condensador.']],
     stages: [
       { goal: 'Conecta el condensador a la salida del puente. Tiene + y −: respétalos', test: c => { const w = wf(c, 'o'); return c.same('c.+', 'q.+') && c.same('c.−', 'q.−') && w.pp < 14.6; }, hold: 1, hud: c => [['Sube y baja', eng(wf(c, 'o').pp, 'V')]],
         hints: ['El + del condensador, con el + del puente. El −, con el −.'], sol: [['w', 'c.+', 'q.+', 'rojo'], ['w', 'c.−', 'q.−', 'negro'], ['wait', 4]],
@@ -502,7 +467,6 @@ export const LEVELS = [
     id: '6.3', ch: 6, who: 'omar', title: 'Etapa 3: cien mil veces por segundo', board: 'placa', colors: DC, mode: 'wave', wave: { dt: 0.00005, speed: 0.018 },
     parts: [['g', 'bateria', -5, 0.6, 0, { v: 24, name: 'Continua de la etapa 2' }], ['q', 'pwm', -2.6, -1.8, 0, { duty: 20, f: 1000, watch: 'r' }], ['l', 'bobina', 0.4, -1.8, 0, { h: 0.01 }], ['d', 'diodo', -1, 0.2, 3, {}], ['c', 'condensador', 1.6, 0.6, 0, { uf: 470 }], ['r', 'bobinado', 0, 2.8, 0, { r: 6, lag: 60, name: 'Tarjeta gráfica', look: 'gpu' }], ['o', 'osciloscopio', 4.4, -1, 0, { len: 160, rng: 26, ms: 8 }]],
     wires: [['g.+', 'q.1', 'rojo'], ['q.2', 'r.1', 'amarillo', G], ['r.2', 'g.−', 'negro'], ['o.señal', 'r.1', 'amarillo'], ['o.masa', 'r.2', 'negro']],
-    intro: [['omar', 'Tenemos una continua bastante plana, pero de demasiados voltios. Mi gráfica quiere 12. ¿Una resistencia que se coma el resto?'], ['amparo', 'Podrías. Y tendrías una estufa. En vez de frenar, se conmuta: un interruptor electrónico que abre y cierra tan rápido que lo que cuenta es la media.'], ['amparo', 'En una fuente real, entre 50.000 y varios cientos de miles de veces por segundo. Aquí va a cámara lenta para que lo veas.']],
     stages: [
       { goal: 'Ajusta el tiempo encendido para que la MEDIA en la carga sea de 12 V', test: c => Math.abs(c.part('r').st.avg - 12) < 0.6 && wf(c, 'o', 80).pp > 10, hold: 1.2, hud: c => [['Entrada', '24 V'], ['Encendido', fmt(c.part('q').duty, 0) + ' %'], ['Media en la carga', fmt(c.part('r').st.avg, 1) + ' V']],
         predict: { q: 'Entran 24 V. ¿Qué parte del tiempo hay que estar encendido para tener 12 de media?', options: ['El 12 %', 'El 50 %', 'El 100 %'], good: 1 }, hints: ['Pulsa el interruptor electrónico y mueve el mando.', 'La mitad de 24 es 12: la mitad del tiempo.'], sol: [['set', 'q', 'duty', 51], ['wait', 5]],
@@ -523,7 +487,6 @@ export const LEVELS = [
     id: '6.4', ch: 6, who: 'omar', title: 'El conector de 24 pines', board: 'placa', colors: ['verde', 'negro', 'amarillo'], meter: 'v',
     parts: [['f', 'atx', -1.4, -1.6, 0, { bad: true, name: 'Fuente de Omar' }], ['s', 'interruptor', -3.6, 2.4, 0, { on: false, name: 'Botón de encendido' }], ['r', 'bobinado', 3, 2.4, 0, { r: 1.5, name: 'El PC jugando', look: 'gpu' }]],
     wires: [['f.12V', 'r.1', 'amarillo'], ['f.GND', 'r.2', 'negro']],
-    intro: [['omar', 'Vale, ya sé qué hay dentro. Esta es la mía, de verdad, conectada a un probador. ¿Por qué se me apaga?'], ['amparo', 'Por fuera sí se puede medir: 12 voltios como mucho. El conector grande tiene 24 pines, pero solo hay siete cosas distintas. Está enchufada y el PC apagado. ¿Seguro que no hay nada vivo?']],
     stages: [
       { goal: 'Con el PC apagado, encuentra la línea que ya tiene tensión (la negra, en GND)', test: c => c.meas.some(m => Math.abs(m.val) > 4.5 && [m.a, m.b].some(t => c.same(t, 'f.5VSB')) && [m.a, m.b].some(t => c.same(t, 'f.GND'))), hints: ['Punta negra en GND. Con la roja, ve probando las demás.', '«SB» viene de stand-by, en espera.'], sol: [['m', 'f.5VSB', 'f.GND'], ['wait', 0.6]],
         say: [['amparo', '5VSB: la luz del pasillo. Siempre encendida para que el botón, el teclado o la red puedan despertar al PC. Por eso «apagado» no es «desenchufado».']] },
@@ -541,7 +504,6 @@ export const LEVELS = [
   {
     id: '6.5', ch: 6, who: 'omar', title: 'Fuente nueva, vida nueva', board: 'placa', colors: ['negro', 'amarillo', 'rojo'],
     parts: [['f', 'fuentepc', -3.4, -1.6, 0, { wmax: 450, choices: { wmax: [450, 550, 750, 1200] } }], ['p1', 'piezapc', -0.2, 2.2, 0, { kind: 'atx', w: 60, name: 'Placa base', look: 'placabase' }], ['p2', 'piezapc', 2.6, 2.2, 0, { kind: 'eps', w: 125, name: 'Procesador', look: 'cpu' }], ['p3', 'piezapc', 2.4, -1.4, 0, { kind: 'pcie', w: 285, name: 'Tarjeta gráfica', look: 'gpu' }], ['p4', 'piezapc', 5.2, 0.4, 0, { kind: 'sata', w: 10, name: 'SSD', look: 'ssd' }]],
-    intro: [['omar', 'Fuente nueva. He pillado una de 450 vatios en oferta.'], ['amparo', '¿Has sumado?'], ['omar', '…¿Había que sumar?']],
     stages: [
       { goal: 'Conecta cada cable donde va', test: c => c.wires.length === 4, hud: c => [['Conectados', `${c.wires.length} de 4`]], hints: ['ATX24 a la placa base, EPS8 al procesador, PCIe a la gráfica y SATA al SSD.'],
         sol: [['w', 'f.ATX24', 'p1.in', 'negro'], ['w', 'f.EPS8', 'p2.in', 'amarillo'], ['w', 'f.PCIe', 'p3.in', 'amarillo'], ['w', 'f.SATA', 'p4.in', 'negro']],
@@ -550,7 +512,7 @@ export const LEVELS = [
         hud: () => [['Placa base', '60 W'], ['Procesador', '125 W'], ['Gráfica', '285 W'], ['SSD', '10 W']], hints: ['60 + 125 + 285 + 10 = 480 W.', '480 × 1,3 = 624 W. La primera que lo supera. Pulsa la fuente para cambiarla.'], sol: [['set', 'f', 'wmax', 750]],
         say: [['omar', 'Vale. Y ahora, ¿cuánto le pido a la calle con esto a tope?']] },
       { goal: 'Calcula lo que el PC pide al enchufe', ask: { q: 'Da 480 W y aprovecha el 90 %. Del enchufe salen 480 ÷ 0,9 = 533 W. ¿Cuántos amperios son a 230 V?', unit: 'A', value: 2.32, tol: 0.05 }, hints: ['Corriente = potencia ÷ tensión.', '533 ÷ 230'], sol: [['a', '2,32']],
-        say: [['omar', '¿Dos amperios y pico? ¡Menos que un tostador! Quiero disculpas en el grupo de vecinos. Por escrito.'], ['amparo', 'Las tendrás. No queda ningún sospechoso con puerta y buzón.'], ['omar', 'Oye, y lo del agua que grabó Hertha… Tengo una cámara. Si montamos guardia el 31, la pongo a apuntar al jardín.'], ['amparo', 'Omar, retiro la mitad de lo que he dicho de ti.']] },
+        say: [['omar', '¿Dos amperios y pico? ¡Menos que un tostador! Quiero disculpas en el grupo de vecinos. Por escrito.'], ['amparo', 'Las tendrás. Venga, abre ese vídeo.']] },
     ],
     learn: { t: 'Elegir una fuente', f: 'suma × 1,3', html: 'Suma lo que pide cada pieza y añade <b>margen</b> (un 30 % o más, por los picos). El sello <b>80 PLUS</b> dice cuánto aprovecha: una Gold ronda el 90 %. Lo demás es calor.<br><br>Una fuente de 750 W <b>no gasta 750 W</b>: da lo que le piden.', ojo: 'Nunca uses los cables de una fuente modular con otra: el conector entra, pero los pines pueden ir cambiados.' },
     real: 'La fuente es la pieza en la que menos conviene ahorrar: si falla mal, se lleva por delante a las demás.',
@@ -560,7 +522,6 @@ export const LEVELS = [
   {
     id: '7.1', ch: 7, who: 'omar', title: 'Montar guardia', board: 'tapete', colors: DC,
     parts: [['g', 'bateria', -3.6, 0.6, 0, { v: 12, ah: 4, choices: { ah: [4, 7, 12, 24] } }], ['b', 'bombilla', 0.4, -1.4, 0, { v: 12, w: 14, look: 'farol', name: 'Farol' }], ['k', 'bobinado', 3.8, -1.4, 0, { r: 14.4, name: 'Cámara de Omar', look: 'camara' }]],
-    intro: [['narr', '31 de diciembre. Mañana retiran el cuadro.'], ['omar', 'La cámara pide 10 vatios y el farol, 14. Cuando salte la calle a las 22:10, nos quedamos sin enchufes. Necesitamos batería.'], ['amparo', 'De nueve de la noche a dos de la mañana. Cinco horas. Ya sabes hacer esta cuenta.']],
     stages: [
       { goal: 'Calcula la energía que hace falta', ask: { q: '24 W durante 5 horas, ¿cuántos vatios hora son?', unit: 'Wh', value: 120, tol: 0.01 }, hints: ['Energía = potencia × tiempo.'], sol: [['a', '120']], say: [['amparo', 'Y las baterías se venden por amperios hora. Voltios por amperios hora, vatios hora.']] },
       { goal: 'Conecta el farol y la cámara a la batería, y elige la más pequeña que aguante la noche', test: c => c.part('g').ah === 12 && lit(c, 'b', 0.85) && c.part('k').run, hold: 0.8,
@@ -568,7 +529,7 @@ export const LEVELS = [
         hints: ['En paralelo: los dos necesitan 12 V enteros.', '120 ÷ 12 = 10 Ah. La primera que lo supera es la de 12 Ah.'],
         sol: [['w', 'g.+', 'b.1', 'rojo'], ['w', 'b.2', 'g.−', 'negro'], ['w', 'b.1', 'k.1', 'rojo'], ['w', 'k.2', 'g.−', 'negro'], ['set', 'g', 'ah', 12], ['wait', 1]],
         say: [['omar', 'Esto es lo que hace un SAI con el PC, ¿no? Batería, y a aguantar mientras guardas la partida.'], ['amparo', 'Batería más un inversor, que rehace la alterna. Y para recargarla mañana, tengo una placa solar de 60 vatios.']] },
-      { goal: 'Calcula la recarga con la placa', ask: { q: 'La placa da 60 W a pleno sol. ¿Cuántas horas de sol para devolver 120 Wh?', unit: 'h', value: 2, tol: 0.02 }, hints: ['120 ÷ 60'], sol: [['a', '2']], say: [['narr', '21:58. Mantas, chocolate de Julia y seis vecinos en el jardín de la rotonda. Paco, también.', 'world'], ['narr', '22:09:50. Clic. Un siseo entre los setos. Y agua.', 'water'], ['hertha', '¡Ese es! ¡Ese es mi siseo!'], ['narr', '22:10. La calle se apaga.', 'off'], ['amparo', '¡El riego automático! Lo programó la cooperativa hace veinte años y nadie se acordaba. Moja algo ahí abajo. Vamos a buscarlo.']] },
+      { goal: 'Calcula la recarga con la placa', ask: { q: 'La placa da 60 W a pleno sol. ¿Cuántas horas de sol para devolver 120 Wh?', unit: 'h', value: 2, tol: 0.02 }, hints: ['120 ÷ 60'], sol: [['a', '2']], say: [['amparo', 'Mañana, dos horas de sol y como nueva.']] },
     ],
     learn: { t: 'Baterías, SAI y placas', f: 'Wh = V × Ah', html: '<b>12 V × 12 Ah = 144 Wh.</b> A 24 W: 144 ÷ 24 = <b>6 horas</b>.<br>Un <b>SAI</b> es una batería con un inversor que mantiene el aparato encendido durante un corte. Una <b>placa solar</b> de 60 W da 60 Wh por cada hora a pleno sol.', ojo: 'En la práctica no se vacía una batería del todo: deja margen.' },
     real: 'Un SAI pequeño para el router te mantiene con internet durante un apagón, si la red de fuera sigue viva.',
@@ -576,10 +537,9 @@ export const LEVELS = [
   {
     id: '7.2', ch: 7, who: 'amparo', title: 'La caza', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'ohm', wide: true,
     parts: [['red', 'red', -5.8, -2.6, 0, { name: 'Acometida' }], ['id', 'diferencial', -3.8, -2.2, 0, { ma: 300, on: false, name: 'Diferencial de la calle' }], ['q1', 'pia', -1.4, -2.2, 0, { a: 40, name: 'Casas' }], ['q2', 'pia', 1, -2.2, 0, { a: 16, name: 'Farolas' }], ['q3', 'pia', 3.4, -2.2, 0, { a: 16, name: 'Riego' }],
-      ['h', 'aparato', -5, 2.4, 0, { w: 3000, on: true, lock: true, name: 'Las seis casas', look: 'casas' }], ['f', 'lampara', -2.4, 2.4, 2, { w: 100, name: 'Farolas' }],
-      ['c1', 'caja', 0, 1, 0, { name: 'Caja 1, seto' }], ['c2', 'caja', 2.2, 1, 0, { name: 'Caja 2, fuente' }], ['c3', 'caja', 4.4, 1, 0, { name: 'Caja 3, cartel', leak: 400 }], ['b', 'aparato', 6.2, -1.2, 2, { w: 400, on: true, lock: true, name: 'Bomba de riego', look: 'bomba' }]],
+      ['h', 'aparato', -5, 2.8, 0, { w: 3000, on: true, lock: true, name: 'Las seis casas', look: 'casas' }], ['f', 'lampara', -2.4, 2.8, 2, { w: 100, name: 'Farolas' }],
+      ['c1', 'caja', 0, 1.6, 0, { name: 'Caja 1, seto' }], ['c2', 'caja', 2.2, 1.6, 0, { name: 'Caja 2, fuente' }], ['c3', 'caja', 4.4, 1.6, 0, { name: 'Caja 3, cartel', leak: 400 }], ['b', 'aparato', 6.2, -1.2, 2, { w: 400, on: true, lock: true, name: 'Bomba de riego', look: 'bomba' }]],
     wires: [['red.L', 'id.L', 'marron'], ['red.N', 'id.N', 'azul'], ['id.L2', 'q1.L', 'marron'], ['id.N2', 'q1.N', 'azul'], ['q1.L', 'q2.L', 'marron'], ['q1.N', 'q2.N', 'azul'], ['q2.L', 'q3.L', 'marron'], ['q2.N', 'q3.N', 'azul'], ['q1.L2', 'h.L', 'marron'], ['q1.N2', 'h.N', 'azul'], ['q2.L2', 'f.L', 'marron'], ['q2.N2', 'f.N', 'azul'], ['q3.L2', 'c1.L', 'marron'], ['q3.N2', 'c1.N', 'azul'], ['c1.L2', 'c2.L', 'marron'], ['c1.N2', 'c2.N', 'azul'], ['c2.L2', 'c3.L', 'marron'], ['c2.N2', 'c3.N', 'azul'], ['c3.L2', 'b.L', 'marron'], ['c3.N2', 'b.N', 'azul'], ['red.T', 'h.T', 'tierra']],
-    intro: [['amparo', 'Este es el cuadro de la calle. Yo pongo las manos y tú, la cabeza. Sabemos que es una fuga, que está en la calle y que tiene que ver con el agua. Tú mandas.']],
     stages: [
       { goal: 'Devuelve la luz a las casas y a las farolas, y deja aislado el ramal de la fuga', hold: 1.5, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('id').st.on && c.part('h').run && lit(c, 'f') && !c.part('q3').st.on,
         hints: ['Como en casa de Farah: baja todos, sube el general y ve de uno en uno.', 'Es el ramal del riego. Déjalo bajado.'], sol: [['c', 'q3'], ['c', 'id'], ['wait', 2]],
@@ -590,7 +550,7 @@ export const LEVELS = [
         say: [['narr', 'Amparo aparta la tierra al pie del viejo cartel de la calle. La caja está abierta y llena de agua. Dentro, una regleta verde de óxido.'], ['amparo', 'La tormenta le arrancó la tapa. Cada noche a las 22:10 el riego la inundaba, la fase encontraba el suelo mojado y el diferencial hacía lo suyo. Nos estaba protegiendo. Y nosotros, insultándolo.']] },
       { goal: 'Repara la caja 3, cierra los puentes y pon en marcha toda la calle', setup: c => { c.part('c3').st.seen = true; c.part('c3').st.open = false; }, hold: 2, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('c3').st.fixed && c.part('b').run && c.part('h').run && lit(c, 'f'),
         hints: ['Con el riego bajado, pulsa la caja 3 para repararla. Cierra las demás si las abriste y sube el PIA del riego.'], sol: [['c', 'c3'], ['c', 'c2'], ['c', 'q3'], ['wait', 2.4]],
-        say: [['narr', '22:41. El agua corre entre los setos. La calle sigue encendida.'], ['farah', '¡No se va! ¡Está regando y no se va!'], ['walter', 'Yo siempre dije que era el riego.'], ['narr', 'Todos miran a Walter.'], ['amparo', 'Queda una cosa. El cartel. Lleva a oscuras desde octubre y lo puso mi marido. Me gustaría que lo encendieras tú.']] },
+        say: [['amparo', 'Ninguna corriente se pierde por el camino. Lo que va, vuelve.']] },
     ],
     learn: { t: 'Buscar una avería', f: 'dividir, medir, descartar', html: '<b>Sobrecarga:</b> salta el PIA, al rato. <b>Cortocircuito:</b> salta el PIA, al instante. <b>Fuga:</b> salta el diferencial. <b>Potencia contratada:</b> corta el contador.<br><br>Después, parte la instalación en trozos y mide. Cada corte descarta la mitad.', ojo: 'Un diferencial de 30 mA en cada casa y otro mayor y más lento aguas arriba: así solo se apaga la zona con el problema.' },
     real: 'Las cajas de exterior llevan un grado de protección (IP). Una caja sin tapa, aunque «funcione», es una avería esperando la lluvia.',
@@ -598,7 +558,6 @@ export const LEVELS = [
   {
     id: '7.3', ch: 7, who: 'amparo', title: 'Cul de Watt', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'v', exam: true,
     parts: [['red', 'red', -5, -2.2, 0, { sw: true, on: false, name: 'Acometida del cartel' }], ['id', 'diferencial', -2.4, -1.8, 0, { ma: 30, name: 'Diferencial' }], ['q', 'pia', 0, -1.8, 0, { a: 10, name: 'PIA del cartel' }], ['s', 'interruptor', 0.4, 1.8, 0, { on: false, name: 'Interruptor del cartel' }], ['l', 'lampara', 4.2, -0.6, 0, { w: 120, name: 'El cartel', look: 'cartel' }]],
-    intro: [['amparo', 'Sin ayudas. Diferencial, magnetotérmico, interruptor en la fase, tierra al metal y cada cable con su color. Como si fuera para siempre. Porque lo es.']],
     stages: [
       { goal: 'Monta la instalación completa del cartel y enciéndelo', hold: 0.8,
         test: c => lit(c, 'l') && colorsOk(c) && c.same('l.T', 'red.T') && c.what(g => { g.part('id').st.on = false; }, g => g.part('l').lum < 0.02) && c.what(g => { g.part('q').st.on = false; }, g => g.part('l').lum < 0.02 && Math.abs(g.v('l.L')) < 5) && c.what({ s: { on: false } }, g => g.part('l').lum < 0.02 && Math.abs(g.v('l.L')) < 5),
@@ -607,22 +566,17 @@ export const LEVELS = [
         sol: [['w', 'red.L', 'id.L', 'marron'], ['w', 'red.N', 'id.N', 'azul'], ['w', 'id.L2', 'q.L', 'marron'], ['w', 'id.N2', 'q.N', 'azul'], ['w', 'q.L2', 's.1', 'marron'], ['w', 's.2', 'l.L', 'marron'], ['w', 'q.N2', 'l.N', 'azul'], ['w', 'red.T', 'l.T', 'tierra'], ['c', 'red'], ['wait', 0.2], ['c', 's'], ['wait', 1]],
         say: [] },
     ],
-    outro: [
-      ['narr', 'Las letras parpadean, se lo piensan y se encienden. CUL DE WATT. Son las 23:58.', 'sign'],
-      ['amparo', 'Lo puso mi marido en broma. Decía que en esta calle vivían todas las unidades.'],
-      ['narr', '¿Todas las unidades?'],
-      ['amparo', 'Amparo, amperios. Walter, vatios: en inglés, watt. Julia, julios. Farah, faradios. Hertha, hercios. Omar, ohmios. Y el gato…'],
-      ['narr', 'El gato se llama Voltio. Lleva toda la historia durmiendo encima del cuadro, que es el sitio más calentito de la calle.'],
-      ['amparo', 'Solo faltaba alguien que lo conectara todo. Feliz año, aprendiz.'],
-    ],
     learn: { t: 'Una instalación completa', f: 'diferencial → PIA → interruptor → aparato', html: '<b>Diferencial:</b> protege a las personas. <b>PIA:</b> protege el cable. <b>Interruptor:</b> corta la fase. <b>Tierra:</b> da salida segura a una avería. Cada uno hace algo que los demás no pueden hacer.', ojo: 'Ninguno sustituye a cortar, bloquear y comprobar antes de tocar.' },
     real: 'Este juego no te habilita para tocar instalaciones. Te sirve para entender qué pasa, explicarlo bien al electricista y no hacer un Walter.',
   },
 ];
 
+// La trama (dónde, por qué, diálogos de antes y después, pistas) vive en story.js.
+for (const l of LEVELS) Object.assign(l, STORY[l.id]);
+
 export const SANDBOX = {
   id: 'libre', title: 'Taller libre', board: 'tapete', colors: ['rojo', 'negro', 'azul', 'amarillo', 'verde'], meter: 'v', free: true,
-  parts: [['g', 'bateria', -3, 0.6, 0, { v: 12, choices: { v: [3, 9, 12, 24] } }]], stages: [],
+  parts: [['g', 'bateria', -5, -1.2, 0, { v: 12, choices: { v: [3, 9, 12, 24] } }]], stages: [],
   palette: [
     ['pila', { v: 1.5 }], ['bateria', { v: 12, choices: { v: [3, 9, 12, 24] } }], ['bombilla', { v: 12, w: 6, choices: { v: [3, 4.5, 12, 24] } }], ['led', {}], ['resistencia', { r: 330, choices: { r: [10, 24, 47, 100, 330, 1000, 10000] } }],
     ['interruptor', { on: false }], ['conmutador', {}], ['diodo', {}], ['condensador', { uf: 4700, choices: { uf: [1000, 4700, 47000, 470000] } }], ['muestra', { mat: 'moneda' }], ['regleta', {}],

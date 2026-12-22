@@ -1,14 +1,24 @@
 // Vista 3D del banco: dibuja lo que hay en Bench y convierte los gestos del jugador en acciones.
 import * as THREE from 'three';
-import { M, mat, box, cyl, sphere, torus, group, label, canvasTex, tube } from './kit3d.js';
+import { M, free, mat, box, cyl, sphere, torus, group, label, canvasTex, tube } from './kit3d.js';
 import { BUILD, tag, smokeFx } from './parts3d.js';
 import { DEFS } from './parts.js';
 import { COLORS, split } from './bench.js';
+import { Router, shape3d } from './route.js';
 import { clamp, lerp } from './util.js';
 
 const V3 = THREE.Vector3, UP = new V3(0, 1, 0);
 const TERM_TXT = { L2: 'L', N2: 'N', '~1': '~', '~2': '~' };
 const NO_LABEL = new Set(['bombilla', 'resistencia', 'interruptor', 'objeto', 'muestra', 'bobinado', 'bobina', 'regleta', 'pwm', 'piezapc']);
+
+/** Curva que pasa por una lista de puntos, recorrida a velocidad constante. */
+class Poly extends THREE.Curve {
+  constructor(P) { super(); this.P = P.map(p => new V3(...p)); this.L = [0]; for (let i = 1; i < P.length; i++) this.L.push(this.L[i - 1] + this.P[i].distanceTo(this.P[i - 1])); }
+  getLength() { return this.L.at(-1); }
+  getPoint(t, out = new V3()) { const L = this.L, d = clamp(t) * L.at(-1); let a = 0, b = L.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (L[m] <= d) a = m; else b = m; } return out.copy(this.P[a]).lerp(this.P[b], (d - L[a]) / (L[b] - L[a] || 1)); }
+  getPointAt(t, o) { return this.getPoint(t, o); }
+  getTangentAt(t, o = new V3()) { const e = 0.002; return o.copy(this.getPoint(t + e)).sub(this.getPoint(t - e)).normalize(); }
+}
 
 const BOARDS = {
   tapete: { bg: ['#1a2436', '#0b0f18'], key: '#ffdcae', draw(x, W, H) { x.fillStyle = '#1f5c55'; x.fillRect(0, 0, W, H); grid(x, W, H, 'rgba(210,240,225,.13)', 'rgba(210,240,225,.3)'); x.strokeStyle = 'rgba(230,245,235,.55)'; x.lineWidth = 5; x.strokeRect(26, 26, W - 52, H - 52); x.fillStyle = 'rgba(230,245,235,.5)'; x.font = '600 34px "Barlow Condensed"'; x.fillText('TALLER AMPARO · Nº 1', 60, H - 52); } },
@@ -50,16 +60,20 @@ export class BenchView {
     if (bench.meter.on) this.makeProbes();
     this.pan.set(0, 0, 0); this.zoom = 1; this.sync(); this.fit(true);
   }
-  clear() { this.root.traverse(o => { if (o.isMesh && !o.geometry.userData.keep) { } }); this.root.clear(); this.pv = new Map(); this.wv = new Map(); this.probes = null; this.sel = null; this.ghostG = null; this.dots.count = 0; }
+  clear() { free(this.root); this.earthTex = null; this.root.clear(); this.pv = new Map(); this.wv = new Map(); this.probes = null; this.sel = null; this.R = null; this.sig = ''; this.ghostG = null; this.dots.count = 0; }
 
   // ───── sincronía con el modelo ─────
   sync() {
     const B = this.B;
     for (const p of B.parts) if (!this.pv.has(p.id)) this.addPart(p);
-    for (const [id, v] of this.pv) if (!B.map.has(id) || B.map.get(id) !== v.p) { this.root.remove(v.g, v.tag); this.pv.delete(id); if (B.map.has(id)) this.addPart(B.map.get(id)); }
-    for (const w of B.wires) if (!this.wv.has(w.id)) this.addWire(w);
-    for (const [id, v] of this.wv) if (!B.wires.some(w => w.id === id)) { this.root.remove(v.g); v.mesh.geometry.dispose(); this.wv.delete(id); }
+    for (const [id, v] of this.pv) if (!B.map.has(id) || B.map.get(id) !== v.p) { free(v.g); free(v.tag); this.root.remove(v.g, v.tag); this.pv.delete(id); if (B.map.has(id)) this.addPart(B.map.get(id)); }
+    let ch = false; for (const p of B.parts) if (p.x !== this.pv.get(p.id).g.position.x || p.z !== this.pv.get(p.id).g.position.z) this.place1(this.pv.get(p.id));
+    const N = this.pv.size + ':' + B.parts.map(p => p.id).join(); if (N !== this.sig) { this.sig = N; ch = true; }
+    const was = this.wv.size; for (const w of B.wires) if (!this.wv.has(w.id)) this.addWire(w); if (!was && B.wires.length) ch = true;
+    for (const [id, v] of this.wv) if (!B.wires.some(w => w.id === id)) { ch = true; this.root.remove(v.g); v.mesh.geometry.dispose(); v.mesh.material.dispose(); this.wv.delete(id); }
+    if (ch) this.tidy();
   }
+  place1(v) { v.g.position.set(v.p.x, 0, v.p.z); v.tag.position.copy(v.g.position).add(v.tagOff); this.sig = ''; }
   addPart(p) {
     const D = DEFS[p.type], g = new THREE.Group(), body = BUILD[p.type](p); g.add(body); g.position.set(p.x, 0, p.z); g.rotation.y = -p.rot * Math.PI / 2;
     const v = { p, g, body, terms: {}, pop: 0 };
@@ -84,10 +98,17 @@ export class BenchView {
     if (w.color === 'tierra') { m.map = this.earthTex ||= canvasTex(64, 64, x => { x.fillStyle = '#3f9e45'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#ffe14a'; x.fillRect(0, 0, 64, 26); }, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping }); m.color.set('#fff'); }
     const mesh = new THREE.Mesh(new THREE.BufferGeometry(), m); mesh.castShadow = true; const p1 = cyl(0.075, 0.1, 0.2, m), p2 = cyl(0.075, 0.1, 0.2, m); const g = group(mesh, p1, p2); const v = { w, g, mesh, p1, p2, off: Math.random() * 0.3, col: m.color.clone(), grow: w.fixed ? 1 : 0 }; this.wv.set(w.id, v); this.root.add(g); this.shape(v); return v;
   }
+  /** Rejilla con lo que ocupan ahora las piezas y los cables ya tendidos. */
+  router(skip) {
+    const boxes = [], posts = []; for (const [id, v] of this.pv) { const [w, d] = DEFS[v.p.type].size, q = v.p.rot % 2; boxes.push({ x: v.p.x, z: v.p.z, hw: (q ? d : w) / 2 - 0.02, hd: (q ? w : d) / 2 - 0.02 }); for (const k in v.terms) { const t = this.tpos(id + '.' + k); posts.push([t.x, t.z]); } if (v.tag.visible && v.p.type !== 'caja') boxes.push({ x: v.tag.position.x, z: v.tag.position.z, hw: 0.3 + v.tag.text.length * 0.065, hd: 0.2, c: 4 }); }
+    return new Router(this.W, this.H, boxes, posts);
+  }
+  /** Vuelve a trazar todos los cables: primero los cortos, que lo tienen más fácil. */
+  tidy() { this.R = this.router(); const len = v => this.tpos(v.w.a).distanceTo(this.tpos(v.w.b)); for (const v of [...this.wv.values()].sort((a, b) => len(a) - len(b))) this.shape(v); }
   shape(v) {
-    const a = this.tpos(v.w.a), b = this.tpos(v.w.b); v.c = this.curve(a, b, v.w); v.len = v.c.getLength(); v.pts = v.c.getSpacedPoints(Math.max(8, Math.ceil(v.len * 5)));
-    v.mesh.geometry.dispose(); v.mesh.geometry = new THREE.TubeGeometry(v.c, Math.max(12, Math.ceil(v.len * 6)), v.w.touch ? 0.03 : 0.058, 9); if (v.mesh.material.map) { const uv = v.mesh.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), uv.getX(i) * v.len * 2.2); }
-    v.p1.position.copy(a).y = 0.2; v.p2.position.copy(b).y = 0.2;
+    const a = this.tpos(v.w.a), b = this.tpos(v.w.b); v.c = v.w.touch ? this.curve(a, b, v.w) : new Poly(shape3d((this.R ||= this.router()).route([a.x, a.z], [b.x, b.z]), 0.17)); v.len = v.c.getLength(); v.pts = v.c.getSpacedPoints(Math.max(8, Math.ceil(v.len * 5)));
+    v.mesh.geometry.dispose(); v.mesh.geometry = new THREE.TubeGeometry(v.c, Math.max(12, Math.ceil(v.len * 11)), v.w.touch ? 0.03 : 0.056, 8); if (v.mesh.material.map) { const uv = v.mesh.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), uv.getX(i) * v.len * 2.2); }
+    v.p1.position.copy(a).y = 0.17; v.p2.position.copy(b).y = 0.17;
   }
 
   // ───── puntas del polímetro y pinza ─────
@@ -150,21 +171,21 @@ export class BenchView {
       d.x = x; d.y = y; if (!d.moved && Math.hypot(x - d.x0, y - d.y0) > 6) { d.moved = true; this.cb.hover?.({}); } if (!d.moved) return;
       if (d.term) { d.to = this.nearTerm(x, y, 38); if (d.to === d.term) d.to = null; this.preview(d.term, d.to, x, y); }
       else if (d.probe) { const t = this.nearTerm(x, y, 38), P = this.probes[d.probe]; d.to = t; if (t) this.tpos(t, P.pos); else P.pos.copy(this.ground(x, y, 0.25)); }
-      else if (d.part) { const v = this.pv.get(d.part), g = this.ground(x, y).add(d.off); this.move(v, clamp(g.x, -this.W / 2 + 0.9, this.W / 2 - 0.9), clamp(g.z, -this.H / 2 + 0.8, this.H / 2 - 0.8)); }
+      else if (d.part) { const v = this.pv.get(d.part), g = this.ground(x, y).add(d.off); this.R = null; this.move(v, clamp(Math.round(g.x * 5) / 5, -this.W / 2 + 0.9, this.W / 2 - 0.9), clamp(Math.round(g.z * 5) / 5, -this.H / 2 + 0.8, this.H / 2 - 0.8)); }
       else if (!d.wire) { const a = this.ground(d.x0, d.y0), b = this.ground(x, y); const k = this.dist / this.zoom / this.dom.clientHeight * 0.6; this.pan.set(clamp(d.pan0.x - (x - d.x0) * k, -5, 5), 0, clamp(d.pan0.z - (y - d.y0) * k, -4, 4)); }
     });
-    const up = e => { pts.delete(e.pointerId); if (this.pinch) { if (pts.size < 2) this.pinch = null; return; } const d = this.drag; if (!d || !this.active) { this.drag = null; return; } this.drag = null; this.preview(); if (d.moved) { if (d.term && d.to) this.cb.wire(d.term, d.to, this.color); else if (d.probe) { this.B.probe(d.probe, d.to || null); if (d.to) this.cb.probe?.(); } } else if (e.type !== 'pointercancel') { if (d.part) this.cb.part(d.part); else if (d.wire) this.cb.wireClick(d.wire); else if (d.term) this.cb.term?.(d.term); else this.cb.empty?.(); } };
+    const up = e => { pts.delete(e.pointerId); if (this.pinch) { if (pts.size < 2) this.pinch = null; return; } const d = this.drag; if (!d || !this.active) { this.drag = null; return; } this.drag = null; this.preview(); if (d.moved && d.part) this.tidy(); if (d.moved) { if (d.term && d.to) this.cb.wire(d.term, d.to, this.color); else if (d.probe) { this.B.probe(d.probe, d.to || null); if (d.to) this.cb.probe?.(); } } else if (e.type !== 'pointercancel') { if (d.part) this.cb.part(d.part); else if (d.wire) this.cb.wireClick(d.wire); else if (d.term) this.cb.term?.(d.term); else this.cb.empty?.(); } };
     on('pointerup', up); on('pointercancel', up); on('contextmenu', e => e.preventDefault()); on('wheel', e => { if (!this.active) return; e.preventDefault(); this.zoom = clamp(this.zoom * Math.exp(-e.deltaY * 0.001), 0.8, 2.6); }, { passive: false });
   }
   endDrag() { this.drag = null; this.preview(); }
-  move(v, x, z) { v.p.x = x; v.p.z = z; v.g.position.set(x, 0, z); v.tag.position.copy(v.g.position).add(v.tagOff); for (const w of this.wv.values()) if (w.w.a.startsWith(v.p.id + '.') || w.w.b.startsWith(v.p.id + '.')) this.shape(w); }
+  move(v, x, z) { if (v.p.x === x && v.p.z === z) return; v.p.x = x; v.p.z = z; v.g.position.set(x, 0, z); v.tag.position.copy(v.g.position).add(v.tagOff); for (const w of this.wv.values()) if (w.w.a.startsWith(v.p.id + '.') || w.w.b.startsWith(v.p.id + '.')) this.shape(w); }
   preview(a, b, x, y) {
     if (!a) { if (this.prev) this.prev.visible = false; return; } if (!this.prev || !this.prev.parent) { this.prev = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ roughness: 0.4 })); this.root.add(this.prev); }
     const A = this.tpos(a), B2 = b ? this.tpos(b) : this.ground(x, y, 0.5); this.prev.material.color.set(this.color === 'tierra' ? '#8ccf3f' : COLORS[this.color]); this.prev.material.emissive.set(b ? '#40301a' : '#000'); this.prev.geometry.dispose(); this.prev.geometry = new THREE.TubeGeometry(this.curve(A, B2), 26, 0.06, 8); this.prev.visible = true;
   }
   /** Marca con un cable fantasma el siguiente paso de la solución. */
   ghost(a, b) {
-    if (this.ghostG) this.root.remove(this.ghostG); this.ghostG = null; if (!a) return; const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.6, 0.4), transparent: true, opacity: 0.7, toneMapped: false });
+    if (this.ghostG) { free(this.ghostG); this.root.remove(this.ghostG); } this.ghostG = null; if (!a) return; const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.6, 0.4), transparent: true, opacity: 0.7, toneMapped: false });
     if (b) g.add(new THREE.Mesh(new THREE.TubeGeometry(this.curve(this.tpos(a), this.tpos(b)), 40, 0.045, 8), m), torus(0.28, 0.04, m, ...this.tpos(a).toArray()), torus(0.28, 0.04, m, ...this.tpos(b).toArray())); else { const v = this.pv.get(a); if (!v) return; const r = Math.max(...DEFS[v.p.type].size) * 0.62; g.add(torus(r, 0.05, m, v.g.position.x, 0.1, v.g.position.z)); } g.userData.m = m; this.ghostG = g; this.root.add(g);
   }
   spark(id, n = 26) { const v = this.pv.get(id); if (!v) return; for (let i = 0; i < n; i++) this.sp.push({ p: v.g.position.clone().setY(0.8), v: new V3(Math.random() - 0.5, Math.random() * 0.9 + 0.2, Math.random() - 0.5).multiplyScalar(9), l: 0.5 + Math.random() * 0.5 }); this.shake = 0.12; }
@@ -185,7 +206,7 @@ export class BenchView {
     let n = 0; const m = new THREE.Matrix4(), p = new V3(), gap = 0.36, ac = this.B.mode === 'ac'; let lo = 0, hi = 1; if (this.vision) { lo = Infinity; hi = -Infinity; for (const v of this.wv.values()) { const u = this.B.v(v.w.a); lo = Math.min(lo, u); hi = Math.max(hi, u); } if (hi - lo < 0.5) hi = lo + 0.5; }
     for (const v of this.wv.values()) {
       const i = v.w.i, a = Math.abs(i); if (this.vision) { const u = clamp((this.B.v(v.w.a) - lo) / (hi - lo)); v.mesh.material.color.setHSL(lerp(0.6, 0.0, u), 0.85, 0.5); v.mesh.material.emissive.setHSL(lerp(0.6, 0, u), 0.9, 0.25); } else if (v.was) { v.mesh.material.color.copy(v.col); v.mesh.material.emissive.set('#000'); } v.was = this.vision;
-      const sel = this.sel === v.w.id || this.hover?.wire === v.w.id; if (!this.vision) v.mesh.material.emissive.setScalar(sel ? 0.16 : 0); if (v.grow < 1) { v.grow = Math.min(1, v.grow + dt * 4); v.mesh.geometry.setDrawRange(0, Math.floor(v.mesh.geometry.index.count * v.grow / 54) * 54); if (v.grow >= 1) v.mesh.geometry.setDrawRange(0, Infinity); }
+      const sel = this.sel === v.w.id || this.hover?.wire === v.w.id; if (!this.vision) v.mesh.material.emissive.setScalar(sel ? 0.16 : 0); if (v.grow < 1) { v.grow = Math.min(1, v.grow + dt * 4); v.mesh.geometry.setDrawRange(0, Math.floor(v.mesh.geometry.index.count * v.grow / 48) * 48); if (v.grow >= 1) v.mesh.geometry.setDrawRange(0, Infinity); }
       const sp = a < 2e-4 ? 0 : 1.5 * Math.pow(a, 0.32); let o; if (ac) o = v.off + (sp ? Math.sin(t * 9) * Math.min(0.17, 0.07 * sp) : 0); else { v.off -= Math.sign(i) * Math.min(3.4, sp) * dt; o = v.off; }
       const k = Math.floor(v.len / gap), base = ((o / gap) % 1 + 1) % 1, sc = sp ? 1 : 0.62; for (let q = 0; q < k && n < 1800; q++) { const u = (q + base) / k; v.c.getPoint(clamp(u), p); p.y += 0.055; m.makeScale(sc, sc, sc).setPosition(p); this.dots.setMatrixAt(n++, m); }
     }

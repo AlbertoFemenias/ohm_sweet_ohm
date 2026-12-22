@@ -16,6 +16,7 @@ export const play = {
   trip() { hiss(0, 0.09, 0.9, 900, 0.8); tone(95, 0, 0.18, 0.5, 'square'); hiss(0.03, 0.05, 0.4, 3200, 1); }, spark() { for (let i = 0; i < 7; i++) hiss(i * 0.03 * Math.random() * 2, 0.06, 0.7, 3000 + Math.random() * 4000, 0.7); tone(60, 0, 0.3, 0.5, 'sawtooth'); },
   blow() { hiss(0, 0.18, 0.6, 5200, 0.9); tone(1300, 0, 0.12, 0.12, 'triangle'); }, no() { tone(170, 0, 0.14, 0.16, 'sawtooth'); tone(140, 0.1, 0.18, 0.16, 'sawtooth'); },
   ok() { [523, 659, 784].forEach((f, i) => tone(f, i * 0.08, 0.35, 0.13, 'triangle')); }, win() { [392, 523, 659, 784, 1047].forEach((f, i) => { tone(f, i * 0.11, 0.8, 0.13, 'triangle'); tone(f / 2, i * 0.11, 0.8, 0.07); }); }, beep() { tone(2200, 0, 0.1, 0.06, 'square'); }, msg() { tone(880, 0, 0.09, 0.1); tone(1175, 0.09, 0.14, 0.1); }, page() { hiss(0, 0.16, 0.14, 2400, 0.5); }, talk(p = 1) { tone(230 * p + Math.random() * 40, 0, 0.045, 0.035, 'triangle'); },
+  step() { hiss(0, 0.05, 0.05, 500 + Math.random() * 300, 1); }, water() { hiss(0, 2.6, 0.22, 3800, 0.6); hiss(0, 0.05, 0.4, 1800, 2); },
   street() { hiss(0, 0.5, 0.35, 220, 0.6, 'lowpass'); [110, 165, 220, 330].forEach((f, i) => tone(f, i * 0.12, 1.4, 0.09, 'sawtooth')); }, off() { const o = tone(180, 0, 1.1, 0.3, 'sawtooth'); o?.frequency.exponentialRampToValueAtTime(28, now() + 1); },
 };
 /** Zumbido de red: f en hercios, k entre 0 y 1. */

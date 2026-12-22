@@ -18,7 +18,9 @@ export const glow = (color, k = 1) => new THREE.MeshStandardMaterial({ color: '#
 export const glass = (color = '#dfeaf2', op = 0.22) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, metalness: 0, transparent: true, opacity: op, clearcoat: 0.25, specularIntensity: 0.5, depthWrite: false });
 
 const gc = new Map();
-const cached = (k, f) => { if (!gc.has(k)) gc.set(k, f()); return gc.get(k); };
+const cached = (k, f) => { if (!gc.has(k)) { const g = f(); g.userData.keep = true; gc.set(k, g); } return gc.get(k); };
+/** Libera la memoria de la gráfica de todo lo que cuelga de un grupo, salvo lo compartido. */
+export function free(root) { const shared = new Set(Object.values(M)); root.traverse(o => { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); const m = o.material; if (m && !shared.has(m)) { m.map?.dispose(); m.dispose(); } }); }
 export function box(w, h, d, m, x = 0, y = 0, z = 0, r = 0.05) {
   const g = cached(`b${w},${h},${d},${r}`, () => r ? new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)) : new THREE.BoxGeometry(w, h, d));
   const o = new THREE.Mesh(g, m); o.position.set(x, y + h / 2, z); o.castShadow = o.receiveShadow = true; return o;
