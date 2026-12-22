@@ -2,7 +2,7 @@
 
 **Un videojuego 3D de navegador para aprender electricidad desde cero: la de tu casa y la de la fuente de alimentación de tu PC.**
 
-▶ **Jugar:** https://albertofemenias.github.io/ohm_sweet_ohm/ (enlace corto: https://tinyurl.com/23ehx6ul) (no hace falta instalar nada: funciona en el navegador, también sin conexión si descargas el HTML)
+▶ **Jugar:** https://albertofemenias.github.io/ohm_sweet_ohm/ohm-sweet-ohm/ (no hace falta instalar nada: funciona en el navegador, también sin conexión si descargas el HTML)
 
 ![El piso 3D: la habitación gamer con el cuadro eléctrico en pantalla](docs/img/piso.jpg)
 
@@ -77,7 +77,7 @@ npm test        # pruebas rápidas: currículo, 200 semillas, puzzles, calculado
 python3 test/auto.py   # un autojugador juega las 32 misiones (≈ 8 min)
 ```
 
-Todo el juego es JavaScript sin frameworks, con [three.js](https://threejs.org/) para el 3D y esbuild para empaquetarlo en un único HTML. Cada push a `main` lo publica en GitHub Pages con [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+Todo el juego es JavaScript sin frameworks, con [three.js](https://threejs.org/) para el 3D y esbuild para empaquetarlo en un único HTML. Cada push a `main` lo publica en GitHub Pages con [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
 
 - **Si quieres cambiar algo o seguir mejorándolo**, empieza por [`AGENTS.md`](AGENTS.md): mapa del código, reglas del proyecto, pruebas y trucos (sirve igual para personas que para asistentes de IA).
 - **Si quieres rehacerlo desde cero** (por ejemplo, con una IA más potente), en [`docs/diseno.md`](docs/diseno.md) está el diseño completo y en [`docs/rehacer_con_ia.md`](docs/rehacer_con_ia.md) un plan y un prompt para hacerlo. La historia entera (diálogos, preguntas, pistas y apuntes) está volcada en [`docs/historia_completa.txt`](docs/historia_completa.txt).

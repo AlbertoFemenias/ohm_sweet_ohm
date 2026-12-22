@@ -2,7 +2,7 @@
 
 **Un juego 3D de navegador para aprender electricidad desde cero: la de tu casa y la de la fuente de tu PC.**
 
-▶ **Jugar:** https://albertofemenias.github.io/cul-de-watt/
+▶ **Jugar:** https://albertofemenias.github.io/ohm_sweet_ohm/wattville/
 
 ![Wattville](docs/img/portada.jpg)
 
@@ -26,8 +26,8 @@ Wattville se queda a oscuras cada noche a las 22:10. Amparo, la de la ferreterí
 |---|---|
 | ![En minimoto por la calle Mayor](docs/img/bici.jpg) | ![Puente de diodos con osciloscopio](docs/img/puente.jpg) |
 | ![El tren llega al pueblo](docs/img/tren.jpg) | ![La feria del muelle](docs/img/feria.jpg) |
-| ![Banco de reparación de fuentes](docs/img/pc.jpg) | ![Puente de diodos](docs/img/puente.jpg) |
-| ![El tablero del caso](docs/img/caso.jpg) | ![Mapa del pueblo](docs/img/mapa.jpg) |
+| ![Banco de reparación de fuentes](docs/img/pc.jpg) | ![El tablero del caso](docs/img/caso.jpg) |
+| ![Mapa del pueblo](docs/img/mapa.jpg) | |
 
 ## Contenidos
 

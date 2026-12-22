@@ -1,5 +1,5 @@
-# Compila el juego, pasa las pruebas rápidas y publica dist/ en la rama gh-pages en cada push a main.
-# GitHub Pages sirve esa rama (Settings → Pages → Source: «Deploy from a branch», gh-pages, / (root)).
+# Cada juego se prueba y se compila por separado, en su carpeta. Después se juntan con la portada
+# y se suben a la rama gh-pages (Settings → Pages → «Deploy from a branch», gh-pages, / (root)).
 name: Publicar en GitHub Pages
 on:
   push:
@@ -11,21 +11,45 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  publicar:
+  juego:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        carpeta: [ohm-sweet-ohm, wattville]
+    defaults:
+      run:
+        working-directory: ${{ matrix.carpeta }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: ${{ matrix.carpeta }}/package-lock.json
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Subir dist/ a la rama gh-pages
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.carpeta }}
+          path: ${{ matrix.carpeta }}/dist/*.html
+  publicar:
+    needs: juego
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ohm-sweet-ohm
+          path: ohm-sweet-ohm/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: wattville
+          path: wattville/dist
+      - run: ./portada/montar.sh
+      - name: Subir _site/ a la rama gh-pages
         run: |
-          cd dist
-          touch .nojekyll
+          cd _site
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

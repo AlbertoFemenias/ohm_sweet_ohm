@@ -1,4 +1,4 @@
-# Cómo trabajar en Wattville (repositorio cul-de-watt)
+# Cómo trabajar en Wattville
 
 Guía para personas y asistentes de IA. JavaScript sin frameworks, three.js y esbuild. Sale un único HTML sin dependencias externas.
 

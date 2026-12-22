@@ -127,7 +127,7 @@ Unidades en metros; y = 0 es el suelo; el jugador mira a 1,62 m.
 
 ## 7. Publicar
 
-`.github/workflows/pages.yml` compila, pasa `npm test` y sube `dist/` a la rama `gh-pages` en cada push a `main`. GitHub Pages sirve esa rama (Settings → Pages → «Deploy from a branch», `gh-pages`). Web: https://albertofemenias.github.io/ohm_sweet_ohm/ · enlace corto: https://tinyurl.com/23ehx6ul
+`.github/workflows/pages.yml` (en la raíz del repositorio) pasa `npm test`, compila y publica el juego en cada push a `main`, junto a la portada común. Web: https://albertofemenias.github.io/ohm_sweet_ohm/ohm-sweet-ohm/ · el enlace corto https://tinyurl.com/23ehx6ul lleva a la portada.
 
 ## 8. Trampas conocidas
 
