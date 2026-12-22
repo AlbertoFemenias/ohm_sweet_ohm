@@ -68,7 +68,7 @@ export const LEVELS = [
   },
   {
     id: '0.2', ch: 0, who: 'amparo', title: 'Lo que deja pasar', board: 'tapete', colors: DC,
-    parts: [['p', 'pila', -3.4, 1.4, 0, { v: 3 }], ['b', 'bombilla', 0, -1.8, 0, { v: 3, w: 1 }], ['m', 'muestra', 2.8, 1.4, 0, { mat: 'moneda' }]],
+    parts: [['p', 'pila', -3.4, 1.4, 2, { v: 3 }], ['b', 'bombilla', 0, -1.8, 0, { v: 3, w: 1 }], ['m', 'muestra', 2.8, 1.4, 0, { mat: 'moneda' }]],
     wires: [['p.+', 'b.1', 'rojo'], ['b.2', 'm.2', 'negro'], ['m.1', 'p.−', 'negro']],
     stages: [
       { goal: 'Prueba los seis objetos en el hueco: pulsa el hueco para cambiarlo', hold: 0.2,
@@ -78,7 +78,7 @@ export const LEVELS = [
         sol: ['moneda', 'llave', 'goma', 'palillo', 'tapon', 'lapiz'].flatMap(m => [['set', 'm', 'mat', m], ['wait', 0.5]]),
         say: [['amparo', 'Los metales conducen. Madera, goma y plástico, no. Y la mina del lápiz… regular. No es sí o no: hay grados. Guárdate esa idea.'], ['amparo', 'Un cable es las dos cosas: cobre por dentro para que pase, plástico por fuera para que no pase a ti.']] },
       { goal: 'La linterna sigue sin lucir. Puentea tramos con un cable hasta dar con el que falla',
-        setup: c => { for (const id of ['m', 'p', 'b']) c.removePart(id); c.addPart('p', 'pila', -3.8, 1.6, 0, { v: 3 }); c.addPart('s', 'interruptor', -2.6, -1.4, 0, { on: true }); c.addPart('k', 'objeto', 0.4, -1.4, 0, { name: 'Muelle de contacto', r: 0.02, look: 'muelle' }); c.addPart('b', 'bombilla', 3.4, -1.4, 0, { v: 3, w: 1 }); c.addPart('k2', 'objeto', 1.6, 1.6, 0, { name: 'Chapa del fondo', r: 1e8, look: 'chapa' });
+        setup: c => { for (const id of ['m', 'p', 'b']) c.removePart(id); c.addPart('p', 'pila', -3.8, 1.6, 2, { v: 3 }); c.addPart('s', 'interruptor', -2.6, -1.4, 0, { on: true }); c.addPart('k', 'objeto', 0.4, -1.4, 0, { name: 'Muelle de contacto', r: 0.02, look: 'muelle' }); c.addPart('b', 'bombilla', 3.4, -1.4, 0, { v: 3, w: 1 }); c.addPart('k2', 'objeto', 1.6, 1.6, 0, { name: 'Chapa del fondo', r: 1e8, look: 'chapa' });
           for (const [a, b] of [['p.+', 's.1'], ['s.2', 'k.1'], ['k.2', 'b.1'], ['b.2', 'k2.2'], ['k2.1', 'p.−']]) c.wire(a, b, 'gris', { fixed: true }); },
         test: c => lit(c, 'b', 0.6),
         hints: ['Une los dos bornes de una misma pieza: así la corriente se la salta.', 'Si al saltarte una pieza la bombilla luce, esa pieza no conducía. Prueba con la chapa del fondo.'],
@@ -171,7 +171,7 @@ export const LEVELS = [
   },
   {
     id: '1.5', ch: 1, who: 'amparo', title: 'La guirnalda de la plaza', board: 'tapete', colors: DC, meter: 'ohm',
-    parts: [['g', 'bateria', -4.6, 1.4, 0, { v: 12 }], ['s', 'interruptor', -4, -1.2, 0, { on: false }], ['b1', 'bombilla', -1.2, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 1' }], ['b2', 'bombilla', 1.6, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 2' }], ['b3', 'bombilla', 4.4, -1.2, 0, { v: 12, w: 6, name: 'Bombilla 3' }]],
+    parts: [['g', 'bateria', -5, 1.4, 0, { v: 12 }], ['s', 'interruptor', -4, -1.4, 0, { on: false }], ['b1', 'bombilla', -1, -1.4, 0, { v: 12, w: 6, name: 'Bombilla 1' }], ['b2', 'bombilla', 1.8, -1.4, 0, { v: 12, w: 6, name: 'Bombilla 2' }], ['b3', 'bombilla', 4.6, -1.4, 0, { v: 12, w: 6, name: 'Bombilla 3' }]],
     wires: [['g.+', 's.1', 'rojo'], ['s.2', 'b1.1', 'rojo', G], ['b1.2', 'b2.1', 'amarillo', G], ['b2.2', 'b3.1', 'amarillo', G], ['b3.2', 'g.−', 'negro', G]],
     start: c => { c.part('b2').st.blown = true; c.part('b2').secret = true; },
     stages: [
@@ -195,7 +195,7 @@ export const LEVELS = [
   // ══════════ 2 · Walter ══════════
   {
     id: '2.1', ch: 2, who: 'walter', title: 'Fase, neutro y tierra', board: 'panel', colors: HV, hv: true, meter: 'v', mode: 'ac',
-    parts: [['red', 'red', -4.2, -1.8, 0, { sw: true, on: false }], ['s', 'interruptor', -0.2, -0.6, 0, { on: false }], ['l', 'lampara', 3.8, -1.6, 0, { w: 60, name: 'Lámpara del salón' }]],
+    parts: [['red', 'red', -4.8, -1.8, 0, { sw: true, on: false }], ['s', 'interruptor', -0.4, 0.6, 0, { on: false }], ['l', 'lampara', 3.6, -1.8, 0, { w: 60, name: 'Lámpara del salón' }]],
     stages: [
       { goal: 'Con el general cortado, monta la lámpara con su interruptor. Cables con su color. Luego da corriente y enciéndela',
         test: c => colorsOk(c) && c.part('red').on !== false && lit(c, 'l') && c.what({ s: { on: false } }, g => g.part('l').lum < 0.02 && Math.abs(g.v('l.L')) < 5),
@@ -213,7 +213,7 @@ export const LEVELS = [
   },
   {
     id: '2.2', ch: 2, who: 'walter', title: 'La escalera de Walter', board: 'panel', colors: HV, hv: true, meter: 'v', mode: 'ac',
-    parts: [['red', 'red', -5, -2.2, 0, { sw: true, on: false }], ['c1', 'conmutador', -2.4, 0.4, 0, { name: 'Conmutador de abajo' }], ['c2', 'conmutador', 1.6, 0.4, 2, { name: 'Conmutador de arriba' }], ['l', 'lampara', 4.4, -2, 0, { w: 60, name: 'Luz de la escalera' }]],
+    parts: [['red', 'red', -5.2, -2.2, 0, { sw: true, on: false }], ['c1', 'conmutador', -2, 0.8, 0, { name: 'Conmutador de abajo' }], ['c2', 'conmutadorb', 1.6, 0.8, 0, { name: 'Conmutador de arriba' }], ['l', 'lampara', 4.6, -2, 0, { w: 60, name: 'Luz de la escalera' }]],
     stages: [
       { goal: 'Que la luz cambie al pulsar CUALQUIERA de los dos, esté como esté el otro',
         test: c => { const f = (a, b) => c.what({ red: { on: true }, c1: { on: a }, c2: { on: b } }, g => ({ l: g.part('l').lum, v: Math.abs(g.v('l.L')) })); const [x, y, z, w] = [f(false, false), f(true, false), f(false, true), f(true, true)], on = q => q.l > 0.8, off = q => q.l < 0.02 && q.v < 60; return c.part('red').on !== false && ((on(x) && on(w) && off(y) && off(z)) || (off(x) && off(w) && on(y) && on(z))); },
@@ -226,8 +226,8 @@ export const LEVELS = [
   },
   {
     id: '2.3', ch: 2, who: 'walter', title: 'Demasiado en el mismo cable', board: 'panel', colors: HV, hv: true, mode: 'ac',
-    parts: [['red', 'red', -5, -2.4, 0, { sw: true }], ['q1', 'pia', -2, -2, 0, { a: 16, name: 'C2 Salón' }], ['q2', 'pia', 1.4, -2, 0, { a: 16, name: 'C5 Cocina' }],
-      ['e', 'aparato', -4.4, 2.8, 0, { w: 2500, name: 'Estufa', look: 'estufa' }], ['h', 'aparato', -1.5, 2.8, 0, { w: 2200, name: 'Hervidor', look: 'hervidor' }], ['pc', 'aparato', 1.4, 2.8, 0, { w: 500, name: 'Ordenador', look: 'pc' }], ['tv', 'aparato', 4.3, 2.8, 0, { w: 150, name: 'Tele', look: 'tele' }]],
+    parts: [['red', 'red', -5.4, -2.2, 0, { sw: true }], ['q1', 'pia', -2.2, -2, 0, { a: 16, name: 'C2 Salón' }], ['q2', 'pia', 2.2, -2, 0, { a: 16, name: 'C5 Cocina' }],
+      ['e', 'aparato', -4.8, 2.4, 0, { w: 2500, name: 'Estufa', look: 'estufa' }], ['h', 'aparato', 4.8, 2.4, 0, { w: 2200, name: 'Hervidor', look: 'hervidor' }], ['pc', 'aparato', -1.6, 2.4, 0, { w: 500, name: 'Ordenador', look: 'pc' }], ['tv', 'aparato', 1.6, 2.4, 0, { w: 150, name: 'Tele', look: 'tele' }]],
     wires: [['red.L', 'q1.L', 'marron'], ['red.N', 'q1.N', 'azul'], ['q1.L', 'q2.L', 'marron'], ['q1.N', 'q2.N', 'azul'], ...['e', 'h', 'pc', 'tv'].flatMap(a => [['q1.L2', a + '.L', 'marron', G], ['q1.N2', a + '.N', 'azul', G]])],
     stages: [
       { goal: 'Enciende todos los aparatos y mira qué pasa', test: c => tripped(c, 'q1'), hud: c => [['Salón', `${fmt(c.part('q1').i, 1)} de 16 A`], ['Cocina', `${fmt(c.part('q2').i, 1)} de 16 A`]],
@@ -245,7 +245,7 @@ export const LEVELS = [
   },
   {
     id: '2.4', ch: 2, who: 'walter', title: '«Le puse uno más grande»', board: 'panel', colors: HV, hv: true, mode: 'ac',
-    parts: [['red', 'red', -4.8, -2.2, 0, { sw: true }], ['q', 'pia', -2, -1.6, 0, { a: 25, name: 'PIA del horno', choices: { a: [10, 16, 20, 25, 32] } }], ['k', 'cable', 1.6, -0.6, 0, { mm: 1.5, name: 'Cable de la pared', choices: { mm: [1.5, 2.5, 4, 6] } }], ['h', 'aparato', 4.4, 2.2, 0, { w: 5000, name: 'Horno', look: 'horno' }]],
+    parts: [['red', 'red', -5, -2.2, 0, { sw: true }], ['q', 'pia', -2, -2, 0, { a: 25, name: 'PIA del horno', choices: { a: [10, 16, 20, 25, 32] } }], ['k', 'cable', 1.4, -0.4, 0, { mm: 1.5, name: 'Cable de la pared', choices: { mm: [1.5, 2.5, 4, 6] } }], ['h', 'aparato', 4.6, 2.2, 0, { w: 5000, name: 'Horno', look: 'horno' }]],
     wires: [['red.L', 'q.L', 'marron'], ['red.N', 'q.N', 'azul'], ['q.L2', 'k.L', 'marron'], ['q.N2', 'k.N', 'azul'], ['k.L2', 'h.L', 'marron'], ['k.N2', 'h.N', 'azul']],
     stages: [
       { goal: 'Enciende el horno en la maqueta y vigila la temperatura del cable', test: c => had(c, 'burn'), expect: 'burn', hud: c => [['Corriente', eng(c.part('k').i, 'A')], ['El cable aguanta', IZ[c.part('k').mm] + ' A'], ['Temperatura', fmt(c.part('k').st.temp ?? 25, 0) + ' °C']],
@@ -265,7 +265,7 @@ export const LEVELS = [
   },
   {
     id: '2.5', ch: 2, who: 'walter', title: 'Chispazo', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'ohm',
-    parts: [['red', 'red', -5, -2.4, 0, {}], ['q', 'pia', -2.4, -2, 0, { a: 10, on: false, name: 'C1 Luces' }], ['l1', 'lampara', -3.4, 1.2, 2, { w: 60, name: 'Luz del salón' }], ['l2', 'lampara', 0, 1.2, 2, { w: 60, name: 'Luz de la cocina' }], ['l3', 'lampara', 3.4, 1.2, 2, { w: 60, name: 'Luz del pasillo', short: true }]],
+    parts: [['red', 'red', -5.2, -2.2, 0, {}], ['q', 'pia', -2, -2, 0, { a: 10, on: false, name: 'C1 Luces' }], ['l1', 'lampara', -3.8, 1.6, 2, { w: 60, name: 'Luz del salón' }], ['l2', 'lampara', 0, 1.6, 2, { w: 60, name: 'Luz de la cocina' }], ['l3', 'lampara', 3.8, 1.6, 2, { w: 60, name: 'Luz del pasillo', short: true }]],
     wires: [['red.L', 'q.L', 'marron'], ['red.N', 'q.N', 'azul'], ...['l1', 'l2', 'l3'].flatMap(a => [['q.L2', a + '.L', 'marron', G], ['q.N2', a + '.N', 'azul', G]])],
     stages: [
       { goal: 'Sube el PIA de las luces', test: c => tripped(c, 'q'), hints: ['Pulsa el PIA «C1 Luces».'], sol: [['c', 'q'], ['wait', 0.3]],
@@ -283,7 +283,7 @@ export const LEVELS = [
   // ══════════ 3 · Julia ══════════
   {
     id: '3.1', ch: 3, who: 'julia', title: 'Vatios de pan', board: 'panel', colors: HV, hv: true, mode: 'ac',
-    parts: [['red', 'red', -5, -2.2, 0, {}], ['m', 'contador', -1.8, -1.8, 0, { kw: 3.45, name: 'Contador' }], ['h', 'aparato', -3.8, 2.6, 0, { w: 3000, hide: true, name: 'Horno de pan', look: 'horno' }], ['a', 'aparato', 0, 2.6, 0, { w: 900, name: 'Amasadora', look: 'amasadora' }], ['c', 'aparato', 3.8, 2.6, 0, { w: 1400, name: 'Cafetera', look: 'cafetera' }]],
+    parts: [['red', 'red', -5.2, -2.2, 0, {}], ['m', 'contador', -1.6, -2, 0, { kw: 3.45, name: 'Contador' }], ['h', 'aparato', -4, 2.4, 0, { w: 3000, hide: true, name: 'Horno de pan', look: 'horno' }], ['a', 'aparato', 0, 2.4, 0, { w: 900, name: 'Amasadora', look: 'amasadora' }], ['c', 'aparato', 4, 2.4, 0, { w: 1400, name: 'Cafetera', look: 'cafetera' }]],
     wires: [['red.L', 'm.L', 'marron'], ['red.N', 'm.N', 'azul'], ...['h', 'a', 'c'].flatMap(x => [['m.L2', x + '.L', 'marron'], ['m.N2', x + '.N', 'azul']])],
     stages: [
       { goal: 'Enciende el horno, mide su corriente con la pinza y calcula su potencia', ask: { q: 'Potencia = tensión × corriente. ¿Cuántos vatios pide el horno?', unit: 'W', value: 3000, tol: 0.05 },
@@ -321,7 +321,7 @@ export const LEVELS = [
   // ══════════ 4 · Farah ══════════
   {
     id: '4.1', ch: 4, who: 'farah', title: 'La lavadora que da calambre', board: 'panel', colors: HV, hv: true, mode: 'ac',
-    parts: [['red', 'red', -5, -2.2, 0, { sw: true }], ['q', 'pia', 0.6, -2, 0, { a: 20, on: false, name: 'C4 Lavadora' }], ['l', 'aparato', 1, 2, 0, { w: 2000, fault: 40, name: 'Lavadora', look: 'lavadora', lock: true }], ['p', 'paco', 4.6, 1.4, 0, {}]],
+    parts: [['red', 'red', -5.4, -2.2, 0, { sw: true }], ['q', 'pia', 1.6, -2, 0, { a: 20, on: false, name: 'C4 Lavadora' }], ['l', 'aparato', 1.8, 2.2, 0, { w: 2000, fault: 40, name: 'Lavadora', look: 'lavadora', lock: true }], ['p', 'paco', 4.8, 1.6, 0, {}]],
     wires: [['red.L', 'q.L', 'marron', G], ['red.N', 'q.N', 'azul', G], ['q.L2', 'l.L', 'marron'], ['q.N2', 'l.N', 'azul'], ['l.T', 'p.mano', 'gris', { touch: true }]],
     stages: [
       { goal: 'Sube el PIA y mira cuánta corriente atraviesa a Paco', test: c => c.part('p').i > 0.1, hold: 1, hud: c => [['Por Paco pasan', eng(c.part('p').i, 'A')], ['Peligro desde', '30 mA']],
@@ -346,8 +346,8 @@ export const LEVELS = [
   },
   {
     id: '4.2', ch: 4, who: 'farah', title: 'El portero que cuenta', board: 'panel', colors: HV, hv: true, mode: 'ac',
-    parts: [['red', 'red', -5.2, -2.4, 0, {}], ['id', 'diferencial', -3, -2, 0, { ma: 30, on: false, name: 'Diferencial de Farah' }], ['q1', 'pia', -0.4, -2, 0, { a: 16, name: 'Nevera' }], ['q2', 'pia', 2, -2, 0, { a: 16, name: 'Caldera' }], ['q3', 'pia', 4.4, -2, 0, { a: 16, name: 'Congelador' }],
-      ['a1', 'aparato', -1.6, 2.6, 0, { w: 200, on: true, fault: 70000, name: 'Nevera', look: 'nevera', lock: true }], ['a2', 'aparato', 1.6, 2.6, 0, { w: 150, on: true, fault: 60000, name: 'Caldera', look: 'caldera', lock: true }], ['a3', 'aparato', 4.8, 2.6, 0, { w: 180, on: true, fault: 2300, name: 'Congelador del garaje', look: 'nevera', lock: true }]],
+    parts: [['red', 'red', -5.6, -2.2, 0, {}], ['id', 'diferencial', -2.8, -2, 0, { ma: 30, on: false, name: 'Diferencial de Farah' }], ['q1', 'pia', 0, -2, 0, { a: 16, name: 'Nevera' }], ['q2', 'pia', 2.4, -2, 0, { a: 16, name: 'Caldera' }], ['q3', 'pia', 4.8, -2, 0, { a: 16, name: 'Congelador' }],
+      ['a1', 'aparato', -1.4, 2.2, 0, { w: 200, on: true, fault: 70000, name: 'Nevera', look: 'nevera', lock: true }], ['a2', 'aparato', 2, 2.2, 0, { w: 150, on: true, fault: 60000, name: 'Caldera', look: 'caldera', lock: true }], ['a3', 'aparato', 5.2, 2.2, 0, { w: 180, on: true, fault: 2300, name: 'Congelador del garaje', look: 'nevera', lock: true }]],
     wires: [['red.L', 'id.L', 'marron'], ['red.N', 'id.N', 'azul'], ['id.L2', 'q1.L', 'marron'], ['id.N2', 'q1.N', 'azul'], ['q1.L', 'q2.L', 'marron'], ['q1.N', 'q2.N', 'azul'], ['q2.L', 'q3.L', 'marron'], ['q2.N', 'q3.N', 'azul'], ...[1, 2, 3].flatMap(i => [[`q${i}.L2`, `a${i}.L`, 'marron'], [`q${i}.N2`, `a${i}.N`, 'azul']]), ['a1.T', 'a2.T', 'tierra'], ['a2.T', 'a3.T', 'tierra'], ['red.T', 'a1.T', 'tierra']],
     stages: [
       { goal: 'Encuentra el aparato con fuga y deja los otros dos funcionando', hold: 1.5, hud: c => [['Va', eng(c.part('id').i, 'A')], ['Vuelve', eng(c.part('id').back, 'A')], ['Falta', eng(c.part('id').leak, 'A')]],
@@ -355,7 +355,7 @@ export const LEVELS = [
         hints: ['Baja los tres PIA, sube el diferencial y ve subiendo de uno en uno.', 'Si al subir uno salta el diferencial, ese es el culpable. Déjalo bajado.'],
         sol: [['c', 'q3'], ['c', 'id'], ['wait', 2]],
         say: [['farah', 'El congelador del garaje. Le cae agua del canalón encima.'], ['amparo', 'Los otros también pierden 3 o 4 miliamperios. Es normal y no llega. El congelador, 100. A la calle, literalmente.'], ['amparo', 'Una última cosa, y quiero que no se te olvide nunca.']] },
-      { goal: 'Paco, sobre un taburete aislante, toca fase y neutro a la vez. Sube el PIA de la nevera', setup: c => { c.part('q1').st.on = false; c.addPart('p', 'paco', -4.8, 1.8, 0, { stool: true }); c.wire('a1.L', 'p.otra', 'gris', { fixed: true, touch: true }); c.wire('a1.N', 'p.mano', 'gris', { fixed: true, touch: true }); },
+      { goal: 'Paco, sobre un taburete aislante, toca fase y neutro a la vez. Sube el PIA de la nevera', setup: c => { c.part('q1').st.on = false; c.addPart('p', 'paco', -5, 1.4, 0, { stool: true }); c.wire('a1.L', 'p.otra', 'gris', { fixed: true, touch: true }); c.wire('a1.N', 'p.mano', 'gris', { fixed: true, touch: true }); },
         predict: { q: '¿Salvará el diferencial a Paco?', options: ['Sí: 230 mA son mucho más que 30', 'No: lo que entra por una mano sale por la otra y las cuentas cuadran'], good: 1 },
         test: c => c.part('p').i > 0.1 && c.part('id').st.on, hold: 1.2, hud: c => [['Por Paco pasan', eng(c.part('p').i, 'A')], ['El diferencial echa en falta', eng(c.part('id').leak, 'A')]],
         hints: ['Pulsa el PIA «Nevera».'], sol: [['c', 'q1'], ['wait', 1.5]],
@@ -366,7 +366,7 @@ export const LEVELS = [
   },
   {
     id: '4.3', ch: 4, who: 'farah', title: 'Cortar, comprobar, tocar', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'v',
-    parts: [['red', 'red', -4.8, -2, 0, {}], ['q', 'pia', -1.4, -1.8, 0, { a: 10, name: 'Farolas' }], ['k', 'candado', 0.4, -2, 0, { of: 'q' }], ['l', 'lampara', 3, 1.4, 2, { w: 40, name: 'Farola 4' }]],
+    parts: [['red', 'red', -5, -2.2, 0, {}], ['q', 'pia', -1.6, -2, 0, { a: 10, name: 'Farolas' }], ['k', 'candado', 0.4, -2, 0, { of: 'q' }], ['l', 'lampara', 3.4, 1.4, 2, { w: 40, name: 'Farola 4' }]],
     wires: [['red.L', 'q.L', 'marron'], ['red.N', 'q.N', 'azul'], ['q.L2', 'l.L', 'marron'], ['q.N2', 'l.N', 'azul'], ['red.T', 'l.T', 'tierra']],
     start: c => { c.part('l').st.blown = true; },
     stages: [
@@ -383,7 +383,7 @@ export const LEVELS = [
   // ══════════ 5 · Hertha ══════════
   {
     id: '5.1', ch: 5, who: 'hertha', title: 'La manivela', board: 'tapete', colors: DC, mode: 'wave', wave: { dt: 0.0005, speed: 0.04 }, tone: true,
-    parts: [['g', 'dinamo', -3.4, -1, 0, { k: 0.34, f: 0 }], ['b', 'bombilla', 0.6, -1.8, 0, { v: 12, w: 10 }], ['o', 'osciloscopio', 3.8, 0.4, 0, { len: 160, rng: 24, ms: 80 }]],
+    parts: [['g', 'dinamo', -3.6, -0.8, 0, { k: 0.34, f: 0 }], ['b', 'bombilla', 0.6, -1.8, 0, { v: 12, w: 10 }], ['o', 'osciloscopio', 3.8, 0.6, 0, { len: 160, rng: 24, ms: 80 }]],
     wires: [['o.señal', 'b.2', 'amarillo'], ['o.masa', 'b.1', 'negro']],
     stages: [
       { goal: 'Conecta el alternador a la bombilla y dale a la manivela', test: c => c.part('b').lum > 0.08, hud: c => [['Vueltas por segundo', String(c.part('g').f)]],
@@ -432,7 +432,7 @@ export const LEVELS = [
   // ══════════ 6 · Omar ══════════
   {
     id: '6.1', ch: 6, who: 'omar', title: 'Etapa 1: enderezar', board: 'placa', colors: DC, mode: 'wave', wave: WAVE50,
-    parts: [['g', 'alterna', -4.8, -1.4, 0, { vp: 17, f: 50, name: 'Alterna de prácticas' }], ['d1', 'diodo', -1.4, -2.4, 0, { name: 'D1' }], ['d2', 'diodo', -1.4, -1, 0, { name: 'D2' }], ['d3', 'diodo', -1.4, 0.6, 2, { name: 'D3' }], ['d4', 'diodo', -1.4, 2, 2, { name: 'D4' }], ['r', 'bobinado', 2.4, 2, 0, { r: 20, name: 'Carga', look: 'carga' }], ['o', 'osciloscopio', 3.4, -1.6, 0, { len: 300, rng: 20, ms: 60 }]],
+    parts: [['g', 'alterna', -5, -1.6, 0, { vp: 17, f: 50, name: 'Alterna de prácticas' }], ['d1', 'diodo', -1.2, -2.6, 0, { name: 'D1' }], ['d2', 'diodo', -1.2, -1.1, 0, { name: 'D2' }], ['d3', 'diodo', -1.2, 0.6, 2, { name: 'D3' }], ['d4', 'diodo', -1.2, 2.1, 2, { name: 'D4' }], ['r', 'bobinado', 3, 2.4, 0, { r: 20, name: 'Carga', look: 'carga' }], ['o', 'osciloscopio', 4, -1.6, 0, { len: 300, rng: 20, ms: 60 }]],
     wires: [['o.señal', 'r.1', 'amarillo'], ['o.masa', 'r.2', 'negro']],
     stages: [
       { goal: 'Alimenta la carga a través de un solo diodo y mira el osciloscopio', test: c => { const w = wf(c, 'o'); return w.min > -1 && w.max > 10 && w.mean > 2; }, hold: 0.8,
@@ -448,7 +448,7 @@ export const LEVELS = [
   },
   {
     id: '6.2', ch: 6, who: 'omar', title: 'Etapa 2: el embalse', board: 'placa', colors: DC, mode: 'wave', wave: WAVE50, meter: 'v',
-    parts: [['g', 'alterna', -4.8, -1, 0, { vp: 17, f: 50, sw: true, name: 'Alterna de prácticas' }], ['q', 'puente', -1.8, 0.8, 0, {}], ['c', 'condensador', 0.8, -1.4, 0, { uf: 100, choices: { uf: [100, 1000, 4700] } }], ['r', 'bobinado', 1.4, 2.4, 0, { r: 20, name: 'Carga', look: 'carga' }], ['o', 'osciloscopio', 4.2, -1.2, 0, { len: 300, rng: 20, ms: 60 }]],
+    parts: [['g', 'alterna', -5, -1, 0, { vp: 17, f: 50, sw: true, name: 'Alterna de prácticas' }], ['q', 'puente', -2.2, 0.8, 0, {}], ['c', 'condensador', 0.6, -1.4, 0, { uf: 100, choices: { uf: [100, 1000, 4700] } }], ['r', 'bobinado', 0.8, 2.8, 0, { r: 20, name: 'Carga', look: 'carga' }], ['o', 'osciloscopio', 4.2, -1.2, 0, { len: 300, rng: 20, ms: 60 }]],
     wires: [['g.A', 'q.~1', 'rojo'], ['g.B', 'q.~2', 'azul'], ['q.+', 'r.1', 'rojo', G], ['q.−', 'r.2', 'negro', G], ['o.señal', 'q.+', 'amarillo'], ['o.masa', 'q.−', 'negro']],
     stages: [
       { goal: 'Conecta el condensador a la salida del puente. Tiene + y −: respétalos', test: c => { const w = wf(c, 'o'); return c.same('c.+', 'q.+') && c.same('c.−', 'q.−') && w.pp < 14.6; }, hold: 1, hud: c => [['Sube y baja', eng(wf(c, 'o').pp, 'V')]],
@@ -487,7 +487,7 @@ export const LEVELS = [
   },
   {
     id: '6.4', ch: 6, who: 'omar', title: 'El conector de 24 pines', board: 'placa', colors: ['verde', 'negro', 'amarillo'], meter: 'v',
-    parts: [['f', 'atx', -1.4, -1.6, 0, { bad: true, name: 'Fuente de Omar' }], ['s', 'interruptor', -3.6, 2.4, 0, { on: false, name: 'Botón de encendido' }], ['r', 'bobinado', 3, 2.4, 0, { r: 1.5, name: 'El PC jugando', look: 'gpu' }]],
+    parts: [['f', 'atx', -1.2, -2.2, 0, { bad: true, name: 'Fuente de Omar' }], ['s', 'interruptor', 0.8, 0.6, 0, { on: false, name: 'Botón de encendido' }], ['r', 'bobinado', -0.4, 2.8, 0, { r: 1.5, name: 'El PC jugando', look: 'gpu' }]],
     wires: [['f.12V', 'r.1', 'amarillo'], ['f.GND', 'r.2', 'negro']],
     stages: [
       { goal: 'Con el PC apagado, encuentra la línea que ya tiene tensión (la negra, en GND)', test: c => c.meas.some(m => Math.abs(m.val) > 4.5 && [m.a, m.b].some(t => c.same(t, 'f.5VSB')) && [m.a, m.b].some(t => c.same(t, 'f.GND'))), hints: ['Punta negra en GND. Con la roja, ve probando las demás.', '«SB» viene de stand-by, en espera.'], sol: [['m', 'f.5VSB', 'f.GND'], ['wait', 0.6]],
@@ -538,9 +538,9 @@ export const LEVELS = [
   },
   {
     id: '7.2', ch: 7, who: 'amparo', title: 'La caza', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'ohm', wide: true,
-    parts: [['red', 'red', -5.8, -2.6, 0, { name: 'Acometida' }], ['id', 'diferencial', -3.8, -2.2, 0, { ma: 300, on: false, name: 'Diferencial de la plaza' }], ['q1', 'pia', -1.4, -2.2, 0, { a: 40, name: 'Casas' }], ['q2', 'pia', 1, -2.2, 0, { a: 16, name: 'Farolas' }], ['q3', 'pia', 3.4, -2.2, 0, { a: 16, name: 'Riego' }],
-      ['h', 'aparato', -5, 2.8, 0, { w: 3000, on: true, lock: true, name: 'Los edificios', look: 'casas' }], ['f', 'lampara', -2.4, 2.8, 2, { w: 100, name: 'Farolas' }],
-      ['c1', 'caja', 0, 1.6, 0, { name: 'Caja 1, seto' }], ['c2', 'caja', 2.2, 1.6, 0, { name: 'Caja 2, fuente' }], ['c3', 'caja', 4.4, 1.6, 0, { name: 'Caja 3, cartel', leak: 400 }], ['b', 'aparato', 6.2, -1.2, 2, { w: 400, on: true, lock: true, name: 'Bomba de riego', look: 'bomba' }]],
+    parts: [['red', 'red', -6.4, -2.6, 0, { name: 'Acometida' }], ['id', 'diferencial', -3.6, -2.4, 0, { ma: 300, on: false, name: 'Diferencial de la plaza' }], ['q1', 'pia', -0.8, -2.4, 0, { a: 40, name: 'Casas' }], ['q2', 'pia', 1.6, -2.4, 0, { a: 16, name: 'Farolas' }], ['q3', 'pia', 4, -2.4, 0, { a: 16, name: 'Riego' }],
+      ['h', 'aparato', -5, 2.4, 0, { w: 3000, on: true, lock: true, name: 'Los edificios', look: 'casas' }], ['f', 'lampara', -2, 2.4, 2, { w: 100, name: 'Farolas' }],
+      ['c1', 'caja', 0.4, 1.8, 0, { name: 'Caja 1, seto' }], ['c2', 'caja', 3, 1.8, 0, { name: 'Caja 2, fuente' }], ['c3', 'caja', 5.6, 1.8, 0, { name: 'Caja 3, cartel', leak: 400 }], ['b', 'aparato', 6.4, -1.6, 2, { w: 400, on: true, lock: true, name: 'Bomba de riego', look: 'bomba' }]],
     wires: [['red.L', 'id.L', 'marron'], ['red.N', 'id.N', 'azul'], ['id.L2', 'q1.L', 'marron'], ['id.N2', 'q1.N', 'azul'], ['q1.L', 'q2.L', 'marron'], ['q1.N', 'q2.N', 'azul'], ['q2.L', 'q3.L', 'marron'], ['q2.N', 'q3.N', 'azul'], ['q1.L2', 'h.L', 'marron'], ['q1.N2', 'h.N', 'azul'], ['q2.L2', 'f.L', 'marron'], ['q2.N2', 'f.N', 'azul'], ['q3.L2', 'c1.L', 'marron'], ['q3.N2', 'c1.N', 'azul'], ['c1.L2', 'c2.L', 'marron'], ['c1.N2', 'c2.N', 'azul'], ['c2.L2', 'c3.L', 'marron'], ['c2.N2', 'c3.N', 'azul'], ['c3.L2', 'b.L', 'marron'], ['c3.N2', 'b.N', 'azul'], ['red.T', 'h.T', 'tierra']],
     stages: [
       { goal: 'Devuelve la luz a los edificios y a las farolas, y deja aislado el ramal de la fuga', hold: 1.5, hud: c => [['Falta', eng(c.part('id').leak || 0, 'A')], ['Salta con', '300 mA']], test: c => c.part('id').st.on && c.part('h').run && lit(c, 'f') && !c.part('q3').st.on,
@@ -559,7 +559,7 @@ export const LEVELS = [
   },
   {
     id: '7.3', ch: 7, who: 'amparo', title: 'Que se vea desde lejos', board: 'panel', colors: HV, hv: true, mode: 'ac', meter: 'v', exam: true,
-    parts: [['red', 'red', -5, -2.2, 0, { sw: true, on: false, name: 'Acometida del cartel' }], ['id', 'diferencial', -2.4, -1.8, 0, { ma: 30, name: 'Diferencial' }], ['q', 'pia', 0, -1.8, 0, { a: 10, name: 'PIA del cartel' }], ['s', 'interruptor', 0.4, 1.8, 0, { on: false, name: 'Interruptor del cartel' }], ['l', 'lampara', 4.2, -0.6, 0, { w: 120, name: 'El cartel', look: 'cartel' }]],
+    parts: [['red', 'red', -5.2, -2.2, 0, { sw: true, on: false, name: 'Acometida del cartel' }], ['id', 'diferencial', -2.4, -2, 0, { ma: 30, name: 'Diferencial' }], ['q', 'pia', 0.2, -2, 0, { a: 10, name: 'PIA del cartel' }], ['s', 'interruptor', 0.4, 1.6, 0, { on: false, name: 'Interruptor del cartel' }], ['l', 'lampara', 4.4, -0.8, 0, { w: 120, name: 'El cartel', look: 'cartel' }]],
     stages: [
       { goal: 'Monta la instalación completa del cartel y enciéndelo', hold: 0.8,
         test: c => lit(c, 'l') && colorsOk(c) && c.same('l.T', 'red.T') && c.what(g => { g.part('id').st.on = false; }, g => g.part('l').lum < 0.02) && c.what(g => { g.part('q').st.on = false; }, g => g.part('l').lum < 0.02 && Math.abs(g.v('l.L')) < 5) && c.what({ s: { on: false } }, g => g.part('l').lum < 0.02 && Math.abs(g.v('l.L')) < 5),

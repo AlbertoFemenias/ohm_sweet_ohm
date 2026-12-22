@@ -1,5 +1,5 @@
 // Plano de Wattville: qué hay y dónde. Se apoya en el terreno; sin nada de dibujo.
-import { buildTerrain, ROADS, RAIL, nearestRoad, pad, ground, land, routeTo as route } from './terrain.js';
+import { buildTerrain, despeja, ROADS, RAIL, nearestRoad, pad, ground, land, routeTo as route } from './terrain.js';
 export { ROADS, RAIL } from './terrain.js';
 export const PLAZA = { x: 0, z: 20, r: 9.5 };
 
@@ -52,6 +52,7 @@ export const FUN = {
   barro: { name: 'Circuito El Barrizal', short: 'Barrizal', icon: '🏁', x: -81.5, z: 11.6 },
   bajada: { name: 'Descenso de la Radio', short: 'Descenso', icon: '🏁', x: 88.5, z: -45 },
   vuelta: { name: 'Vuelta al pueblo', short: 'Vuelta', icon: '🏁', x: 38, z: 7.6 },
+  barca: { name: 'La barca de vuelta', short: 'Barca', icon: '⛵', x: 72.4, z: 103.2, hide: true },
   faro: { name: 'El faro', short: 'Faro', icon: '🗼', x: 79.4, z: 109 },
   presa: { name: 'La presa', short: 'Presa', icon: '⚡', x: -53.2, z: -47.2 },
   molinos: { name: 'Los aerogeneradores', short: 'Molinos', icon: '⚡', x: -113.4, z: -31.8 },
@@ -76,6 +77,7 @@ export function layout() {
     const { r, p } = nearestRoad(b.near[0], b.near[1], b.road || 'mayor'), dx = b.near[0] - p.x, dz = b.near[1] - p.z, s = Math.sign(dx * p.tz - dz * p.tx) || 1, nx = p.tz * s, nz = -p.tx * s, off = r.w + r.side + (b.set ?? (b.kind === 'house' ? 5.4 : 0.35)); b.x = p.x + nx * off; b.z = p.z + nz * off; b.yaw = Math.atan2(-nx, -nz); b.y = p.y + (b.kind === 'house' || b.set ? 0.12 : 0.09); const hd = b.d / 2 + (b.kind === 'house' ? 2.6 : b.kind === 'gas' ? 5 : 0.5), sh = b.kind === 'house' ? 2 : b.kind === 'gas' ? 4.4 : 0; pad(b.x + nx * (b.d / 2 - sh), b.z + nz * (b.d / 2 - sh), b.yaw, b.w / 2 + (b.kind === 'house' ? 1.6 : 0.8), hd, b.y - 0.02, b.kind === 'house' || b.set ? 5 : 2.5);
   }
   pad(-86, 103, 0, 16, 9, land(-86, 103), 8); pad(PLAZA.x, PLAZA.z, 0, 8, 8, land(0, 12) * 0.5 + land(0, 28) * 0.5, 5); pad(-24, 67.8, 0, 9.4, 5.6, 2.5, 4); pad(-51.5, 11.8, 0, 2.6, 3.4, ground(-50, 6), 3); pad(-47, -41, 0, 4, 4, land(-47, -41), 5); pad(100.5, 26, 0, 7.5, 9.5, land(94, 25), 4); pad(-101, -44, 0, 6, 5, land(-99, -41), 5);
+  despeja();
   for (const o of [SPOTS, FUN]) for (const k in o) if (o[k].x !== undefined) o[k].y = ground(o[k].x, o[k].z);
 }
 const F = id => BUILDINGS.find(b => b.id === id) || SPOTS[id] || FUN[id];

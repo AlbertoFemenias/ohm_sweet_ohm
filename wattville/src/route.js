@@ -1,34 +1,38 @@
 // Trazado de cables como en un cuadro bien hecho: tramos rectos, cada uno por su carril y rodeando las piezas.
-// Búsqueda A* sobre una rejilla; cuesta girar, pasar por encima de una pieza y compartir carril.
+// Los cables que salen del mismo borne (y son del mismo color) comparten camino, como un peine de conexión. Los demás se separan
+// y cruzarse sale caro. Primero se tienden todos y luego se levantan y se vuelven a tender los que se cruzan.
 const S = 0.2, DX = [1, 0, -1, 0], DZ = [0, 1, 0, -1];
+const G = new Float32Array(200 * 200 * 4), F = new Int32Array(200 * 200 * 4);
 
-export class Router {
-  /** boxes: [{x, z, hw, hd}] zonas ocupadas; posts: [[x, z]] bornes que conviene no pisar. */
-  constructor(W, H, boxes, posts) {
-    this.nx = Math.round(W / S) + 1; this.nz = Math.round(H / S) + 1; this.x0 = -W / 2; this.z0 = -H / 2; const n = this.nx * this.nz;
-    this.cost = new Float32Array(n); this.use = [new Uint8Array(n), new Uint8Array(n)];
-    this.each((i, x, z) => {
-      let c = 0; for (const b of boxes) if (Math.abs(x - b.x) < b.hw && Math.abs(z - b.z) < b.hd) c += b.c || 14;
-      for (const [px, pz] of posts) if (Math.abs(x - px) < 0.25 && Math.abs(z - pz) < 0.25) c += 7;
-      const e = Math.min(x - this.x0, -this.x0 - x, z - this.z0, -this.z0 - z); if (e < 0.3) c += 6; this.cost[i] = c;
-    });
-  }
-  each(f) { for (let k = 0; k < this.nz; k++) for (let i = 0; i < this.nx; i++) f(k * this.nx + i, this.x0 + i * S, this.z0 + k * S); }
-  cell(x, z) { const c = (v, m) => Math.max(0, Math.min(m - 1, Math.round(v))); return [c((x - this.x0) / S, this.nx), c((z - this.z0) / S, this.nz)]; }
-  /** Devuelve las esquinas del recorrido [[x, z], …] entre a y b. */
-  route(a, b) {
-    const { nx, nz, cost, use } = this, [ax, az] = this.cell(...a), [bx, bz] = this.cell(...b), n = nx * nz, g = new Float32Array(n * 4).fill(1e9), from = new Int32Array(n * 4).fill(-1), heap = [], push = (f, s) => { let i = heap.length; heap.push([f, s]); while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= f) break; heap[i] = heap[p]; i = p; } heap[i] = [f, s]; };
-    const pop = () => { const top = heap[0], l = heap.pop(); if (heap.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= l[0]) break; heap[i] = heap[c]; i = c; } heap[i] = l; } return top; };
-    const h = (i, k) => Math.abs(i - bx) + Math.abs(k - bz); for (let d = 0; d < 4; d++) { const s = (az * nx + ax) * 4 + d; g[s] = 0; push(h(ax, az), s); }
-    let end = -1; while (heap.length) {
-      const [f, s] = pop(), d = s & 3, c = s >> 2, i = c % nx, k = (c - i) / nx; if (f > g[s] + h(i, k) + 1e-3) continue; if (i === bx && k === bz) { end = s; break; }
-      for (let e = 0; e < 4; e++) { if (((e + 2) & 3) === d && g[s] > 0) continue; const x = i + DX[e], z = k + DZ[e]; if (x < 0 || z < 0 || x >= nx || z >= nz) continue; const q = z * nx + x, o = e & 1, near = Math.abs(x - bx) + Math.abs(z - bz) < 2 || Math.abs(x - ax) + Math.abs(z - az) < 2; const side = o ? 1 : nx; const w = 1 + (near ? cost[q] * 0.25 : cost[q]) + use[o][q] * 9 + ((use[o][q - side] || 0) + (use[o][q + side] || 0)) * 0.25 + use[1 - o][q] * 0.7 + (e !== d && g[s] > 0 ? 2.4 : 0), t = g[s] + w, S2 = q * 4 + e; if (t < g[S2] - 1e-4) { g[S2] = t; from[S2] = s; push(t + h(x, z), S2); } }
+/** Agrupa los cables que son el mismo punto eléctrico y del mismo color. wires: [{ id, ta, tb, color }] */
+export function redes(wires) { const p = new Map(), r = t => { while (p.has(t) && p.get(t) !== t) t = p.get(t); return t; }; for (const w of wires) { if (!p.has(w.ta)) p.set(w.ta, w.ta); if (!p.has(w.tb)) p.set(w.tb, w.tb); p.set(r(w.ta), r(w.tb)); } const n = new Map(), id = k => { if (!n.has(k)) n.set(k, n.size + 1); return n.get(k); }; for (const w of wires) w.net = id(r(w.ta) + '|' + w.color); return wires; }
+
+/** Traza todos los cables a la vez. wires: [{ id, a: [x, z], b: [x, z], ta, tb, color }]. Devuelve { rutas: Map(id → esquinas), cruces }. */
+export function trazar({ W, H, boxes, posts, wires, vueltas = 3 }) {
+  redes(wires); const nx = Math.round(W / S) + 1, nz = Math.round(H / S) + 1, x0 = -W / 2, z0 = -H / 2, n = nx * nz, cost = new Float32Array(n), cl = (v, m) => Math.max(0, Math.min(m - 1, Math.round(v))), cell = ([x, z]) => cl((z - z0) / S, nz) * nx + cl((x - x0) / S, nx);
+  for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const x = x0 + i * S, z = z0 + k * S; let c = 0; for (const b of boxes) if (Math.abs(x - b.x) < b.hw && Math.abs(z - b.z) < b.hd) c += b.c || 26; for (const [px, pz] of posts) if (Math.abs(x - px) < 0.29 && Math.abs(z - pz) < 0.29) c += 12; const e = Math.min(x - x0, -x0 - x, z - z0, -z0 - z); if (e < 0.4) c += 8; cost[k * nx + i] = c; }
+  const path = new Map(), use = [new Int16Array(n), new Int16Array(n)], many = [new Uint8Array(n), new Uint8Array(n)];
+  const fill = skip => { use[0].fill(0); use[1].fill(0); many[0].fill(0); many[1].fill(0); for (const w of wires) { const P = path.get(w.id); if (!P || w === skip) continue; for (let j = 0; j < P.length; j++) { const c = P[j] >> 2, put = o => { if (use[o][c] && use[o][c] !== w.net) many[o][c] = 1; use[o][c] = w.net; }; put(P[Math.max(1, j)] & 1); if (j && j < P.length - 1) put(P[j + 1] & 1); } } };
+  const one = w => {
+    const A = cell(w.a), B = cell(w.b), bx = B % nx, bz = (B - bx) / nx, ax = A % nx, az = (A - ax) / nx, N = w.net; if (A === B) return [A * 4, A * 4]; G.fill(1e9, 0, n * 4); const heap = [], push = (f, s) => { let i = heap.length; heap.push([f, s]); while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= f) break; heap[i] = heap[p]; i = p; } heap[i] = [f, s]; }, pop = () => { const top = heap[0], l = heap.pop(); if (heap.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= l[0]) break; heap[i] = heap[c]; i = c; } heap[i] = l; } return top; }, h = (i, k) => (Math.abs(i - bx) + Math.abs(k - bz)) * 0.45;
+    for (let d = 0; d < 4; d++) { G[A * 4 + d] = 0; F[A * 4 + d] = -1; push(h(ax, az), A * 4 + d); } let end = -1;
+    while (heap.length) {
+      const [f, s] = pop(), d = s & 3, c = s >> 2, i = c % nx, k = (c - i) / nx, g = G[s]; if (f > g + h(i, k) + 1e-3) continue; if (c === B) { end = s; break; }
+      for (let e = 0; e < 4; e++) {
+        if (((e + 2) & 3) === d && g > 0) continue; const x = i + DX[e], z = k + DZ[e]; if (x < 0 || z < 0 || x >= nx || z >= nz) continue; const q = z * nx + x, o = e & 1, near = Math.abs(x - bx) + Math.abs(z - bz) < 2 || Math.abs(x - ax) + Math.abs(z - az) < 2, u = use[o][q], v = use[1 - o][q], side = o ? 1 : nx;
+        const mine = u === N && !many[o][q]; let t = mine ? 0.45 : 1 + (near ? cost[q] * 0.15 : cost[q]); if (u && u !== N) t += 60; if (v && v !== N) t += 14; if (many[o][q]) t += 60;
+        if (!mine) for (const y of [q - side, q + side]) { const r = use[o][y]; if (r) t += r === N ? 1.6 : 2.6; }
+        const turn = e !== d && g > 0; if (turn) { t += 2.2; const p = use[1 - (d & 1)][c]; if (p && p !== N) t += 60; if (use[d & 1][c] && use[d & 1][c] !== N) t += 60; } const T = g + t, S2 = q * 4 + e; if (T < G[S2] - 1e-4) { G[S2] = T; F[S2] = s; push(T + h(x, z), S2); }
+      }
     }
-    if (end < 0) return [a, b]; const path = []; for (let s = end; s >= 0; s = from[s]) path.push(s); path.reverse();
-    for (let j = 0; j < path.length; j++) { const c = path[j] >> 2, o = path[Math.max(1, j)] & 1; use[o][c] = Math.min(6, use[o][c] + 1); if (j && j < path.length - 1 && (path[j] & 1) !== (path[j + 1] & 1)) use[1 - o][c] = Math.min(6, use[1 - o][c] + 1); }
-    const P = path.map(s => { const c = s >> 2, i = c % nx; return [this.x0 + i * S, this.z0 + (c - i) / nx * S]; }), C = [P[0]]; for (let j = 1; j < P.length - 1; j++) if ((P[j][0] === P[j - 1][0]) !== (P[j][0] === P[j + 1][0])) C.push(P[j]); C.push(P[P.length - 1]);
-    return fit(C, a, b);
-  }
+    const P = []; for (let s = end; s >= 0; s = F[s]) P.push(s); return P.reverse();
+  };
+  const cr = () => { fill(); const own = new Map(); let c = 0; for (const w of wires) { let k = 0; const seen = new Set(); for (const s of path.get(w.id) || []) { const q = s >> 2; if (seen.has(q)) continue; seen.add(q); const a = use[0][q], b = use[1][q]; if (a && b && a !== b) k++; if (many[0][q] || many[1][q]) k += 2; } own.set(w, k); c += k; } return [c, own]; };
+  const len = w => Math.abs(w.a[0] - w.b[0]) + Math.abs(w.a[1] - w.b[1]), sorts = [(a, b) => len(a) - len(b), (a, b) => a.net - b.net || len(a) - len(b), (a, b) => len(b) - len(a)]; let best = null;
+  for (const so of wires.length < 3 ? sorts.slice(0, 1) : sorts) { path.clear(); for (const w of [...wires].sort(so)) { fill(w); path.set(w.id, one(w)); } for (let v = 0; v < vueltas; v++) { const [c, own] = cr(); if (!c && v) break; for (const w of [...wires].sort((a, b) => own.get(b) - own.get(a))) { fill(w); path.set(w.id, one(w)); } } const L = [...path.values()].reduce((s, p) => s + p.length, 0), [c] = cr(), K = c * 30 + L; if (!best || K < best.K) best = { K, L, c, path: new Map(path) }; if (!c) break; }
+  const rutas = new Map(); for (const w of wires) { const P = (best.path.get(w.id) || []).map(s => { const c = s >> 2, i = c % nx; return [x0 + i * S, z0 + (c - i) / nx * S]; }); if (P.length < 2) { rutas.set(w.id, [w.a, w.b]); continue; } const C = [P[0]]; for (let j = 1; j < P.length - 1; j++) if ((P[j][0] === P[j - 1][0]) !== (P[j][0] === P[j + 1][0])) C.push(P[j]); C.push(P[P.length - 1]); rutas.set(w.id, fit(C, w.a, w.b)); }
+  // cruces entre cables distintos, contando una vez los que van por el mismo sitio
+  const X = new Set(); { path.clear(); for (const [k, v] of best.path) path.set(k, v); fill(); for (let q = 0; q < n; q++) if ((use[0][q] && use[1][q] && use[0][q] !== use[1][q]) || many[0][q] || many[1][q]) X.add(q); } return { rutas, cruces: X.size, largo: best.L };
 }
 /** Ajusta los extremos a los bornes exactos sin perder los ángulos rectos. */
 function fit(C, a, b) {

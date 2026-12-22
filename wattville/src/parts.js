@@ -73,7 +73,7 @@ export const DEFS = {
     info: p => `Alternador a ${p.f} vueltas por segundo`,
   },
   red: {
-    name: 'Red de 230 V', size: [2, 1.8], terms: { L: [-0.6, 1.1], N: [0, 1.1], T: [0.6, 1.1] },
+    name: 'Red de 230 V', size: [2, 1.8], terms: { N: [1.15, -0.55], L: [1.15, 0], T: [1.15, 0.55] },
     // El neutro está puesto a tierra en el transformador; la tierra de la casa llega por su pica.
     stamp(N, p, n) {
       if (p.on !== false) N.V(n('L'), n('N'), 230, 0.15); else N.G(n('L'), n('N'), 1e-7);
@@ -83,7 +83,7 @@ export const DEFS = {
     info: p => p.sw ? (p.on === false ? 'Interruptor general: corriente cortada' : 'Interruptor general: HAY corriente') : 'Llegada de la calle: 230 V',
   },
   central: {
-    name: 'Central', size: [2.4, 1.8], terms: { A: [-0.5, 1.1], B: [0.5, 1.1] },
+    name: 'Central', size: [2.4, 1.8], terms: { B: [-0.5, 1.1], A: [0.5, 1.1] },
     stamp(N, p, n) { N.V(n('A'), n('B'), p.v, 0.05); },
     post(p, v) { p.i = (p.v - (v('A') - v('B'))) / 0.05; p.w = p.i * p.v; },
     info: p => `Central: ${fmt(p.v, 0)} V`,
@@ -121,7 +121,7 @@ export const DEFS = {
     info: p => p.hide ? 'Resistencia sin marcar' : `Resistencia de ${eng(p.r, 'Ω')}`,
   },
   aparato: {
-    name: 'Aparato', size: [2, 1.8], terms: { L: [-0.55, -1.1], N: [0, -1.1], T: [0.55, -1.1] },
+    name: 'Aparato', size: [2, 1.8], terms: { T: [-1.15, 0.1], L: [-0.4, -1.1], N: [0.4, -1.1] },
     stamp(N, p, n) {
       if (p.on) N.G(n('L'), n('N'), p.w / (230 * 230));
       else N.G(n('L'), n('N'), 1e-12);
@@ -133,7 +133,7 @@ export const DEFS = {
     info: p => `${p.name}${p.hide ? '' : ` · ${eng(p.w, 'W')}`} · ${p.on ? 'encendido' : 'apagado'}`,
   },
   lampara: {
-    name: 'Lámpara', size: [1.6, 1.6], terms: { L: [-0.55, 1], N: [0, 1], T: [0.55, 1] },
+    name: 'Lámpara', size: [1.6, 1.6], terms: { N: [-0.55, 1], L: [0, 1], T: [0.55, 1] },
     stamp(N, p, n) {
       if (p.short) N.G(n('L'), n('N'), 1 / 0.3); else if (!p.st.blown) N.G(n('L'), n('N'), p.w / 52900);
       if (p.fault) N.G(n('L'), n('T'), 1 / p.fault);
@@ -189,7 +189,7 @@ export const DEFS = {
     opts: ['mat'], info: p => `Hueco de prueba: ${MATS[p.mat].name}`,
   },
   pueblo: {
-    name: 'Pueblo', size: [2.4, 1.8], terms: { A: [-0.5, -1.1], B: [0.5, -1.1] },
+    name: 'Pueblo', size: [2.4, 1.8], terms: { B: [-0.5, -1.1], A: [0.5, -1.1] },
     stamp(N, p, n) { N.G(n('A'), n('B'), 1 / p.r); },
     post(p, v) { p.u = v('A') - v('B'); p.i = p.u / p.r; p.lum = clamp(Math.pow(p.u / 230, 2), 0, 1.6); },
     info: p => `Pueblo · le llegan ${eng(p.u || 0, 'V')}`,
@@ -231,7 +231,7 @@ export const DEFS = {
     info: p => `Diferencial de ${p.ma} mA · ${p.st.on ? `va ${eng(p.i || 0, 'A')}, vuelve ${eng(p.back || 0, 'A')}` : p.st.trip ? 'HA SALTADO: fuga a tierra' : 'bajado'}`,
   },
   cable: {
-    name: 'Tramo de cable', size: [3.6, 0.9], terms: { L: [-1.8, -0.2], N: [-1.8, 0.2], L2: [1.8, -0.2], N2: [1.8, 0.2] },
+    name: 'Tramo de cable', size: [3.6, 0.9], terms: { N: [-1.8, -0.2], L: [-1.8, 0.2], N2: [1.8, -0.2], L2: [1.8, 0.2] },
     stamp(N, p, n) { const g = p.st.burn ? 1e-12 : p.mm / 0.45; N.G(n('L'), n('L2'), g); N.G(n('N'), n('N2'), g); },
     post(p, v, B, E) {
       p.i = p.st.burn ? 0 : (v('L') - v('L2')) * p.mm / 0.45;
@@ -380,3 +380,5 @@ export const DEFS = {
     info: p => `${p.name} · ${p.st.fixed ? 'reparada, seca y sellada' : p.st.open ? 'puente ABIERTO: lo de después queda separado' : 'puente cerrado'}`,
   },
 };
+/** Conmutador visto en el espejo, con la C a la derecha: así dos conmutadores enfrentados se cablean sin cruzarse. */
+DEFS.conmutadorb = { ...DEFS.conmutador, terms: { C: [0.85, 0], 1: [-0.85, -0.45], 2: [-0.85, 0.45] } };

@@ -186,6 +186,7 @@ export const BUILD = {
   },
   placa: () => { const g = group(box(2.5, 0.06, 1.6, M.alu, 0, 0.3, 0, 0.02)); for (let i = 0; i < 6; i++) for (let k = 0; k < 4; k++) g.add(box(0.37, 0.02, 0.35, mat('#16306b', 0.2, 0.4), -0.98 + i * 0.39, 0.36, -0.55 + k * 0.37, 0)); g.rotation.x = 0.15; return g; },
 };
+BUILD.conmutadorb = p => { const g = BUILD.conmutador(p), m = group(g); g.scale.x = -1; m.tick = g.tick; return m; };
 
 function breaker(p, w, lm, txt, test) {
   const lv = lever(lm, w * 0.42); lv.position.y = 1.0; const e = glow('#ff3b30', 0), okm = glow('#3fd17a', 0);
