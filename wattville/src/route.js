@@ -20,7 +20,7 @@ export function trazar({ W, H, boxes, posts, wires, vueltas = 3 }) {
       const [f, s] = pop(), d = s & 3, c = s >> 2, i = c % nx, k = (c - i) / nx, g = G[s]; if (f > g + h(i, k) + 1e-3) continue; if (c === B) { end = s; break; }
       for (let e = 0; e < 4; e++) {
         if (((e + 2) & 3) === d && g > 0) continue; const x = i + DX[e], z = k + DZ[e]; if (x < 0 || z < 0 || x >= nx || z >= nz) continue; const q = z * nx + x, o = e & 1, near = Math.abs(x - bx) + Math.abs(z - bz) < 2 || Math.abs(x - ax) + Math.abs(z - az) < 2, u = use[o][q], v = use[1 - o][q], side = o ? 1 : nx;
-        const mine = u === N && !many[o][q]; let t = mine ? 0.45 : 1 + (near ? cost[q] * 0.15 : cost[q]); if (u && u !== N) t += 60; if (v && v !== N) t += 14; if (many[o][q]) t += 60;
+        const mine = u === N && !many[o][q]; let t = mine ? 0.45 : 1 + (near ? cost[q] * 0.15 : cost[q]); if (u && u !== N) t += 60; if (v && v !== N) t += 8; if (many[o][q]) t += 60;
         if (!mine) for (const y of [q - side, q + side]) { const r = use[o][y]; if (r) t += r === N ? 1.6 : 2.6; }
         const turn = e !== d && g > 0; if (turn) { t += 2.2; const p = use[1 - (d & 1)][c]; if (p && p !== N) t += 60; if (use[d & 1][c] && use[d & 1][c] !== N) t += 60; } const T = g + t, S2 = q * 4 + e; if (T < G[S2] - 1e-4) { G[S2] = T; F[S2] = s; push(T + h(x, z), S2); }
       }

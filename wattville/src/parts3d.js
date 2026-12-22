@@ -100,6 +100,7 @@ export const BUILD = {
   },
   bobinado(p) {
     if (p.look === 'gpu') { const fans = [-0.5, 0.5].map(x => { const f = group([0, 1, 2, 3, 4, 5, 6].map(i => { const b = box(0.09, 0.03, 0.32, M.grey, 0, 0, 0.16, 0.01); const h = group(b); h.rotation.y = i * Math.PI * 2 / 7; return h; })); f.position.set(x, 0.46, 0); return f; }), e = glow('#35e0a1', 0); const g = group(box(2, 0.38, 1.05, M.black, 0, 0, 0, 0.08), fans, [-0.5, 0.5].map(x => torus(0.4, 0.025, e, x, 0.42, 0)), box(1.9, 0.03, 0.04, e, 0, 0.36, 0.5, 0)); let w = 0; g.tick = (p, t, dt) => { w = lerp(w, p.run ? 1 : p.u > 2 ? 0.25 : 0, 0.05); for (const f of fans) f.rotation.y += w * dt * 16; e.emissiveIntensity = w * 2.5; }; return g; }
+    if (p.look === 'robot') { const e = glow('#7fe8ff', 0), tin = mat('#b9c6cf', 0.38, 0.55), a = [-1, 1].map(s => { const o = group(cyl(0.13, 0.13, 0.08, M.orange, 0, 0, 0, 20, 'x')); o.position.set(s * 0.46, 1.02, 0); return o; }), h = group(box(0.84, 0.62, 0.62, tin, 0, 0.72, 0, 0.1), box(0.62, 0.3, 0.03, M.black, 0, 0.93, 0.31, 0.04), sphere(0.075, e, -0.16, 1.08, 0.33), sphere(0.075, e, 0.16, 1.08, 0.33), box(0.3, 0.035, 0.03, e, 0, 0.82, 0.33, 0.01), cyl(0.02, 0.02, 0.24, M.steel, 0, 1.34, 0, 10), sphere(0.07, M.red, 0, 1.6, 0), a); const g = group(cyl(0.5, 0.55, 0.12, M.dark), box(0.62, 0.5, 0.46, tin, 0, 0.12, 0, 0.07), [-0.14, 0, 0.14].map((x, i) => cyl(0.045, 0.045, 0.03, [M.red, M.yellow, M.green][i], x, 0.38, 0.23, 14, 'z')), h); g.tick = (p, t) => { const k = p.run ? 1 : 0; e.emissiveIntensity = k * (t % 3.2 < 0.12 ? 0.3 : 3.2); a[0].rotation.x = k * Math.sin(t * 5) * 0.5; a[1].rotation.x = -a[0].rotation.x; h.rotation.y = k * Math.sin(t * 1.3) * 0.22; }; return g; }
     if (p.look === 'camara') { const e = glow('#ff2a2a', 0); const g = group(cyl(0.5, 0.55, 0.12, M.dark), cyl(0.05, 0.05, 0.6, M.steel, 0, 0.1), box(0.6, 0.42, 0.9, M.white, 0, 0.62, 0), cyl(0.17, 0.17, 0.12, M.black, 0, 0.84, 0.5, 24, 'z'), sphere(0.04, e, 0.2, 1, 0.46)); g.tick = (p, t) => { e.emissiveIntensity = p.run && t % 1 < 0.6 ? 5 : 0; }; return g; }
     const e = mat('#e8e2d4', 0.5); e.emissive = new THREE.Color('#ff5a1a'); e.emissiveIntensity = 0; const g = group(box(1.7, 0.42, 0.7, e, 0, 0.1, 0, 0.05), cyl(0.04, 0.04, 1.9, M.steel, 0, 0.3, 0, 10, 'x')); g.tick = p => { e.emissiveIntensity = clamp((p.w1 || 0) / 30) * 0.5; }; return g;
   },
@@ -218,7 +219,10 @@ export function smokeFx(n = 14) {
 }
 
 /** Texto corto que se imprime junto a cada componente. */
-export function tag(p) {
+export const tag = p => corto(rotulo(p));
+/** 5,00 kW → 5 kW · 1,50 → 1,5: en una etiqueta, los ceros de más solo estorban. */
+const corto = s => s && s.replace(/,(\d*?)0+(?!\d)/g, (_, d) => d ? ',' + d : '');
+function rotulo(p) {
   switch (p.type) {
     case 'pila': return p.hide ? p.name : `${fmt(Math.abs(p.v), 1)} V`;
     case 'bateria': return p.name !== 'Batería' ? p.name : p.ah ? `${p.ah} Ah` : 'Batería';

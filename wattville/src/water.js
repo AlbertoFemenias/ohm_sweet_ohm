@@ -1,4 +1,5 @@
 // Agua: el lago refleja de verdad lo que tiene encima; el río y la cascada comparten la misma óptica.
+import { cerrado } from './hueco.js';
 import * as THREE from 'three';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { LAKE, RIVER, RES, land, resD } from './terrain.js';
@@ -37,7 +38,7 @@ export function waters(W, strip) {
   const u = W.wu = { t: { value: 0 }, n: { value: 1 }, fn: { value: 40 }, ff: { value: 200 }, fc: { value: W.scene.fog.color }, sd: { value: new THREE.Vector3(-0.55, 0.42, 0.45).normalize() } };
   const L = W.lake = new Reflector(new THREE.PlaneGeometry(w, d), { textureWidth: 1024, textureHeight: 576, clipBias: 0.02, multisample: 0, shader: { name: 'Lago', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, dm: { value: null }, rk: { value: 1 }, ds: { value: new THREE.Vector2(1 / w, 1 / d) }, ...Object.fromEntries(Object.keys(u).map(k => [k, { value: null }])) }, vertexShader: V, fragmentShader: LAKEF } }); const mu = L.material.uniforms; for (const k in u) mu[k] = u[k]; mu.dm.value = dm; L.material.transparent = true; L.material.depthWrite = false; L.rotation.x = -Math.PI / 2; L.position.set(x0 + w / 2, 0, z0 + d / 2); L.userData.live = true; L.renderOrder = 1; W.scene.add(L);
   // el reflejo se rehace cada dos fotogramas y sin hierba ni adornos menudos
-  const refl = L.onBeforeRender; let f = 0; L.reflect = true; L.onBeforeRender = (r, s, c) => { mu.rk.value = L.reflect ? 1 : 0; if (L.reflect && (f++ % 2 === 0 || window.__hold)) refl.call(L, r, s, c); };
+  const refl = L.onBeforeRender; let f = 0; L.reflect = true; L.onBeforeRender = (r, s, c) => { mu.rk.value = L.reflect ? 1 : 0; if (L.reflect && (f++ % 2 === 0 || window.__hold)) cerrado(() => refl.call(L, r, s, c)); };
   // embalse: la misma agua, sin el reflejo del pueblo
   { const rw = 52, rd = 44, rx = RES.x - rw / 2, rz = RES.z - rd / 2, m = new THREE.ShaderMaterial({ uniforms: { ...u, dm: { value: hondo(rx, rz, rw, rd, RES.y, (x, z) => resD(x, z) > 1.04 || z > -65.6) }, tDiffuse: { value: null }, rk: { value: 0 }, ds: { value: new THREE.Vector2(1 / rw, 1 / rd) } }, vertexShader: V.replace('rp=textureMatrix*vec4(position,1.);', 'rp=vec4(0.);').replace('uniform mat4 textureMatrix;', ''), fragmentShader: LAKEF, transparent: true, depthWrite: false }), o = new THREE.Mesh(new THREE.PlaneGeometry(rw, rd), m); o.rotation.x = -Math.PI / 2; o.position.set(RES.x, RES.y, RES.z); o.renderOrder = 1; W.scene.add(o); }
   const rm = new THREE.ShaderMaterial({ uniforms: { ...u, en: { value: RIVER.S.findIndex(p => p.y < 0.2) + 4 } }, vertexShader: V.replace('rp=textureMatrix*vec4(position,1.);', 'rp=vec4(0.);').replace('uniform mat4 textureMatrix;', ''), fragmentShader: RIVF, transparent: true, depthWrite: false }); strip(W, RIVER.S.slice(9, -8), -5.2, 5.2, 0.03, rm, { live: true });

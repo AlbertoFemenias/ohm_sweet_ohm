@@ -7,9 +7,13 @@ import { COLORS, split } from './bench.js';
 import { trazar, shape3d } from './route.js';
 import { clamp, lerp } from './util.js';
 
+const BORNE = mat('#d9a441', 0.62, 0.7); // mate: con brillo de espejo, el foco encendía un borne al azar y parecía una pista
 const V3 = THREE.Vector3, UP = new V3(0, 1, 0);
 const TERM_TXT = { L2: 'L', N2: 'N', '~1': '~', '~2': '~' };
 const NO_LABEL = new Set(['bombilla', 'resistencia', 'interruptor', 'objeto', 'muestra', 'bobinado', 'bobina', 'regleta', 'pwm', 'piezapc']);
+
+/** Lo que hay que apartar la etiqueta de atrás para que la pieza, que es alta, no la tape. */
+const ALTO = { red: 0.75, central: 1.5, lampara: 1.15, condensador: 1.05, alterna: 0.95 };
 
 /** Curva que pasa por una lista de puntos, recorrida a velocidad constante. */
 class Poly extends THREE.Curve {
@@ -73,18 +77,18 @@ export class BenchView {
     for (const [id, v] of this.wv) if (!B.wires.some(w => w.id === id)) { ch = true; this.root.remove(v.g); v.mesh.geometry.dispose(); v.mesh.material.dispose(); this.wv.delete(id); }
     if (ch) this.tidy();
   }
-  place1(v) { v.g.position.set(v.p.x, 0, v.p.z); v.tag.position.copy(v.g.position).add(v.tagOff); this.sig = ''; }
+  place1(v) { v.g.position.set(v.p.x, 0, v.p.z); this.rotulo(v); this.sig = ''; }
   addPart(p) {
     const D = DEFS[p.type], g = new THREE.Group(), body = BUILD[p.type](p); g.add(body); g.position.set(p.x, 0, p.z); g.rotation.y = -p.rot * Math.PI / 2;
     const v = { p, g, body, terms: {}, pop: 0 };
     const [w, d] = D.size; v.hit = new THREE.Mesh(new THREE.BoxGeometry(w, 1.5, d), new THREE.MeshBasicMaterial({ visible: false })); v.hit.position.y = 0.75; v.hit.userData.part = p.id; g.add(v.hit);
     for (const [k, [x, z]] of Object.entries(D.terms)) {
       const col = k === '+' || k === 'L' || k === 'L2' ? '#d8433b' : k === '−' || k === 'N' || k === 'N2' || k === 'GND' ? '#2f6fbf' : k === 'T' ? '#6fb53a' : '#d9a441';
-      const ring = torus(0.155, 0.045, mat(col, 0.4), x, 0.05, z), post = cyl(0.1, 0.12, 0.16, M.brass, x, 0, z, 18); g.add(ring, post); v.terms[k] = { ring, x, z };
+      const ring = torus(0.155, 0.045, mat(col, 0.4), x, 0.05, z), post = cyl(0.1, 0.12, 0.16, BORNE, x, 0, z, 18); g.add(ring, post); v.terms[k] = { ring, x, z };
       if (!NO_LABEL.has(p.type)) { const n = Math.hypot(x, z) || 1, txt = TERM_TXT[k] || k, long = txt.length > 2 || p.type === 'atx'; const l = label(txt, { size: long ? 0.19 : 0.27, w: long ? 0.8 : 0.5, weight: 700, color: '#fff4dc' }); const vert = Math.abs(z) > Math.abs(x) * 0.6 || (D.terms.T && Math.abs(z) > 0.8); const o = 0.33; l.position.set(x + (vert ? 0 : Math.sign(x) * o), 0.012, z + (vert ? Math.sign(z) * o : 0)); if (!vert || p.rot) l.rotation.set(-Math.PI / 2, 0, p.rot * Math.PI / 2); g.add(l); }
     }
     const t = tag(p); v.tag = label(t, { size: 0.3, w: 3.6, bg: 'rgba(16,20,28,.78)', color: '#ffe9c4' });
-    const hasFront = Object.values(D.terms).some(([, z]) => (p.rot === 2 ? -z : z) > 0.6), side = p.rot % 2 ? w / 2 + 0.1 : d / 2; v.tag.position.set(p.x, 0.014, p.z + (hasFront ? side + 0.85 : side + 0.3)); if (D.terms.L2) v.tag.position.z = Math.max(-4.22, p.z - 2.2); if (hasFront && !D.terms.L2 && p.z < -0.5) v.tag.position.z = p.z - d / 2 - (p.type === 'red' || p.type === 'central' ? 0.75 : 0.3); if (p.type === 'caja') { v.tag.position.set(p.x, 0.62, p.z); v.tag.scale.setScalar(0.8); } v.tag.visible = !!t; this.root.add(v.tag); v.tagOff = v.tag.position.clone().sub(g.position);
+    const hasFront = Object.values(D.terms).some(([, z]) => (p.rot === 2 ? -z : z) > 0.6), side = p.rot % 2 ? w / 2 + 0.1 : d / 2; v.tag.position.set(p.x, 0.014, p.z + (hasFront ? side + 0.85 : side + 0.3)); if (D.terms.L2) v.tag.position.z = Math.max(-4.22, p.z - 2.2); if (hasFront && !D.terms.L2 && p.z < -0.5) v.tag.position.z = p.z - d / 2 - (ALTO[p.type] ?? 0.3); else if (p.type === 'candado' || p.type === 'pueblo') v.tag.position.z += 0.55; if (p.type === 'caja') { v.tag.position.set(p.x, 0.62, p.z); v.tag.scale.setScalar(0.8); } v.tag.visible = !!t; this.root.add(v.tag); v.tagOff = v.tag.position.clone().sub(g.position); this.rotulo(v);
     if (body.lamp) v.lamp = body.lamp;
     v.smoke = null; this.root.add(g); this.pv.set(p.id, v); g.scale.setScalar(0.01); return v;
   }
@@ -102,6 +106,14 @@ export class BenchView {
   plano() {
     const boxes = [], posts = []; for (const [id, v] of this.pv) { const [w, d] = DEFS[v.p.type].size, q = v.p.rot % 2; boxes.push({ x: v.p.x, z: v.p.z, hw: (q ? d : w) / 2 + 0.05, hd: (q ? w : d) / 2 + 0.05 }); for (const k in v.terms) { const t = this.tpos(id + '.' + k); posts.push([t.x, t.z]); } if (v.tag.visible && v.p.type !== 'caja') boxes.push({ x: v.tag.position.x, z: v.tag.position.z, hw: 0.3 + v.tag.text.length * 0.065, hd: 0.3, c: 16 }); }
     const wires = [...this.wv.values()].filter(v => !v.w.touch).map(v => { const a = this.tpos(v.w.a), b = this.tpos(v.w.b); return { id: v.w.id, a: [a.x, a.z], b: [b.x, b.z], ta: v.w.a, tb: v.w.b, color: v.w.color }; }); return { W: this.W, H: this.H, boxes, posts, wires };
+  }
+  /** La etiqueta acompaña a la pieza sin salirse del tablero. */
+  rotulo(v) { const t = v.tag.position.copy(v.g.position).add(v.tagOff), h = this.H / 2 - 0.28; t.z = clamp(t.z, -h, h); }
+  /** Sitio libre más cercano: al soltar una pieza encima de otra, se aparta sola. */
+  libre(v) {
+    const caja = (p, x, z) => { const T = Object.values(DEFS[p.type].terms), [w, d] = DEFS[p.type].size; let a = -w / 2, b = w / 2, c = -d / 2, e = d / 2; for (const [i, k] of T) { a = Math.min(a, i - 0.16); b = Math.max(b, i + 0.16); c = Math.min(c, k - 0.16); e = Math.max(e, k + 0.16); } for (let r = 0; r < p.rot; r++) [a, b, c, e] = [-e, -c, a, b]; return [x + a, x + b, z + c, z + e]; };
+    const O = [...this.pv.values()].filter(o => o !== v).map(o => caja(o.p, o.p.x, o.p.z)), X = this.W / 2 - 0.9, Z = this.H / 2 - 0.8, choca = (x, z) => { const [a, b, c, e] = caja(v.p, x, z); return O.some(q => a < q[1] + 0.12 && b > q[0] - 0.12 && c < q[3] + 0.6 && e > q[2] - 0.6); };
+    const { x, z } = v.p; if (!choca(x, z)) return; let best = null, bd = 1e9; for (let i = -Math.floor(X * 5); i <= X * 5; i++) for (let k = -Math.floor(Z * 5); k <= Z * 5; k++) { const d = Math.hypot(i / 5 - x, k / 5 - z); if (d < bd && !choca(i / 5, k / 5)) { bd = d; best = [i / 5, k / 5]; } } if (best) this.move(v, ...best);
   }
   cruces() { return this.plan?.cruces ?? 0; }
   /** Vuelve a trazar todos los cables. */
@@ -176,11 +188,11 @@ export class BenchView {
       else if (d.part) { const v = this.pv.get(d.part), g = this.ground(x, y).add(d.off); this.move(v, clamp(Math.round(g.x * 5) / 5, -this.W / 2 + 0.9, this.W / 2 - 0.9), clamp(Math.round(g.z * 5) / 5, -this.H / 2 + 0.8, this.H / 2 - 0.8)); }
       else if (!d.wire) { const a = this.ground(d.x0, d.y0), b = this.ground(x, y); const k = this.dist / this.zoom / this.dom.clientHeight * 0.6; this.pan.set(clamp(d.pan0.x - (x - d.x0) * k, -5, 5), 0, clamp(d.pan0.z - (y - d.y0) * k, -4, 4)); }
     });
-    const up = e => { pts.delete(e.pointerId); if (this.pinch) { if (pts.size < 2) this.pinch = null; return; } const d = this.drag; if (!d || !this.active) { this.drag = null; return; } this.drag = null; this.preview(); if (d.moved && d.part) this.tidy(); if (d.moved) { if (d.term && d.to) this.cb.wire(d.term, d.to, this.color); else if (d.probe) { this.B.probe(d.probe, d.to || null); if (d.to) this.cb.probe?.(); } } else if (e.type !== 'pointercancel') { if (d.part) this.cb.part(d.part); else if (d.wire) this.cb.wireClick(d.wire); else if (d.term) this.cb.term?.(d.term); else this.cb.empty?.(); } };
+    const up = e => { pts.delete(e.pointerId); if (this.pinch) { if (pts.size < 2) this.pinch = null; return; } const d = this.drag; if (!d || !this.active) { this.drag = null; return; } this.drag = null; this.preview(); if (d.moved && d.part) { this.libre(this.pv.get(d.part)); this.tidy(); } if (d.moved) { if (d.term && d.to) this.cb.wire(d.term, d.to, this.color); else if (d.probe) { this.B.probe(d.probe, d.to || null); if (d.to) this.cb.probe?.(); } } else if (e.type !== 'pointercancel') { if (d.part) this.cb.part(d.part); else if (d.wire) this.cb.wireClick(d.wire); else if (d.term) this.cb.term?.(d.term); else this.cb.empty?.(); } };
     on('pointerup', up); on('pointercancel', up); on('contextmenu', e => e.preventDefault()); on('wheel', e => { if (!this.active) return; e.preventDefault(); this.zoom = clamp(this.zoom * Math.exp(-e.deltaY * 0.001), 0.8, 2.6); }, { passive: false });
   }
   endDrag() { this.drag = null; this.preview(); }
-  move(v, x, z) { if (v.p.x === x && v.p.z === z) return; v.p.x = x; v.p.z = z; v.g.position.set(x, 0, z); v.tag.position.copy(v.g.position).add(v.tagOff); this.tidy(true); }
+  move(v, x, z) { if (v.p.x === x && v.p.z === z) return; v.p.x = x; v.p.z = z; v.g.position.set(x, 0, z); this.rotulo(v); this.tidy(true); }
   preview(a, b, x, y) {
     if (!a) { if (this.prev) this.prev.visible = false; return; } if (!this.prev || !this.prev.parent) { this.prev = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ roughness: 0.4 })); this.root.add(this.prev); }
     const A = this.tpos(a), B2 = b ? this.tpos(b) : this.ground(x, y, 0.5); this.prev.material.color.set(this.color === 'tierra' ? '#8ccf3f' : COLORS[this.color]); this.prev.material.emissive.set(b ? '#40301a' : '#000'); this.prev.geometry.dispose(); this.prev.geometry = new THREE.TubeGeometry(this.curve(A, B2), 26, 0.06, 8); this.prev.visible = true;

@@ -14,6 +14,7 @@ Guía para personas y asistentes de IA. JavaScript sin frameworks, three.js y es
 | `src/jobs.js` | Avisos sueltos y sus vecinos |
 | `src/terrain.js` | El valle en números: relieve, agua, calles, vía, embalse, suelo que se pisa (`ground`) y rutas. `despeja()` va al final: impide que la ladera tape calles o vía |
 | `src/town.js` · `src/map.js` | Edificios y sitios (se colocan solos en su calle), mapa y minimapa. El mapa es una foto cenital del propio valle (`fotoMapa` en `main.js`): no se dibuja a mano |
+| `src/hueco.js` | Abre un hueco en lo que tapa a quien juega (coches, farolas, árboles) |
 | `src/route.js` | `trazar`: traza todos los cables a la vez para que se crucen lo menos posible |
 | `src/extras.js` | Ejercicios de la libreta y mensajes del móvil |
 | `src/parts3d.js` · `src/kit3d.js` | Aspecto de los componentes y piezas de modelado |
