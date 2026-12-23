@@ -57,6 +57,7 @@ Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `story`, `jobs`, `terrain`, 
 6. Los jugadores son chavales: evita palabras con doble sentido o que den risa fuera de lugar («culote», «chupar», «gordo»…).
 7. Nada externo en tiempo de ejecución.
 8. El mundo no es plano: coloca las cosas con `ground(x, z)` y añade su obstáculo (`box`, `cir`). Lo escondido tiene que poder alcanzarse (`test/fun.py`).
+9. Un logro nuevo va en `ACH`; si se cuenta, también en `cuenta()` (`src/fun.js`), que lo repasa al volver al pueblo. Su meta tiene que poder alcanzarse: compruébalo con `test/logros.py`.
 9. Quien habla está en escena: `world.cast(sitio, vecinos)` los reúne, elige el plano y `world.speaks` les da gestos. Se deduce de los diálogos, así que basta con escribirlos.
 10. Lo que se hace por gusto nunca bloquea la historia ni la sustituye.
 
@@ -68,6 +69,7 @@ npm run build                 # antes de las de navegador
 python3 test/flow.py          # partida con ratón y teclado (solo ordenador)
 python3 test/story.py         # las 28 misiones encadenadas con la interfaz
 python3 test/fun.py           # se llega a todo, y carreras, tren, noria, barca y tienda funcionan
+python3 test/logros.py        # los 34 logros en una sola partida, con teclado (unos 8 minutos)
 python3 test/mono.py         # teclas y botones al azar en partidas de distinto avance: nada se rompe ni se bloquea
 python3 test/sheet.py 2.1 6.3 # fotos de misiones, al empezar y resueltas, en shots/
 ```
