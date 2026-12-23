@@ -58,8 +58,8 @@ Lo que no es 3D (`net`, `parts`, `bench`, `levels`, `story`, `jobs`, `terrain`, 
 7. Nada externo en tiempo de ejecución.
 8. El mundo no es plano: coloca las cosas con `ground(x, z)` y añade su obstáculo (`box`, `cir`). Lo escondido tiene que poder alcanzarse (`test/fun.py`).
 9. Un logro nuevo va en `ACH`; si se cuenta, también en `cuenta()` (`src/fun.js`), que lo repasa al volver al pueblo. Su meta tiene que poder alcanzarse: compruébalo con `test/logros.py`.
-9. Quien habla está en escena: `world.cast(sitio, vecinos)` los reúne, elige el plano y `world.speaks` les da gestos. Se deduce de los diálogos, así que basta con escribirlos.
-10. Lo que se hace por gusto nunca bloquea la historia ni la sustituye.
+10. Quien habla está en escena: `world.cast(sitio, vecinos)` los reúne, elige el plano y `world.speaks` les da gestos. Se deduce de los diálogos, así que basta con escribirlos.
+11. Lo que se hace por gusto nunca bloquea la historia ni la sustituye.
 
 ## Pruebas
 
