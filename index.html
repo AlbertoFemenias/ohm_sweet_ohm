@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende electricidad jugando · Ohm Sweet Ohm y Wattville</title>
+<meta name="description" content="Dos juegos 3D gratuitos, en el navegador y en español, para aprender electricidad desde cero: la de casa y la de la fuente de alimentación del PC.">
+<meta property="og:title" content="Aprende electricidad jugando">
+<meta property="og:description" content="Dos juegos 3D para aprender la electricidad de casa y la de la fuente del PC.">
+<meta property="og:image" content="https://albertofemenias.github.io/ohm_sweet_ohm/img/wattville.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141b2b'/><path d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%23ffd43b'/></svg>">
+<style>
+@font-face{font-family:Barlow;font-weight:500;src:url(fuentes/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;src:url(fuentes/barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fuentes/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;min-height:100%;background:#0f1626;color:#fff;font:500 18px/1.45 Barlow,system-ui,sans-serif}
+header{padding:18px 32px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+header h1{margin:0;font:700 28px/1.1 "Barlow Condensed",sans-serif}
+header p{margin:0;color:#c3cbdc}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:560px}
+.juego{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate}
+.juego img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:filter .35s}
+.juego::before{content:"";position:absolute;inset:0;z-index:-1}
+.ohm::before{background:linear-gradient(to top,#160b30 8%,rgba(22,11,48,.9) 40%,rgba(22,11,48,0) 74%)}
+.watt::before{background:linear-gradient(to top,#0a1122 8%,rgba(10,17,34,.9) 40%,rgba(10,17,34,0) 74%)}
+.txt{padding:32px;max-width:640px}
+h2{margin:0;font:700 clamp(52px,6.4vw,104px)/.9 "Barlow Condensed",sans-serif;text-wrap:balance}
+.ohm h2{color:#ffd43b;text-shadow:4px 4px 0 #111;text-transform:uppercase}
+.watt h2{color:transparent;-webkit-text-stroke:2.5px #ffb454;filter:drop-shadow(0 0 14px rgba(255,170,70,.6))}
+.watt h2 i{font-style:normal;-webkit-text-stroke-color:#62d6ff}
+.txt p{margin:14px 0 0;text-wrap:pretty}
+.txt .que{color:#d5d9e8}
+.btn{display:inline-block;margin-top:22px;padding:12px 28px;font-weight:700;font-size:21px;color:#111}
+.ohm .btn{padding:9px 25px;background:#ffd43b;border:3px solid #111;border-radius:10px;box-shadow:4px 4px 0 #111}
+.watt .btn{background:#ffbd66;border-radius:7px;box-shadow:0 4px 0 #b9762a}
+/* el juego que señalas se queda encendido; el otro se apaga */
+@media(hover:hover){main:has(.juego:hover) .juego:not(:hover) img,main:has(.juego:focus-visible):not(:has(.juego:hover)) .juego:not(:focus-visible) img{filter:brightness(.32) saturate(.6)}}
+.juego:focus-visible{outline:4px solid #fff;outline-offset:-4px}
+footer{padding:14px 32px;color:#c3cbdc;font-size:16px}
+footer a{color:#fff}
+@media(max-width:760px){header,.txt{padding:20px}footer{padding:14px 20px}main{grid-template-columns:1fr}.juego{min-height:560px}}
+@media(prefers-reduced-motion:reduce){.juego img{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Aprende electricidad jugando</h1><p>Elige un juego. Los dos empiezan de cero y necesitan un ordenador con teclado y ratón.</p></header>
+<main>
+  <a class="juego ohm" href="ohm-sweet-ohm/"><img src="img/ohm-sweet-ohm.jpg" alt="">
+    <div class="txt"><h2>Ohm Sweet Ohm</h2>
+      <p>Te mudas de casa y la electricista del bloque te enseña el oficio.</p>
+      <p class="que">En primera persona, por tu casa: el cuadro eléctrico, los enchufes, la factura y la fuente del PC. 32 misiones, cuaderno con 54 conceptos y examen final.</p>
+      <span class="btn" data-guardado="luzcasa3d_v1">Jugar</span></div></a>
+  <a class="juego watt" href="wattville/"><img src="img/wattville.jpg" alt="">
+    <div class="txt"><h2>Watt<i>ville</i></h2>
+      <p>Un pueblo se queda a oscuras cada noche a las 22:10. Averigua por qué.</p>
+      <p class="que">Un valle entero para recorrer en bici y en minimoto. Cableas y mides circuitos en 3D, reparas fuentes de PC y descartas sospechosos. 28 misiones encadenadas.</p>
+      <span class="btn" data-guardado="cul-de-watt-1">Jugar</span></div></a>
+</main>
+<footer>Gratis y sin registro. <a href="https://github.com/AlbertoFemenias/ohm_sweet_ohm">Código y guías para docentes</a></footer>
+<script>
+// si ya hay partida guardada en este navegador, el botón lo dice
+for (const b of document.querySelectorAll('[data-guardado]')) try { if ((JSON.parse(localStorage.getItem(b.dataset.guardado)) || {}).name) b.textContent = 'Seguir jugando'; } catch (e) { /* sin guardado */ }
+</script>
+</body>
+</html>
